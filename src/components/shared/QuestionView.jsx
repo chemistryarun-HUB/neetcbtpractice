@@ -2,6 +2,39 @@ import { optionEntries, correctOptionKey } from '../../lib/questionOptions'
 import { hasStructuredMtc } from '../../lib/mtc'
 import MatchTable from './MatchTable'
 import MathText from './MathText'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ZoomIn, X } from 'lucide-react'
+
+// Images are kept small so the options stay on screen (a phone especially);
+// a tap opens the picture full size. On an option the zoom is its own small
+// button, so tapping the option itself still just picks it.
+function ZoomImage({ src, alt, style, ownButton = false }) {
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    if (!open) return
+    const onKey = e => { if (e.key === 'Escape') { e.stopPropagation(); setOpen(false) } }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [open])
+  const show = e => { e.stopPropagation(); e.preventDefault(); setOpen(true) }
+  return (
+    <span className="qv-zoom-wrap">
+      <img src={src} alt={alt} style={{ ...style, cursor: ownButton ? undefined : 'zoom-in' }}
+        onClick={ownButton ? undefined : show} />
+      <button type="button" className="qv-zoom-btn" onClick={show} aria-label="Zoom image" title="Zoom image">
+        <ZoomIn size={14} />
+      </button>
+      {open && createPortal(
+        <div className="qv-zoom-overlay" role="dialog" aria-modal="true" onClick={e => { e.stopPropagation(); setOpen(false) }}>
+          <img src={src} alt={alt} />
+          <button type="button" className="qv-zoom-close" aria-label="Close"><X size={20} /></button>
+        </div>,
+        document.body,
+      )}
+    </span>
+  )
+}
 
 // One renderer for a question's *content* (stem, image, match table, options),
 // used by every admin surface that shows a question — the full-screen reviewer
@@ -30,7 +63,7 @@ export default function QuestionView({ q, mode = 'student', size = 'full', optio
   const reveal = mode === 'admin' || mode === 'review'
 
   const S = full
-    ? { stem: '1.1875rem', stemLead: 1.75, gap: '1.5rem', qImg: '42vh', optImg: 300,
+    ? { stem: '1.1875rem', stemLead: 1.75, gap: '1.5rem', qImg: 'min(24vh, 280px)', optImg: 'min(160px, 16vh)',
         optPad: '0.875rem 1.125rem', optFont: '1.0625rem', circle: 32, optGap: '0.75rem', radius: 12 }
     : { stem: '0.9rem', stemLead: 1.6, gap: '0.75rem', qImg: '180px', optImg: 120,
         optPad: '0.45rem 0.7rem', optFont: '0.8125rem', circle: 22, optGap: '0.4rem', radius: 8 }
@@ -43,8 +76,8 @@ export default function QuestionView({ q, mode = 'student', size = 'full', optio
 
       {q.question_image && (
         <div style={{ marginBottom: S.gap }}>
-          <img src={q.question_image} alt="Question"
-            style={{ maxWidth: '100%', maxHeight: S.qImg, borderRadius: S.radius, border: '1px solid var(--gray-200)', background: '#fff' }} />
+          <ZoomImage src={q.question_image} alt="Question"
+            style={{ maxWidth: '100%', maxHeight: S.qImg, borderRadius: S.radius, border: '1px solid var(--gray-200)', background: '#fff', display: 'block' }} />
         </div>
       )}
 
@@ -58,7 +91,7 @@ export default function QuestionView({ q, mode = 'student', size = 'full', optio
           they've always had — wrapping text across grid cells of uneven
           height reads worse than it solves. */}
       <ul style={hasImageOptions
-        ? { listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${full ? 260 : 160}px, 1fr))`, gap: S.optGap }
+        ? { listStyle: 'none', padding: 0, margin: 0, display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(${full ? 150 : 140}px, 1fr))`, gap: S.optGap }
         : { listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: S.optGap }}>
         {opts.map((opt, i) => {
           const isCorrect = reveal && opt.key === correctKey
@@ -105,8 +138,10 @@ export default function QuestionView({ q, mode = 'student', size = 'full', optio
               <div style={{ minWidth: 0, flex: 1 }}>
                 {opt.text && <MathText text={opt.text} />}
                 {opt.image && (
-                  <img src={opt.image} alt={`Option ${i + 1}`}
-                    style={{ maxWidth: '100%', maxHeight: S.optImg, marginTop: opt.text ? '0.5rem' : 0, display: 'block', borderRadius: 6, border: '1px solid var(--gray-200)', background: '#fff' }} />
+                  <span style={{ display: 'block', marginTop: opt.text ? '0.5rem' : 0 }}>
+                    <ZoomImage src={opt.image} alt={`Option ${i + 1}`} ownButton
+                      style={{ maxWidth: '100%', maxHeight: S.optImg, display: 'block', borderRadius: 6, border: '1px solid var(--gray-200)', background: '#fff' }} />
+                  </span>
                 )}
                 {/* In review mode the verdict sits under the option rather than
                     beside it: on a phone a right-hand label steals a third of
