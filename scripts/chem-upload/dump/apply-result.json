@@ -1,0 +1,36 @@
+{
+ "updated": [
+  [
+   "NCU15418",
+   "option4",
+   true
+  ],
+  [
+   "NCU15419",
+   "option4",
+   false
+  ],
+  [
+   "NCU15421",
+   "option2",
+   false
+  ],
+  [
+   "NCU28034",
+   "option4",
+   false
+  ],
+  [
+   "NCU29031",
+   "option4",
+   true
+  ],
+  [
+   "NCU35018",
+   "option2",
+   false
+  ]
+ ],
+ "failed": [],
+ "bad": []
+}
