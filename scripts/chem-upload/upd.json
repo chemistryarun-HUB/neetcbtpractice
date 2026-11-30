@@ -1,0 +1,148 @@
+{
+ "NCU16358": {
+  "question": "How many different stereoisomers are possible for the given molecule?\n$\\mathrm{CH_3{-}\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}H{-}CH{=}CH{-}CH_3}$"
+ },
+ "NCU16360": {
+  "option1": "$\\text{A. }\\mathrm{CH_3{-}\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}H{-}CH_3}\\quad\\text{B. }\\ce{CH3CH2CH2-OH}$",
+  "option2": "$\\text{A. }\\ce{CH3CH2CH2-OH}\\quad\\text{B. }\\mathrm{CH_3{-}\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}H{-}CH_3}$",
+  "option3": "$\\text{A. }\\ce{CH3CH2CH2-OH}\\quad\\text{B. }\\ce{CH3CH2CH2-OH}$",
+  "option4": "$\\text{A. }\\ce{CH3CH2CH3}\\quad\\text{B. }\\ce{CH3CH2CH3}$",
+  "correct_option": "$\\text{A. }\\mathrm{CH_3{-}\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}H{-}CH_3}\\quad\\text{B. }\\ce{CH3CH2CH2-OH}$"
+ },
+ "NCU16364": {
+  "question": "$\\mathrm{H_3C{-}CH_2{-}\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}H{-}CH_3}\\xrightarrow[\\text{(iii) }\\ce{D2O}]{\\begin{array}{l}\\text{(i) NaI, }\\ce{H3PO4}\\\\\\text{(ii) Mg, Dry ether}\\end{array}}[X]$\nProduct [X] formed in the above reaction is",
+  "option1": "$\\mathrm{H_3C{-}CH_2{-}\\underset{\\underset{\\displaystyle D}{|}}{C}H{-}CH_3}$",
+  "option2": "$\\mathrm{H_3C{-}CH_2{-}\\overset{\\overset{\\displaystyle H}{|}}{\\underset{\\underset{\\displaystyle O\\mathrlap{H}}{|}}{C}}{-}CH_3}$",
+  "option3": "$\\ce{H3C-CH=CH-CH3}$",
+  "option4": "$\\ce{H3C-CH2-CH=CH2}$",
+  "correct_option": "$\\mathrm{H_3C{-}CH_2{-}\\underset{\\underset{\\displaystyle D}{|}}{C}H{-}CH_3}$"
+ },
+ "NCU16374": {
+  "question": "In the following sequence of reactions,\n$\\ce{C3H6}\\xrightarrow[\\ce{H3O+}]{\\ce{H+/H2O}}\\text{A}\\xrightarrow[\\text{dil. KOH}]{\\ce{KIO}}\\text{B} + \\text{C}$\nThe compounds B and C respectively are",
+  "option1": "$\\ce{CI3COOK, CH3I}$",
+  "option2": "$\\ce{CH3I, HCOOK}$",
+  "option3": "$\\ce{CI3COOK, HCOOH}$",
+  "option4": "$\\ce{CHI3, CH3COOK}$",
+  "correct_option": "$\\ce{CHI3, CH3COOK}$"
+ },
+ "NCU16366": {
+  "question": "Most stable product of the following reaction is",
+  "correct_option": "option2",
+  "_img": {
+   "option1_image": "10_o1.png",
+   "option2_image": "10_o2.png",
+   "option3_image": "10_o3.png",
+   "option4_image": "10_o4.png",
+   "question_image": "10_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16369": {
+  "question": "The major product in the given reaction is",
+  "correct_option": "option3",
+  "_img": {
+   "option1_image": "13_o1.png",
+   "option2_image": "13_o2.png",
+   "option3_image": "13_o3.png",
+   "option4_image": "13_o4.png",
+   "question_image": "13_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16372": {
+  "question": "The major product in the following reaction is",
+  "correct_option": "option1",
+  "_img": {
+   "option1_image": "16_o1.png",
+   "option2_image": "16_o2.png",
+   "option3_image": "16_o3.png",
+   "option4_image": "16_o4.png",
+   "question_image": "16_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16376": {
+  "question": "Consider the given reaction, the major product 'P' formed is",
+  "correct_option": "option4",
+  "_img": {
+   "option1_image": "20_o1.png",
+   "option2_image": "20_o2.png",
+   "option3_image": "20_o3.png",
+   "option4_image": "20_o4.png",
+   "question_image": "20_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16379": {
+  "question": "What is the final product (major) 'A' in the given reaction?",
+  "correct_option": "option1",
+  "_img": {
+   "option1_image": "23_o1.png",
+   "option2_image": "23_o2.png",
+   "option3_image": "23_o3.png",
+   "option4_image": "23_o4.png",
+   "question_image": "23_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16383": {
+  "question": "When neopentyl alcohol is heated with an acid, it slowly converted into an 85 : 15 mixture of alkenes A and B, respectively. What are these alkenes?",
+  "correct_option": "option1",
+  "_img": {
+   "option1_image": "27_o1.png",
+   "option2_image": "27_o2.png",
+   "option3_image": "27_o3.png",
+   "option4_image": "27_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "question_image": null
+ },
+ "NCU16384": {
+  "question": "The major product of the following reaction is",
+  "correct_option": "option1",
+  "_img": {
+   "option1_image": "28_o1.png",
+   "option2_image": "28_o2.png",
+   "option3_image": "28_o3.png",
+   "option4_image": "28_o4.png",
+   "question_image": "28_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16385": {
+  "question": "The major product of the following reaction is",
+  "correct_option": "option3",
+  "_img": {
+   "option1_image": "29_o1.png",
+   "option2_image": "29_o2.png",
+   "option3_image": "29_o3.png",
+   "option4_image": "29_o4.png",
+   "question_image": "29_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ }
+}
