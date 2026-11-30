@@ -1,58 +1,62 @@
 {
- "NCU16447": {
-  "question": "An alcohol A, when heated with concentrated $\\ce{H2SO4}$, gives an alkene B. When B is bubbled through bromine water and the product obtained is dehydrohalogenated with excess of sodamide, a new compound C is obtained. The compound C gives D when treated with warm dilute $\\ce{H2SO4}$ in presence of $\\ce{HgSO4}$. D can also be obtained either by oxidising A with $\\ce{KMnO4}$ or from acetic acid through its calcium salt. A, B, C and D, respectively, are",
-  "option1": "Ethanol, ethene, ethyne, acetaldehyde",
-  "option2": "Propan-1-ol, propene, propyne, propanal",
-  "option3": "Propan-2-ol, propene, propyne, acetone",
-  "option4": "Propan-2-ol, propene, propyne, propanal",
-  "correct_option": "Propan-2-ol, propene, propyne, acetone"
+ "NCU16477": {
+  "question": "The difference in the reaction of phenol with bromine in chloroform and bromine in water medium is due to",
+  "option1": "Hyperconjugation in substrate",
+  "option2": "Polarity of solvent",
+  "option3": "Free radical formation",
+  "option4": "Electromeric effect of the substrate",
+  "correct_option": "Polarity of solvent"
  },
- "NCU16448": {
-  "question": "How will you obtain 1-propanol from 2-propanol in three steps? The correct sequence of reagents is",
-  "option1": "(i) conc. $\\ce{H2SO4}$, Δ; (ii) HBr; (iii) aq. KOH",
-  "option2": "(i) conc. $\\ce{H2SO4}$, Δ; (ii) $\\ce{B2H6}$; (iii) $\\ce{H2O2}$/$\\ce{OH-}$",
-  "option3": "(i) PCC; (ii) $\\ce{CH3MgBr}$; (iii) $\\ce{H3O+}$",
-  "option4": "(i) conc. $\\ce{H2SO4}$, Δ; (ii) $\\ce{H2O}$, $\\ce{H+}$; (iii) PCC",
-  "correct_option": "(i) conc. $\\ce{H2SO4}$, Δ; (ii) $\\ce{B2H6}$; (iii) $\\ce{H2O2}$/$\\ce{OH-}$"
+ "NCU16478": {
+  "option1": "Cumene",
+  "option2": "Benzenediazonium chloride",
+  "option3": "Benzal chloride",
+  "option4": "Ethylene glycol ketal",
+  "correct_option": "Benzenediazonium chloride"
  },
- "NCU16449": {
-  "question": "A characteristic test which would distinguish $\\ce{C2H5OH}$ from $\\ce{CHCl3}$ is",
-  "option1": "The Lucas test",
-  "option2": "Tollens' test",
-  "option3": "The iodoform test",
-  "option4": "Baeyer's test",
-  "correct_option": "The iodoform test"
- },
- "NCU16450": {
-  "question": "An organic liquid (A), containing C, H and O with boiling point 78°C and possessing a rather pleasant odour, on heating with concentrated sulphuric acid gives a gaseous product (B) with the empirical formula $\\ce{CH2}$. B decolourises bromine water as well as alkaline $\\ce{KMnO4}$ solution and takes up one mole of $\\ce{H2}$ (per mole of B) in the presence of finely divided nickel at high temperature. A and B, respectively, are",
-  "option1": "Methanol and ethene",
-  "option2": "Acetone and propene",
-  "option3": "Ethanol and ethene",
-  "option4": "Diethyl ether and ethene",
-  "correct_option": "Ethanol and ethene"
- },
- "NCU16451": {
-  "question": "Consider the statement: 'Sodium ethoxide is prepared by reacting ethanol with aqueous sodium hydroxide.' The correct evaluation is",
-  "option1": "True, because ethanol is a stronger acid than water",
-  "option2": "False, because ethanol is a weaker acid than water, so ethoxide is hydrolysed by water",
-  "option3": "True, because NaOH is a stronger base than sodium ethoxide",
-  "option4": "False, because ethanol does not react with any base or metal",
-  "correct_option": "False, because ethanol is a weaker acid than water, so ethoxide is hydrolysed by water"
- },
- "NCU16453": {
-  "question": "Ethanol vapour is passed over heated copper and the product is treated with aqueous NaOH. The final product is",
-  "option1": "Crotonaldehyde",
-  "option2": "Sodium acetate and ethanol",
-  "option3": "3-Hydroxybutanal",
-  "option4": "Sodium propanoate",
-  "correct_option": "3-Hydroxybutanal"
- },
- "NCU16454": {
+ "NCU16479": {
   "_img": {
-   "option1_image": "98_o1.png",
-   "option2_image": "98_o2.png",
-   "option3_image": "98_o3.png",
-   "option4_image": "98_o4.png"
+   "option1_image": "123_o1.png",
+   "option2_image": "123_o2.png",
+   "option3_image": "123_o3.png",
+   "option4_image": "123_o4.png",
+   "question_image": "123_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU16480": {
+  "_img": {
+   "option1_image": "124_o1.png",
+   "option2_image": "124_o2.png",
+   "option3_image": "124_o3.png",
+   "option4_image": "124_o4.png"
+  },
+  "question": "A compound 'X' is acidic and it is soluble in NaOH solution, but insoluble in $\\ce{NaHCO3}$ solution. Compound 'X' also gives violet colour with neutral $\\ce{FeCl3}$ solution. The compound 'X' is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU16481": {
+  "question": "In the following reaction:\n$\\text{Cumene} + \\ce{O2 ->}\\text{ Cumene hydroperoxide}\\xrightarrow[\\ce{H2O}]{\\ce{H+}}$ A and B\nThe compounds A and B respectively are",
+  "option1": "Toluene, $\\ce{CH3COOH}$",
+  "option2": "Resorcinol, $\\ce{CH3COCH3}$",
+  "option3": "Phenol, $\\ce{CH3COCH3}$",
+  "option4": "Catechol, $\\ce{CH3COCH3}$",
+  "correct_option": "Phenol, $\\ce{CH3COCH3}$"
+ },
+ "NCU16482": {
+  "_img": {
+   "option1_image": "126_o1.png",
+   "option2_image": "126_o2.png",
+   "option3_image": "126_o3.png",
+   "option4_image": "126_o4.png",
+   "question_image": "126_q.png"
   },
   "option1": "",
   "option2": "",
@@ -60,13 +64,43 @@
   "option4": "",
   "correct_option": "option4"
  },
- "NCU16455": {
+ "NCU16484": {
   "_img": {
-   "option1_image": "99_o1.png",
-   "option2_image": "99_o2.png",
-   "option3_image": "99_o3.png",
-   "option4_image": "99_o4.png",
-   "question_image": "99_q.png"
+   "option1_image": "128_o1.png",
+   "option2_image": "128_o2.png",
+   "option3_image": "128_o3.png",
+   "option4_image": "128_o4.png",
+   "question_image": "128_q.png"
+  },
+  "question": "The major product of the following reaction, if it occurs by $\\text{S}_\\text{N}2$ mechanism, is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16485": {
+  "question": "Phenol is converted into 4-bromophenol (major product) as shown below. The given reaction can occur in the presence of\n(A) Bromine water\n(B) $\\ce{Br2}$ in $\\ce{CS2}$, 273 K\n(C) $\\ce{Br2/FeBr3}$\n(D) $\\ce{Br2}$ in $\\ce{CHCl3}$, 273 K\nChoose the correct answer from the options given below.",
+  "option1": "(B), (C) and (D) only",
+  "option2": "(A) and (C) only",
+  "option3": "(B) and (D) only",
+  "option4": "(A), (B) and (D) only",
+  "correct_option": "(B), (C) and (D) only",
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "129_q.png"
+  }
+ },
+ "NCU16486": {
+  "_img": {
+   "option1_image": "130_o1.png",
+   "option2_image": "130_o2.png",
+   "option3_image": "130_o3.png",
+   "option4_image": "130_o4.png",
+   "question_image": "130_q.png"
   },
   "option1": "",
   "option2": "",
@@ -74,159 +108,75 @@
   "option4": "",
   "correct_option": "option1"
  },
- "NCU16456": {
+ "NCU16487": {
   "_img": {
-   "question_image": "100_q.png"
+   "option1_image": "131_o1.png",
+   "option2_image": "131_o2.png",
+   "option3_image": "131_o3.png",
+   "option4_image": "131_o4.png",
+   "question_image": "131_q.png"
   },
-  "question": "The steam volatile compounds among the following are\nChoose the correct answer from the options given below."
- },
- "NCU16458": {
-  "_img": {
-   "option1_image": "102_o1.png",
-   "option2_image": "102_o2.png",
-   "option3_image": "102_o3.png",
-   "option4_image": "102_o4.png",
-   "question_image": "102_q.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1"
- },
- "NCU16459": {
-  "_img": {
-   "option1_image": "103_o1.png",
-   "option2_image": "103_o2.png",
-   "option3_image": "103_o3.png",
-   "option4_image": "103_o4.png"
-  },
-  "question": "Which one of the following reactions is not possible?",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
- },
- "NCU16460": {
-  "_img": {
-   "option1_image": "104_o1.png",
-   "option2_image": "104_o2.png",
-   "option3_image": "104_o3.png",
-   "option4_image": "104_o4.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1"
- },
- "NCU16462": {
-  "option1": "$\\ce{C6H5OH}$",
-  "option2": "$\\ce{C2H5OH}$",
-  "option3": "$\\ce{(CH3)3COH}$",
-  "option4": "$\\ce{C6H5CH2OH}$",
-  "correct_option": "$\\ce{C6H5OH}$"
- },
- "NCU16463": {
-  "_img": {
-   "question_image": "107_q.png"
-  },
-  "question": "For the given compounds (A)–(E), the correct order of increasing $\\text{p}K_\\text{a}$ value is",
-  "option2": "(B) < (D) < (C) < (A) < (E)",
-  "correct_option": "(B) < (D) < (C) < (A) < (E)"
- },
- "NCU16464": {
-  "_img": {
-   "question_image": "108_q.png"
-  },
-  "question": "The ascending order of acidity of –OH group in the following compounds is\nChoose the correct answer from the options given below."
- },
- "NCU16466": {
-  "option1": "$\\ce{CCl4}$, NaOH",
-  "option2": "$\\ce{CHCl3}$, NaOH",
-  "option3": "$\\ce{HCOCl}$, NaOH",
-  "option4": "$\\ce{CO2}$, NaOH",
-  "correct_option": "$\\ce{CHCl3}$, NaOH"
- },
- "NCU16467": {
-  "_img": {
-   "option1_image": "111_o1.png",
-   "option2_image": "111_o2.png",
-   "option3_image": "111_o3.png",
-   "option4_image": "111_o4.png",
-   "question_image": "111_q.png"
-  },
-  "question": "Identify A and B in the following sequence.",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
- },
- "NCU16468": {
-  "_img": {
-   "option1_image": "112_o1.png",
-   "option2_image": "112_o2.png",
-   "option3_image": "112_o3.png",
-   "option4_image": "112_o4.png"
-  },
-  "question": "The strongest acid from the following is",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
- },
- "NCU16470": {
-  "_img": {
-   "question_image": "114_q.png"
-  },
-  "question": "The correct order for acidity of the following hydroxyl compounds is\nChoose the correct answer from the options given below."
- },
- "NCU16471": {
-  "_img": {
-   "question_image": "115_q.png"
-  },
-  "question": "Decreasing order of dehydration of the following alcohols is"
- },
- "NCU16472": {
-  "_img": {
-   "option1_image": "116_o1.png",
-   "option2_image": "116_o2.png",
-   "option3_image": "116_o3.png",
-   "option4_image": "116_o4.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
- },
- "NCU16474": {
-  "_img": {
-   "question_image": "118_q.png"
-  },
-  "question": "The correct order of $\\text{p}K_\\text{a}$ values for the following compounds is"
- },
- "NCU16475": {
-  "_img": {
-   "option1_image": "119_o1.png",
-   "option2_image": "119_o2.png",
-   "option3_image": "119_o3.png",
-   "option4_image": "119_o4.png"
-  },
-  "question": "An organic compound 'A' with empirical formula $\\ce{C6H6O}$ gives sooty flame on burning. Its reaction with bromine solution in low polarity solvent results in high yield of B. B is",
+  "question": "Identify A in the given reaction.",
   "option1": "",
   "option2": "",
   "option3": "",
   "option4": "",
   "correct_option": "option3"
  },
- "NCU16476": {
+ "NCU16488": {
   "_img": {
-   "question_image": "120_q.png"
+   "question_image": "132_q.png"
   },
-  "question": "Arrange the following (A)–(D) in decreasing acidic strength."
+  "question": "The increasing order of boiling points of the following compounds is"
+ },
+ "NCU16491": {
+  "option1": "Phenol and isopropanol",
+  "option2": "Acetophenone and methanol",
+  "option3": "Phenol and acetone",
+  "option4": "Benzene and acetone",
+  "correct_option": "Phenol and acetone"
+ },
+ "NCU16492": {
+  "_img": {
+   "option1_image": "136_o1.png",
+   "option2_image": "136_o2.png",
+   "option3_image": "136_o3.png",
+   "option4_image": "136_o4.png",
+   "question_image": "136_q.png"
+  },
+  "question": "The major product of the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
+ },
+ "NCU16499": {
+  "_img": {
+   "option1_image": "143_o1.png",
+   "option2_image": "143_o2.png",
+   "option3_image": "143_o3.png",
+   "option4_image": "143_o4.png",
+   "question_image": "143_q.png"
+  },
+  "question": "The major product of the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16503": {
+  "option1": "o-nitrophenol shows intramolecular H-bonding",
+  "option2": "o-nitrophenol shows intermolecular H-bonding",
+  "option3": "melting point of o-nitrophenol is lower than those of m- and p-isomers",
+  "option4": "o-nitrophenol is more volatile in steam than those of m- and p-isomers",
+  "correct_option": "o-nitrophenol shows intramolecular H-bonding"
+ },
+ "NCU16504": {
+  "question": "Phenol is heated with a solution of mixture of KBr and $\\ce{KBrO3}$. The major product obtained in the above reaction is"
+ },
+ "NCU16502": {
+  "question": "The compound that does not liberate $\\ce{CO2}$, on treatment with aqueous sodium bicarbonate solution, is"
  }
 }
