@@ -1,106 +1,125 @@
 {
- "NCU16417": {
-  "_img": {
-   "option1_image": "61_o1.png",
-   "option2_image": "61_o2.png",
-   "option3_image": "61_o3.png",
-   "option4_image": "61_o4.png",
-   "question_image": "61_q.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option2",
-  "question": "In the following reaction sequence, the correct structure(s) of X is (are)"
+ "NCU16432": {
+  "question": "Consider the following synthetic scheme:\n$\\ce{CH3CH2C#C-H ->[\\text{(i) }\\ce{NaNH2}][\\text{(ii) }\\ce{CH3CH2Br}] X ->[\\ce{H2/Pd-BaSO4}] Y ->[\\text{alkaline }\\ce{KMnO4}] Z}$\nThe compound Z and its optical activity are",
+  "option1": "(±)-Hexane-3,4-diol; optically inactive (racemic)",
+  "option2": "meso-Hexane-3,4-diol; optically inactive",
+  "option3": "(3R,4R)-Hexane-3,4-diol; optically active",
+  "option4": "Hexane-3,4-dione; optically inactive",
+  "correct_option": "meso-Hexane-3,4-diol; optically inactive",
+  "question_image": null
  },
- "NCU16418": {
-  "question": "The correct combination of names for isomeric alcohols with molecular formula $\\ce{C4H10O}$ is/are\n(a) tert-butanol and 2-methylpropan-2-ol\n(b) tert-butanol and 1,1-dimethylethan-1-ol\n(c) n-butanol and butan-1-ol\n(d) iso-butyl alcohol and 2-methylpropan-1-ol\nChoose the correct option."
+ "NCU16434": {
+  "question": "Consider the following reactions:\n$\\ce{H2C=CH-CH2-CH2-OH ->[HCl] H2C=CH-CH2-CH2-Cl}$ + (cyclopropyl)methyl chloride + etc.\n$\\ce{H2C=CH-CH2-CH(CH3)-OH ->[HCl] H2C=CH-CH2-CH(CH3)-Cl}$ (only)\nThe best explanation for the different behaviour of the two alcohols is",
+  "option1": "The first reacts by $\\text{S}_\\text{N}2$, so no carbocation forms, while the second reacts by $\\text{S}_\\text{N}1$ through a 2° carbocation that rearranges",
+  "option2": "Both react by $\\text{S}_\\text{N}2$ at the carbinol carbon, and the extra products of the first come from addition of HCl to its C=C bond",
+  "option3": "The first would form an unstable 1° carbocation, so the C=C bond takes part and gives rearranged (cyclopropylmethyl) products; the second forms a 2° carbocation directly, which is captured without rearrangement",
+  "option4": "Both form allylic carbocations, which are captured by $\\ce{Cl-}$ at either end in the first case but only at one end in the second",
+  "correct_option": "The first would form an unstable 1° carbocation, so the C=C bond takes part and gives rearranged (cyclopropylmethyl) products; the second forms a 2° carbocation directly, which is captured without rearrangement",
+  "question_image": null
  },
- "NCU16421": {
-  "question": "If the reaction sequence given below is carried out with 15 moles of acetylene, the amount of the product D formed (in g) is ___.\n$\\ce{HC#CH}\\xrightarrow[\\text{(red hot)}]{\\text{Iron tube}}\\underset{(80\\%)}{\\text{(A)}}\\xrightarrow[\\ce{AlCl3}]{\\ce{CH3CH2CH2Cl}}\\underset{(50\\%)}{\\text{(B)}}$\n$\\text{(B)}\\xrightarrow[-\\ce{CH3COCH3}]{\\text{1. }\\ce{O2}\\text{, 2. }\\ce{H3O+}}\\underset{(50\\%)}{\\text{(C)}}\\xrightarrow[\\text{pyridine}]{\\ce{CH3COCl}}\\underset{(100\\%)}{\\text{(D)}}$\nThe yields of A, B, C and D are given in parentheses. [Given: Atomic mass of H = 1, C = 12, O = 16, Cl = 35]"
+ "NCU16435": {
+  "option1": "Ionisation of protonated t-butanol gives a 3° carbocation, stabilised by +I effect and hyperconjugation of three methyl groups, so the slow step is faster",
+  "option2": "t-Butanol is a stronger base than n-butanol, so its protonation, which is the slow step, is faster",
+  "option3": "Steric crowding in t-butanol weakens the C–O bond, so water leaves without any carbocation being formed",
+  "option4": "Isobutylene is a more stable alkene than but-1-ene, and the stability of the product alone decides the rate",
+  "correct_option": "Ionisation of protonated t-butanol gives a 3° carbocation, stabilised by +I effect and hyperconjugation of three methyl groups, so the slow step is faster",
+  "question_image": null
  },
- "NCU16422": {
-  "question": "The desired product X can be prepared by reacting the major product of the reactions in List-I with one or more appropriate reagents in List-II. (Given order of migratory aptitude: aryl > alkyl > hydrogen)",
-  "question_type": "Match the Column",
-  "mtc_label_a": "upper_pu",
-  "mtc_label_b": "num",
-  "col_a1": "",
-  "col_a2": "",
-  "col_a3": "",
-  "col_a4": "",
-  "col_b1": "$\\ce{I2}$, NaOH",
-  "col_b2": "$\\ce{[Ag(NH3)2]OH}$",
-  "col_b3": "Fehling solution",
-  "col_b4": "HCHO, NaOH",
-  "col_b5": "NaOBr",
-  "_img": {
-   "question_image": "66_q.png",
-   "col_a1_image": "66_a1.png",
-   "col_a2_image": "66_a2.png",
-   "col_a3_image": "66_a3.png",
-   "col_a4_image": "66_a4.png"
-  }
+ "NCU16436": {
+  "option1": "E1: a 2° carbocation forms, a 1,2-hydride shift gives a 3° carbocation, then $\\ce{H+}$ is lost",
+  "option2": "E2: concerted anti-periplanar loss of $\\ce{H+}$ and $\\ce{H2O}$ from the protonated alcohol",
+  "option3": "E1cB: a carbanion forms first, then $\\ce{OH-}$ is lost from the alkoxide",
+  "option4": "E1: a 2° carbocation forms, a 1,2-methyl shift gives a 3° carbocation, then $\\ce{H+}$ is lost",
+  "correct_option": "E1: a 2° carbocation forms, a 1,2-methyl shift gives a 3° carbocation, then $\\ce{H+}$ is lost",
+  "question_image": null
  },
- "NCU16423": {
-  "question": "Match the chemical conversions in List-I with the appropriate reagents in List-II and select the correct answer using the code given below the lists.",
-  "question_type": "Match the Column",
-  "mtc_label_a": "upper_pu",
-  "mtc_label_b": "num",
-  "col_a1": "",
-  "col_a2": "",
-  "col_a3": "",
-  "col_a4": "",
-  "col_b1": "(i) $\\ce{Hg(OAc)2}$; (ii) $\\ce{NaBH4}$",
-  "col_b2": "NaOEt",
-  "col_b3": "Et–Br",
-  "col_b4": "(i) $\\ce{BH3}$; (ii) $\\ce{H2O2/NaOH}$",
-  "_img": {
-   "col_a1_image": "67_a1.png",
-   "col_a2_image": "67_a2.png",
-   "col_a3_image": "67_a3.png",
-   "col_a4_image": "67_a4.png"
-  }
+ "NCU16437": {
+  "question": "An optically active alcohol A ($\\ce{C6H10O}$) absorbs two moles of hydrogen per mole of A upon catalytic hydrogenation and gives a product B. The compound B is resistant to oxidation by $\\ce{CrO3}$ and does not show any optical activity. A and B, respectively, are",
+  "option1": "3-Methylpenta-1,4-dien-3-ol and 3-methylpentan-3-ol",
+  "option2": "Hex-1-yn-3-ol and hexan-3-ol",
+  "option3": "3-Methylpent-1-yn-3-ol and 3-methylpentan-3-ol",
+  "option4": "2-Methylpent-3-yn-2-ol and 2-methylpentan-2-ol",
+  "correct_option": "3-Methylpent-1-yn-3-ol and 3-methylpentan-3-ol",
+  "question_image": null
  },
- "NCU16424": {
-  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nCompound H is formed by the reaction of",
-  "_img": {
-   "question_image": "68_q.png"
-  }
+ "NCU16438": {
+  "question": "When t-butanol and n-butanol are separately treated with a few drops of dilute $\\ce{KMnO4}$, in one case only the purple colour disappears and a brown precipitate is formed. Which of the two alcohols gives the above reaction and what is the brown precipitate?",
+  "option1": "n-Butanol; the brown precipitate is $\\ce{MnO2}$",
+  "option2": "t-Butanol; the brown precipitate is $\\ce{MnO2}$",
+  "option3": "n-Butanol; the brown precipitate is $\\ce{Mn2O3}$",
+  "option4": "t-Butanol; the brown precipitate is $\\ce{Mn2O3}$",
+  "correct_option": "n-Butanol; the brown precipitate is $\\ce{MnO2}$",
+  "question_image": null
  },
- "NCU16425": {
-  "_img": {
-   "option1_image": "69_o1.png",
-   "option2_image": "69_o2.png",
-   "option3_image": "69_o3.png",
-   "option4_image": "69_o4.png",
-   "question_image": "68_q.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1",
-  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nThe structure of compound I is"
+ "NCU16439": {
+  "question": "Identify C ($\\ce{C4H8}$) which when treated with $\\ce{H2O/H2SO4}$ gives $\\ce{C4H10O}$ which cannot be resolved into optical isomers. C is",
+  "option1": "But-1-ene",
+  "option2": "2-Methylpropene",
+  "option3": "But-2-ene",
+  "option4": "Cyclobutane",
+  "correct_option": "2-Methylpropene",
+  "question_image": null
  },
- "NCU16426": {
-  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nThe structures of compounds J, K and L, respectively, are",
-  "_img": {
-   "question_image": "68_q.png"
-  },
-  "option1": "$\\ce{PhCOCH3}$, $\\ce{PhCH2COCH3}$ and $\\ce{PhCH2COO^{-}K^{+}}$",
-  "option2": "$\\ce{PhCHO}$, $\\ce{PhCH2CHO}$ and $\\ce{PhCOO^{-}K^{+}}$",
-  "option3": "$\\ce{PhCOCH3}$, $\\ce{PhCH2CHO}$ and $\\ce{CH3COO^{-}K^{+}}$",
-  "option4": "$\\ce{PhCHO}$, $\\ce{PhCOCH3}$ and $\\ce{PhCOO^{-}K^{+}}$",
-  "correct_option": "$\\ce{PhCHO}$, $\\ce{PhCOCH3}$ and $\\ce{PhCOO^{-}K^{+}}$"
+ "NCU16440": {
+  "option1": "Pent-1-yn-3-ol, $\\ce{HC#C-CH(OH)-CH2-CH3}$",
+  "option2": "Pent-4-yn-1-ol, $\\ce{HC#C-CH2-CH2-CH2-OH}$",
+  "option3": "Pent-2-yn-1-ol, $\\ce{CH3-CH2-C#C-CH2-OH}$",
+  "option4": "2-Methylbut-3-yn-2-ol, $\\ce{HC#C-C(OH)(CH3)2}$",
+  "correct_option": "Pent-4-yn-1-ol, $\\ce{HC#C-CH2-CH2-CH2-OH}$",
+  "question_image": null
  },
- "NCU16428": {
-  "question": "Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Order of acidic nature of the compounds A, B and C given below is A > B > C.\nReason (R): Fluoro is a stronger electron withdrawing group than chloro group.\nIn the light of the above statements, choose the correct answer.",
-  "_img": {
-   "question_image": "72_q.png"
-  }
+ "NCU16441": {
+  "question": "Ethylene glycol is obtained by the reaction of ethylene with cold, dilute, alkaline potassium permanganate. The correct balanced equation is",
+  "option1": "$\\ce{CH2=CH2 + KMnO4 + H2O -> HOCH2CH2OH + MnO2 + KOH}$",
+  "option2": "$\\ce{5CH2=CH2 + 2KMnO4 + 3H2SO4 + 2H2O -> 5HOCH2CH2OH + K2SO4 + 2MnSO4}$",
+  "option3": "$\\ce{3CH2=CH2 + 2KMnO4 + 4H2O -> 3HOCH2CH2OH + 2MnO2 + 2KOH}$",
+  "option4": "$\\ce{3CH2=CH2 + 2KMnO4 + H2O -> 3CH3CHO + 2MnO2 + 2KOH}$",
+  "correct_option": "$\\ce{3CH2=CH2 + 2KMnO4 + 4H2O -> 3HOCH2CH2OH + 2MnO2 + 2KOH}$",
+  "question_image": null
  },
- "NCU16429": {
-  "question": "Given below are two statements:\nStatement I: On heating with $\\ce{KHSO4}$, glycerol is dehydrated and acrolein is formed.\nStatement II: Acrolein has fruity odour and can be used to test glycerol's presence.\nChoose the correct option."
+ "NCU16442": {
+  "question": "An organic compound (A) on treatment with acetic acid in the presence of sulphuric acid produces an ester (B). (A) on mild oxidation gives (C). (C) with 50% potassium hydroxide followed by acidification with dilute hydrochloric acid generates (A) and (D). (D) with phosphorus pentachloride followed by reaction with ammonia gives (E). (E) on dehydration produces hydrocyanic acid. A and E, respectively, are",
+  "option1": "Ethanol and acetamide",
+  "option2": "Methanol and methylamine",
+  "option3": "Ethanol and formamide",
+  "option4": "Methanol and formamide",
+  "correct_option": "Methanol and formamide",
+  "question_image": null
+ },
+ "NCU16443": {
+  "question": "The main organic product formed when ethanol reacts with $\\ce{I2}$/NaOH is",
+  "option1": "Acetaldehyde, $\\ce{CH3CHO}$",
+  "option2": "Iodoform, $\\ce{CHI3}$",
+  "option3": "Ethyl iodide, $\\ce{C2H5I}$",
+  "option4": "Sodium acetate, $\\ce{CH3COONa}$",
+  "correct_option": "Iodoform, $\\ce{CHI3}$",
+  "question_image": null
+ },
+ "NCU16444": {
+  "question": "Butanol and butanal have almost the same solubility in water, but there is a large difference between their boiling points. The reason is",
+  "option1": "Butanal molecules are held by stronger dipole–dipole forces than butanol molecules",
+  "option2": "Butanol has a much higher molar mass than butanal",
+  "option3": "Butanal forms intramolecular hydrogen bonds, which lower its boiling point",
+  "option4": "Butanol molecules are associated by intermolecular hydrogen bonding, butanal molecules are not",
+  "correct_option": "Butanol molecules are associated by intermolecular hydrogen bonding, butanal molecules are not",
+  "question_image": null
+ },
+ "NCU16445": {
+  "question": "The reagent/test that can distinguish between methanol and ethanol is",
+  "option1": "Iodoform test ($\\ce{I2}$ + NaOH)",
+  "option2": "Lucas reagent (anhyd. $\\ce{ZnCl2}$ + conc. HCl)",
+  "option3": "Victor Meyer's test",
+  "option4": "Tollens' reagent (ammoniacal $\\ce{AgNO3}$)",
+  "correct_option": "Iodoform test ($\\ce{I2}$ + NaOH)",
+  "question_image": null
+ },
+ "NCU16446": {
+  "question": "The correct sequence of reagents/conditions for the preparation of ethanol from acetylene is",
+  "option1": "(i) $\\ce{H2O}$, dil. $\\ce{H2SO4}$; (ii) $\\ce{H2}$/Ni",
+  "option2": "(i) $\\ce{H2O}$, dil. $\\ce{H2SO4}$, $\\ce{HgSO4}$; (ii) $\\ce{H2}$/Ni",
+  "option3": "(i) $\\ce{H2}$/Pd–$\\ce{BaSO4}$; (ii) $\\ce{KMnO4}$/$\\ce{OH-}$",
+  "option4": "(i) $\\ce{H2O}$, dil. $\\ce{H2SO4}$, $\\ce{HgSO4}$; (ii) $\\ce{KMnO4}$/$\\ce{OH-}$",
+  "correct_option": "(i) $\\ce{H2O}$, dil. $\\ce{H2SO4}$, $\\ce{HgSO4}$; (ii) $\\ce{H2}$/Ni",
+  "question_image": null
  }
 }
