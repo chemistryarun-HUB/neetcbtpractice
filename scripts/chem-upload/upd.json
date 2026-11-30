@@ -1,0 +1,178 @@
+{
+ "NCU16387": {
+  "question": "Among the compounds A and B with molecular formula $\\ce{C9H18O3}$, A is having higher boiling point than B. The possible structures of A and B are",
+  "_img": {
+   "option1_image": "31_o1.png",
+   "option2_image": "31_o2.png",
+   "option3_image": "31_o3.png",
+   "option4_image": "31_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
+ },
+ "NCU16388": {
+  "question": "The major product of the following reaction is",
+  "_img": {
+   "option1_image": "32_o1.png",
+   "option2_image": "32_o2.png",
+   "option3_image": "32_o3.png",
+   "option4_image": "32_o4.png",
+   "question_image": "32_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU16389": {
+  "question": "Heating of 2-chloro-1-phenylbutane with EtOK/EtOH gives X as the major product. Reaction of X with $\\ce{Hg(OAc)2/H2O}$ followed by $\\ce{NaBH4}$ gives Y as the major product. Y is",
+  "_img": {
+   "option1_image": "33_o1.png",
+   "option2_image": "33_o2.png",
+   "option3_image": "33_o3.png",
+   "option4_image": "33_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU16390": {
+  "question": "Which is the most suitable reagent for the following transformation?\n$\\mathrm{CH_3{-}CH{=}CH{-}CH_2{-}\\overset{\\overset{\\displaystyle O\\rlap{H}}{|}}{C}H{-}CH_3}\\longrightarrow$\n$\\ce{CH3-CH=CH-CH2CO2H}$",
+  "question_image": null,
+  "option1": "Alkaline $\\ce{KMnO4}$",
+  "option2": "$\\ce{I2/NaOH}$",
+  "option3": "Tollens' reagent",
+  "option4": "$\\ce{CrO2Cl2/CS2}$",
+  "correct_option": "$\\ce{I2/NaOH}$"
+ },
+ "NCU16391": {
+  "option1": "$\\mathrm{\\underset{\\underset{\\displaystyle Cl}{|}}{C}H_2{-}\\underset{\\underset{\\displaystyle Cl}{|}}{C}H{-}CH_3}$",
+  "option2": "$\\mathrm{CH_3{-}\\overset{\\overset{\\displaystyle Cl}{|}}{\\underset{\\underset{\\displaystyle Cl}{|}}{C}}{-}CH_3}$",
+  "option3": "$\\mathrm{Cl{-}\\underset{\\underset{\\displaystyle Cl}{|}}{C}H{-}CH_2{-}CH_3}$",
+  "option4": "$\\mathrm{\\underset{\\underset{\\displaystyle Cl}{|}}{C}H_2{-}CH_2{-}\\underset{\\underset{\\displaystyle Cl}{|}}{C}H_2}$",
+  "correct_option": "$\\mathrm{CH_3{-}\\overset{\\overset{\\displaystyle Cl}{|}}{\\underset{\\underset{\\displaystyle Cl}{|}}{C}}{-}CH_3}$",
+  "question": "In the following reaction sequence:\n$\\underset{(\\ce{C3H6Cl2})}{\\text{I}}\\xrightarrow{\\ce{KOH}_{(aq)}}\\text{II}\\xrightarrow[\\text{(ii) }\\ce{H2O/H+}]{\\text{(i) }\\ce{CH3MgBr}}\\text{III}$\n$\\text{III}\\xrightarrow{\\text{Anhy. }\\ce{ZnCl2}\\text{ + Conc. HCl}}$ gives turbidity immediately.\nThe compound I is"
+ },
+ "NCU16393": {
+  "option1": "PCC (Pyridinium chlorochromate)",
+  "option2": "$\\ce{KMnO4}$",
+  "option3": "$\\ce{K2Cr2O7}$",
+  "option4": "$\\ce{CrO3}$",
+  "correct_option": "PCC (Pyridinium chlorochromate)",
+  "question": "The most suitable reagent for the conversion of $\\ce{R-CH2-OH -> R-CHO}$ is"
+ },
+ "NCU16394": {
+  "option1": "Alcohols are weaker acids than water",
+  "option2": "Acidic strength of alcohols decreases in the order $\\ce{RCH2OH > R2CHOH > R3COH}$",
+  "option3": "Carbon-oxygen bond length in methanol $\\ce{CH3OH}$ is shorter than that of C–O bond length in phenol",
+  "option4": "The bond angle C–O–H in methanol is 108.9°",
+  "correct_option": "Carbon-oxygen bond length in methanol $\\ce{CH3OH}$ is shorter than that of C–O bond length in phenol"
+ },
+ "NCU16395": {
+  "option1": "Tertiary alcohol by $\\text{S}_\\text{N}2$",
+  "option2": "Secondary alcohol by $\\text{S}_\\text{N}1$",
+  "option3": "Tertiary alcohol by $\\text{S}_\\text{N}1$",
+  "option4": "Secondary alcohol by $\\text{S}_\\text{N}2$",
+  "correct_option": "Tertiary alcohol by $\\text{S}_\\text{N}1$"
+ },
+ "NCU16396": {
+  "option1": "$\\ce{MnO2}$",
+  "option2": "$\\ce{H2O2}$",
+  "option3": "$\\ce{OsO4}$",
+  "option4": "$\\ce{KMnO4}$",
+  "correct_option": "$\\ce{MnO2}$"
+ },
+ "NCU16397": {
+  "question": "The main product of the following reaction is\n$\\ce{C6H5CH2CH(OH)CH(CH3)2 ->[\\text{Conc. }\\ce{H2SO4}]}$",
+  "_img": {
+   "option1_image": "41_o1.png",
+   "option2_image": "41_o2.png",
+   "option3_image": "41_o3.png",
+   "option4_image": "41_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU16400": {
+  "option1": "a mixture of anisole and $\\ce{Mg(OH)Br}$",
+  "option2": "a mixture of benzene and $\\ce{Mg(OMe)Br}$",
+  "option3": "a mixture of toluene and $\\ce{Mg(OH)Br}$",
+  "option4": "a mixture of phenol and $\\ce{Mg(Me)Br}$",
+  "correct_option": "a mixture of benzene and $\\ce{Mg(OMe)Br}$"
+ },
+ "NCU16402": {
+  "option1": "conc. HCl + $\\ce{ZnCl2}$",
+  "option2": "conc. $\\ce{H3PO4}$",
+  "option3": "HBr",
+  "option4": "conc. HCl",
+  "correct_option": "conc. $\\ce{H3PO4}$"
+ },
+ "NCU16403": {
+  "option1": "$\\ce{CH3CH2CH2CH2CH2OH}$",
+  "option2": "$\\mathrm{CH_3CH_2CH_2\\overset{\\overset{\\displaystyle O\\rlap{H}}{|}}{C}HCH_3}$",
+  "option3": "$\\mathrm{CH_3CH_2\\overset{\\overset{\\displaystyle C\\rlap{H_3}}{|}}{\\underset{\\underset{\\displaystyle O\\rlap{H}}{|}}{C}}CH_2CH_3}$",
+  "option4": "$\\mathrm{CH_3CH_2\\underset{\\underset{\\displaystyle C\\rlap{H_3}}{|}}{C}HCH_2CH_2OH}$",
+  "correct_option": "$\\mathrm{CH_3CH_2\\overset{\\overset{\\displaystyle C\\rlap{H_3}}{|}}{\\underset{\\underset{\\displaystyle O\\rlap{H}}{|}}{C}}CH_2CH_3}$",
+  "question": "Among the following compounds which can be dehydrated very easily?"
+ },
+ "NCU16404": {
+  "question": "The IUPAC name of the following compound is",
+  "_img": {
+   "question_image": "48_q.png"
+  }
+ },
+ "NCU16405": {
+  "question": "For which of the following parameters the structural isomers $\\ce{C2H5OH}$ and $\\ce{CH3OCH3}$ would be expected to have the same values? (Assume ideal behaviour)"
+ },
+ "NCU16408": {
+  "option1": "oxidation with alkaline $\\ce{KMnO4}$ followed by reaction with Fehling's solution",
+  "option2": "oxidation with acidic dichromate followed by reaction with Fehling's solution",
+  "option3": "oxidation by heating copper with acidic dichromate followed by reaction with Fehling's solution",
+  "option4": "oxidation with concentrated $\\ce{H2SO4}$ followed by reaction with Fehling's solution",
+  "correct_option": "oxidation by heating copper with acidic dichromate followed by reaction with Fehling's solution"
+ },
+ "NCU16409": {
+  "question": "The order of reactivity of the following alcohols towards concentrated HCl is",
+  "_img": {
+   "question_image": "53_q.png"
+  },
+  "correct_option": "IV > III > II > I"
+ },
+ "NCU16412": {
+  "option1": "catalytic reduction of carbon monoxide in presence of $\\ce{ZnO-Cr2O3}$",
+  "option2": "by reacting methane with steam at 900°C with a nickel catalyst",
+  "option3": "by reducing formaldehyde with lithium aluminium hydride",
+  "option4": "by reacting formaldehyde with aqueous sodium hydroxide solution",
+  "correct_option": "catalytic reduction of carbon monoxide in presence of $\\ce{ZnO-Cr2O3}$"
+ },
+ "NCU16414": {
+  "option1": "$\\mathrm{H_3C{-}\\underset{\\underset{\\displaystyle O}{\\|}}{C}{-}OC_2H_5}$",
+  "option2": "$\\ce{C2H6}$",
+  "option3": "$\\ce{C2H4}$",
+  "option4": "$\\ce{C2H2}$",
+  "correct_option": "$\\ce{C2H4}$",
+  "question": "Ethyl alcohol is heated with conc. $\\ce{H2SO4}$. The product formed is"
+ },
+ "NCU16415": {
+  "option1": "$\\ce{CS2}$",
+  "option2": "$\\ce{C2H5OH}$",
+  "option3": "$\\ce{CCl4}$",
+  "option4": "$\\ce{CHCl3}$",
+  "correct_option": "$\\ce{C2H5OH}$"
+ },
+ "NCU16416": {
+  "question": "Choose the correct option(s) for the following set of reactions.\n$\\ce{C6H10O ->[\\text{(i) MeMgBr}][\\text{(ii) }\\ce{H2O}] Q ->[\\text{conc. HCl}] S}$ (major)\n$\\ce{Q ->[\\text{20\\% }\\ce{H3PO4}\\text{, 360 K}] R}$ (major)\n$\\ce{R ->[\\text{HBr, Benzoyl peroxide}][\\Delta] U}$ (major)\n$\\ce{R ->[\\text{(i) }\\ce{H2}\\text{, Ni}][\\text{(ii) }\\ce{Br2}\\text{, }h\\nu] T}$ (major)\nWhich of the following statements (a)-(d) are correct?",
+  "_img": {
+   "question_image": "60_q.png"
+  }
+ }
+}
