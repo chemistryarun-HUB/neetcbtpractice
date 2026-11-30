@@ -1,182 +1,199 @@
 {
- "NCU16477": {
-  "question": "The difference in the reaction of phenol with bromine in chloroform and bromine in water medium is due to",
-  "option1": "Hyperconjugation in substrate",
-  "option2": "Polarity of solvent",
-  "option3": "Free radical formation",
-  "option4": "Electromeric effect of the substrate",
-  "correct_option": "Polarity of solvent"
- },
- "NCU16478": {
-  "option1": "Cumene",
-  "option2": "Benzenediazonium chloride",
-  "option3": "Benzal chloride",
-  "option4": "Ethylene glycol ketal",
-  "correct_option": "Benzenediazonium chloride"
- },
- "NCU16479": {
+ "NCU16501": {
   "_img": {
-   "option1_image": "123_o1.png",
-   "option2_image": "123_o2.png",
-   "option3_image": "123_o3.png",
-   "option4_image": "123_o4.png",
-   "question_image": "123_q.png"
+   "question_image": "145_q.png"
   },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option2"
+  "question": "Arrange the following compounds in order of decreasing acidity."
  },
- "NCU16480": {
+ "NCU16507": {
+  "question": "Consider the following reaction:\nThe electrophile involved in the above reaction is",
+  "option1": "dichloromethyl cation ($\\ce{^{+}CHCl2}$)",
+  "option2": "dichlorocarbene ($\\ce{:CCl2}$)",
+  "option3": "trichloromethyl anion ($\\ce{^{-}CCl3}$)",
+  "option4": "formyl cation ($\\ce{^{+}CHO}$)",
+  "correct_option": "dichlorocarbene ($\\ce{:CCl2}$)",
   "_img": {
-   "option1_image": "124_o1.png",
-   "option2_image": "124_o2.png",
-   "option3_image": "124_o3.png",
-   "option4_image": "124_o4.png"
-  },
-  "question": "A compound 'X' is acidic and it is soluble in NaOH solution, but insoluble in $\\ce{NaHCO3}$ solution. Compound 'X' also gives violet colour with neutral $\\ce{FeCl3}$ solution. The compound 'X' is",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option2"
- },
- "NCU16481": {
-  "question": "In the following reaction:\n$\\text{Cumene} + \\ce{O2 ->}\\text{ Cumene hydroperoxide}\\xrightarrow[\\ce{H2O}]{\\ce{H+}}$ A and B\nThe compounds A and B respectively are",
-  "option1": "Toluene, $\\ce{CH3COOH}$",
-  "option2": "Resorcinol, $\\ce{CH3COCH3}$",
-  "option3": "Phenol, $\\ce{CH3COCH3}$",
-  "option4": "Catechol, $\\ce{CH3COCH3}$",
-  "correct_option": "Phenol, $\\ce{CH3COCH3}$"
- },
- "NCU16482": {
-  "_img": {
-   "option1_image": "126_o1.png",
-   "option2_image": "126_o2.png",
-   "option3_image": "126_o3.png",
-   "option4_image": "126_o4.png",
-   "question_image": "126_q.png"
-  },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
- },
- "NCU16484": {
-  "_img": {
-   "option1_image": "128_o1.png",
-   "option2_image": "128_o2.png",
-   "option3_image": "128_o3.png",
-   "option4_image": "128_o4.png",
-   "question_image": "128_q.png"
-  },
-  "question": "The major product of the following reaction, if it occurs by $\\text{S}_\\text{N}2$ mechanism, is",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1"
- },
- "NCU16485": {
-  "question": "Phenol is converted into 4-bromophenol (major product) as shown below. The given reaction can occur in the presence of\n(A) Bromine water\n(B) $\\ce{Br2}$ in $\\ce{CS2}$, 273 K\n(C) $\\ce{Br2/FeBr3}$\n(D) $\\ce{Br2}$ in $\\ce{CHCl3}$, 273 K\nChoose the correct answer from the options given below.",
-  "option1": "(B), (C) and (D) only",
-  "option2": "(A) and (C) only",
-  "option3": "(B) and (D) only",
-  "option4": "(A), (B) and (D) only",
-  "correct_option": "(B), (C) and (D) only",
-  "option1_image": null,
-  "option2_image": null,
-  "option3_image": null,
-  "option4_image": null,
-  "_img": {
-   "question_image": "129_q.png"
+   "question_image": "151_q.png"
   }
  },
- "NCU16486": {
+ "NCU16508": {
+  "option1": "$\\ce{CH3CH2CH(OH)CH2CH3}$",
+  "option2": "$\\ce{C6H5CH2CH2OH}$",
+  "option3": "$\\ce{(CH3)2CHCH2OH}$",
+  "option4": "$\\ce{C6H5CH(OH)CH3}$",
+  "correct_option": "$\\ce{C6H5CH(OH)CH3}$"
+ },
+ "NCU16511": {
+  "question": "$\\ce{C6H5OH + C2H5I ->[\\ce{^{-}OC2H5}][\\text{Anhydrous }\\ce{C2H5OH}]}$ ?\nThe product is",
+  "option1": "$\\ce{C6H5OC2H5}$",
+  "option2": "$\\ce{C2H5OC2H5}$",
+  "option3": "$\\ce{C6H5OC6H5}$",
+  "option4": "$\\ce{C6H5I}$",
+  "correct_option": "$\\ce{C2H5OC2H5}$"
+ },
+ "NCU16512": {
+  "question": "When phenol is reacted with $\\ce{CHCl3}$ and NaOH followed by acidification, salicylaldehyde is obtained. Which of the following species is involved in the above mentioned reaction as an intermediate?"
+ },
+ "NCU16516": {
   "_img": {
-   "option1_image": "130_o1.png",
-   "option2_image": "130_o2.png",
-   "option3_image": "130_o3.png",
-   "option4_image": "130_o4.png",
-   "question_image": "130_q.png"
+   "question_image": "160_q.png"
   },
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1"
+  "question": "In the following reaction, the product(s) formed is (are)\n(a) P (major)\n(b) Q (minor)\n(c) R (minor)\n(d) S (major)\nChoose the correct option."
  },
- "NCU16487": {
+ "NCU16518": {
   "_img": {
-   "option1_image": "131_o1.png",
-   "option2_image": "131_o2.png",
-   "option3_image": "131_o3.png",
-   "option4_image": "131_o4.png",
-   "question_image": "131_q.png"
+   "question_image": "162_q.png"
   },
-  "question": "Identify A in the given reaction.",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option3"
+  "question": "In the following reaction, the intermediate(s) is (are)\n(a), (b), (c) and (d) as shown below.\nChoose the correct option."
  },
- "NCU16488": {
+ "NCU16519": {
+  "question": "The reaction of $\\ce{CH3CH=CH-C6H4-OH}$ (p-isomer) with HBr gives",
+  "option1": "$\\ce{CH3CHBrCH2-C6H4-OH}$",
+  "option2": "$\\ce{CH3CH2CHBr-C6H4-OH}$",
+  "option3": "$\\ce{CH3CHBrCH2-C6H4-Br}$",
+  "option4": "$\\ce{CH3CH2CHBr-C6H4-Br}$",
+  "correct_option": "$\\ce{CH3CH2CHBr-C6H4-OH}$"
+ },
+ "NCU16520": {
+  "question": "Consider the given chemical reaction sequence:\n$\\text{Phenol}\\xrightarrow{\\text{Conc. }\\ce{H2SO4}}\\text{Product A}\\xrightarrow{\\text{Conc. }\\ce{HNO3}}\\text{Product B}$\nTotal sum of oxygen atoms in product A and product B is ___."
+ },
+ "NCU16521": {
+  "question": "A trisubstituted compound 'A', $\\ce{C10H12O2}$ gives neutral $\\ce{FeCl3}$ test positive. Treatment of compound 'A' with NaOH and $\\ce{CH3Br}$ gives $\\ce{C11H14O2}$, with hydroiodic acid gives methyl iodide and with hot conc. NaOH gives a compound B, $\\ce{C10H12O2}$. Compound 'A' also decolorises alkaline $\\ce{KMnO4}$. The number of π bond/s present in the compound 'A' is ___."
+ },
+ "NCU16522": {
+  "question": "Compound (P) on nitration with dil. $\\ce{HNO3}$ yields two isomers (A) and (B). These isomers can be separated by steam distillation. Isomers (A) and (B) show the intramolecular and intermolecular hydrogen bonding respectively. Compound (P) on reaction with conc. $\\ce{HNO3}$ yields a yellow compound (C), a strong acid. The number of oxygen atoms present in compound (C) is ___."
+ },
+ "NCU16523": {
+  "question": "Match List-I (Reactions) with List-II (Products).",
+  "col_a1": "$\\ce{C6H5NH2}\\xrightarrow[\\text{(ii) }\\ce{H2O}\\text{, warm}]{\\text{(i) }\\ce{NaNO2 + HCl}}$",
+  "col_a2": "$\\ce{C6H5OH}\\xrightarrow[\\ce{H2SO4}]{\\ce{Na2Cr2O7}}$",
+  "col_a3": "$\\ce{C6H5OH}\\xrightarrow[\\text{(ii) }\\ce{H+}]{\\text{(i) }\\ce{CHCl3}\\text{ + aq. NaOH}}$",
+  "col_a4": "$\\ce{C6H5OH}\\xrightarrow[\\text{(ii) }\\ce{CO2}\\text{, (iii) }\\ce{H+}]{\\text{(i) NaOH}}$",
+  "col_b1": "Salicylaldehyde",
+  "col_b2": "Phenol",
+  "col_b3": "Salicylic acid",
+  "col_b4": "p-Benzoquinone"
+ },
+ "NCU16524": {
+  "question": "Match List-I (Reactants) with List-II (Product).",
+  "question_type": "Match the Column",
+  "question_image": null,
+  "mtc_label_a": "upper",
+  "mtc_label_b": "roman_upper",
+  "col_a1": "Phenol, Zn/Δ",
+  "col_a2": "Phenol, $\\ce{CHCl3}$, NaOH, HCl",
+  "col_a3": "Phenol, $\\ce{CO2}$, NaOH, HCl",
+  "col_a4": "Phenol, conc. $\\ce{HNO3}$",
+  "col_b1": "Salicylaldehyde",
+  "col_b2": "Salicylic acid",
+  "col_b3": "Benzene",
+  "col_b4": "Picric acid"
+ },
+ "NCU16525": {
+  "question": "Match List-I (Reaction) with List-II (Reagent(s)).",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper",
+  "mtc_label_b": "roman_upper",
+  "option1": "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+  "option2": "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)",
+  "option3": "(A)-(IV), (B)-(I), (C)-(III), (D)-(II)",
+  "option4": "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)",
+  "correct_option": "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
+  "col_a1": "",
+  "col_a2": "",
+  "col_a3": "",
+  "col_a4": "",
+  "col_b1": "$\\ce{Na2Cr2O7}$, $\\ce{H2SO4}$",
+  "col_b2": "(i) NaOH (ii) $\\ce{CH3Cl}$",
+  "col_b3": "(i) NaOH, $\\ce{CHCl3}$ (ii) NaOH (iii) HCl",
+  "col_b4": "(i) NaOH (ii) $\\ce{CO2}$ (iii) HCl",
   "_img": {
-   "question_image": "132_q.png"
-  },
-  "question": "The increasing order of boiling points of the following compounds is"
+   "col_a1_image": "169_a1.png",
+   "col_a2_image": "169_a2.png",
+   "col_a3_image": "169_a3.png",
+   "col_a4_image": "169_a4.png"
+  }
  },
- "NCU16491": {
-  "option1": "Phenol and isopropanol",
-  "option2": "Acetophenone and methanol",
-  "option3": "Phenol and acetone",
-  "option4": "Benzene and acetone",
-  "correct_option": "Phenol and acetone"
+ "NCU16526": {
+  "question": "Match List-I (Compound) with List-II ($\\text{p}K_\\text{a}$ value)."
  },
- "NCU16492": {
+ "NCU16527": {
+  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nWhich of the following reagents is used in the above reaction?",
+  "option1": "aq. NaOH + $\\ce{CH3Cl}$",
+  "option2": "aq. NaOH + $\\ce{CH2Cl2}$",
+  "option3": "aq. NaOH + $\\ce{CHCl3}$",
+  "option4": "aq. NaOH + $\\ce{CCl4}$",
+  "correct_option": "aq. NaOH + $\\ce{CHCl3}$",
   "_img": {
-   "option1_image": "136_o1.png",
-   "option2_image": "136_o2.png",
-   "option3_image": "136_o3.png",
-   "option4_image": "136_o4.png",
-   "question_image": "136_q.png"
-  },
-  "question": "The major product of the following reaction is",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option4"
+   "question_image": "171_q.png"
+  }
  },
- "NCU16499": {
+ "NCU16528": {
+  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nThe electrophile in this reaction is",
+  "option1": "$\\ce{:CHCl}$",
+  "option2": "$\\ce{^{+}CHCl2}$",
+  "option3": "$\\ce{:CCl2}$",
+  "option4": "$\\ce{^{.}CCl3}$",
+  "correct_option": "$\\ce{:CCl2}$",
   "_img": {
-   "option1_image": "143_o1.png",
-   "option2_image": "143_o2.png",
-   "option3_image": "143_o3.png",
-   "option4_image": "143_o4.png",
-   "question_image": "143_q.png"
-  },
-  "question": "The major product of the following reaction is",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "correct_option": "option1"
+   "question_image": "171_q.png"
+  }
  },
- "NCU16503": {
-  "option1": "o-nitrophenol shows intramolecular H-bonding",
-  "option2": "o-nitrophenol shows intermolecular H-bonding",
-  "option3": "melting point of o-nitrophenol is lower than those of m- and p-isomers",
-  "option4": "o-nitrophenol is more volatile in steam than those of m- and p-isomers",
-  "correct_option": "o-nitrophenol shows intramolecular H-bonding"
+ "NCU16529": {
+  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nThe structure of the intermediate I is",
+  "_img": {
+   "question_image": "171_q.png"
+  }
  },
- "NCU16504": {
-  "question": "Phenol is heated with a solution of mixture of KBr and $\\ce{KBrO3}$. The major product obtained in the above reaction is"
+ "NCU16531": {
+  "question": "Given below are two statements:\nStatement I: Bromination of phenol in solvent with low polarity such as $\\ce{CHCl3}$ or $\\ce{CS2}$ requires Lewis acid catalyst.\nStatement II: The Lewis acid catalyst polarises the bromine to generate $\\ce{Br+}$.\nChoose the correct option."
  },
- "NCU16502": {
-  "question": "The compound that does not liberate $\\ce{CO2}$, on treatment with aqueous sodium bicarbonate solution, is"
+ "NCU16536": {
+  "question": "Phenol can be converted into aspirin by the following sequence of reagents:",
+  "option1": "(i) NaOH, $\\ce{CO2}$, 400 K, 4–7 atm; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$",
+  "option2": "(i) $\\ce{CHCl3}$, NaOH; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$",
+  "option3": "(i) $\\ce{CH3COCl}$, pyridine; (ii) $\\ce{KMnO4}$, $\\ce{H+}$",
+  "option4": "(i) NaOH, $\\ce{CO2}$, 400 K; (ii) $\\ce{H+}$; (iii) $\\ce{CH3OH}$, $\\ce{H+}$",
+  "correct_option": "(i) NaOH, $\\ce{CO2}$, 400 K, 4–7 atm; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$"
+ },
+ "NCU16537": {
+  "question": "Although phenoxide ion has more number of resonating structures than benzoate ion, benzoic acid is a stronger acid than phenol. This is because",
+  "option1": "in phenoxide ion, the negative charge is mostly on less electronegative carbon atoms, while in benzoate ion it is spread over two equivalent oxygen atoms",
+  "option2": "phenol forms stronger intermolecular hydrogen bonds than benzoic acid",
+  "option3": "the phenyl ring withdraws electrons more strongly from the –OH of phenol than from the –COOH group",
+  "option4": "the resonance structures of phenoxide ion are all equivalent, so they give no stabilisation",
+  "correct_option": "in phenoxide ion, the negative charge is mostly on less electronegative carbon atoms, while in benzoate ion it is spread over two equivalent oxygen atoms"
+ },
+ "NCU16538": {
+  "question": "A compound D ($\\ce{C8H10O}$) upon treatment with an alkaline solution of iodine gives a yellow precipitate. The filtrate on acidification gives a white solid E ($\\ce{C7H6O2}$). D and E, respectively, are",
+  "option1": "Acetophenone and benzoic acid",
+  "option2": "1-Phenylethanol and benzoic acid",
+  "option3": "2-Phenylethanol and phenylacetic acid",
+  "option4": "4-Ethylphenol and benzoic acid",
+  "correct_option": "1-Phenylethanol and benzoic acid"
+ },
+ "NCU16539": {
+  "question": "The final product of the following reaction sequence is\n$\\ce{C6H5SO3H ->[\\text{fuming }\\ce{H2SO4}] ? ->[\\text{1. NaOH (fuse)}][\\text{2. }\\ce{H+}]}$ ?",
+  "option1": "Catechol (benzene-1,2-diol)",
+  "option2": "Resorcinol (benzene-1,3-diol)",
+  "option3": "Quinol (benzene-1,4-diol)",
+  "option4": "Phenol",
+  "correct_option": "Resorcinol (benzene-1,3-diol)"
+ },
+ "NCU16540": {
+  "question": "Complete the following reaction:\n$\\ce{C6H5SO3H ->[?] C6H5OH ->[\\ce{CHCl3/NaOH}]}$ ?\nThe reagent (?) and the final product, respectively, are",
+  "option1": "(i) aq. NaOH, reflux; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde",
+  "option2": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 4-hydroxybenzaldehyde",
+  "option3": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde",
+  "option4": "(i) Zn/HCl, Δ; (ii) $\\ce{H+}$ and 2-hydroxybenzoic acid",
+  "correct_option": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde"
+ },
+ "NCU16541": {
+  "question": "Phenol is an acid but it does not react with sodium bicarbonate because",
+  "option1": "phenol is insoluble in water, so it cannot react with aqueous $\\ce{NaHCO3}$",
+  "option2": "$\\ce{NaHCO3}$ is too weak a base to react with any acid",
+  "option3": "phenol is a weaker acid than carbonic acid",
+  "option4": "phenoxide ion is less stable than bicarbonate ion because it has no resonance",
+  "correct_option": "phenol is a weaker acid than carbonic acid"
  }
 }
