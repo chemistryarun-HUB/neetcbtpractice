@@ -1,0 +1,106 @@
+{
+ "NCU16417": {
+  "_img": {
+   "option1_image": "61_o1.png",
+   "option2_image": "61_o2.png",
+   "option3_image": "61_o3.png",
+   "option4_image": "61_o4.png",
+   "question_image": "61_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2",
+  "question": "In the following reaction sequence, the correct structure(s) of X is (are)"
+ },
+ "NCU16418": {
+  "question": "The correct combination of names for isomeric alcohols with molecular formula $\\ce{C4H10O}$ is/are\n(a) tert-butanol and 2-methylpropan-2-ol\n(b) tert-butanol and 1,1-dimethylethan-1-ol\n(c) n-butanol and butan-1-ol\n(d) iso-butyl alcohol and 2-methylpropan-1-ol\nChoose the correct option."
+ },
+ "NCU16421": {
+  "question": "If the reaction sequence given below is carried out with 15 moles of acetylene, the amount of the product D formed (in g) is ___.\n$\\ce{HC#CH}\\xrightarrow[\\text{(red hot)}]{\\text{Iron tube}}\\underset{(80\\%)}{\\text{(A)}}\\xrightarrow[\\ce{AlCl3}]{\\ce{CH3CH2CH2Cl}}\\underset{(50\\%)}{\\text{(B)}}$\n$\\text{(B)}\\xrightarrow[-\\ce{CH3COCH3}]{\\text{1. }\\ce{O2}\\text{, 2. }\\ce{H3O+}}\\underset{(50\\%)}{\\text{(C)}}\\xrightarrow[\\text{pyridine}]{\\ce{CH3COCl}}\\underset{(100\\%)}{\\text{(D)}}$\nThe yields of A, B, C and D are given in parentheses. [Given: Atomic mass of H = 1, C = 12, O = 16, Cl = 35]"
+ },
+ "NCU16422": {
+  "question": "The desired product X can be prepared by reacting the major product of the reactions in List-I with one or more appropriate reagents in List-II. (Given order of migratory aptitude: aryl > alkyl > hydrogen)",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper_pu",
+  "mtc_label_b": "num",
+  "col_a1": "",
+  "col_a2": "",
+  "col_a3": "",
+  "col_a4": "",
+  "col_b1": "$\\ce{I2}$, NaOH",
+  "col_b2": "$\\ce{[Ag(NH3)2]OH}$",
+  "col_b3": "Fehling solution",
+  "col_b4": "HCHO, NaOH",
+  "col_b5": "NaOBr",
+  "_img": {
+   "question_image": "66_q.png",
+   "col_a1_image": "66_a1.png",
+   "col_a2_image": "66_a2.png",
+   "col_a3_image": "66_a3.png",
+   "col_a4_image": "66_a4.png"
+  }
+ },
+ "NCU16423": {
+  "question": "Match the chemical conversions in List-I with the appropriate reagents in List-II and select the correct answer using the code given below the lists.",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper_pu",
+  "mtc_label_b": "num",
+  "col_a1": "",
+  "col_a2": "",
+  "col_a3": "",
+  "col_a4": "",
+  "col_b1": "(i) $\\ce{Hg(OAc)2}$; (ii) $\\ce{NaBH4}$",
+  "col_b2": "NaOEt",
+  "col_b3": "Et–Br",
+  "col_b4": "(i) $\\ce{BH3}$; (ii) $\\ce{H2O2/NaOH}$",
+  "_img": {
+   "col_a1_image": "67_a1.png",
+   "col_a2_image": "67_a2.png",
+   "col_a3_image": "67_a3.png",
+   "col_a4_image": "67_a4.png"
+  }
+ },
+ "NCU16424": {
+  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nCompound H is formed by the reaction of",
+  "_img": {
+   "question_image": "68_q.png"
+  }
+ },
+ "NCU16425": {
+  "_img": {
+   "option1_image": "69_o1.png",
+   "option2_image": "69_o2.png",
+   "option3_image": "69_o3.png",
+   "option4_image": "69_o4.png",
+   "question_image": "68_q.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1",
+  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nThe structure of compound I is"
+ },
+ "NCU16426": {
+  "question": "Read the following passage:\nA tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K. Compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M (structure given below).\nThe structures of compounds J, K and L, respectively, are",
+  "_img": {
+   "question_image": "68_q.png"
+  },
+  "option1": "$\\ce{PhCOCH3}$, $\\ce{PhCH2COCH3}$ and $\\ce{PhCH2COO^{-}K^{+}}$",
+  "option2": "$\\ce{PhCHO}$, $\\ce{PhCH2CHO}$ and $\\ce{PhCOO^{-}K^{+}}$",
+  "option3": "$\\ce{PhCOCH3}$, $\\ce{PhCH2CHO}$ and $\\ce{CH3COO^{-}K^{+}}$",
+  "option4": "$\\ce{PhCHO}$, $\\ce{PhCOCH3}$ and $\\ce{PhCOO^{-}K^{+}}$",
+  "correct_option": "$\\ce{PhCHO}$, $\\ce{PhCOCH3}$ and $\\ce{PhCOO^{-}K^{+}}$"
+ },
+ "NCU16428": {
+  "question": "Given below are two statements, one is labelled as Assertion (A) and the other is labelled as Reason (R).\nAssertion (A): Order of acidic nature of the compounds A, B and C given below is A > B > C.\nReason (R): Fluoro is a stronger electron withdrawing group than chloro group.\nIn the light of the above statements, choose the correct answer.",
+  "_img": {
+   "question_image": "72_q.png"
+  }
+ },
+ "NCU16429": {
+  "question": "Given below are two statements:\nStatement I: On heating with $\\ce{KHSO4}$, glycerol is dehydrated and acrolein is formed.\nStatement II: Acrolein has fruity odour and can be used to test glycerol's presence.\nChoose the correct option."
+ }
+}
