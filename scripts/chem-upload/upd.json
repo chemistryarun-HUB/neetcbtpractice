@@ -1,199 +1,382 @@
 {
- "NCU16501": {
+ "NCU16542": {
+  "question": "Complete the following conversion:\nPhenol $\\xrightarrow{?}$ Salicylaldehyde\nThe reagent (?) is",
+  "option1": "$\\ce{O3}$, then Zn/$\\ce{H2O}$",
+  "option2": "$\\ce{CO2}$, NaOH, then $\\ce{H+}$",
+  "option3": "$\\ce{CHCl3}$, aq. NaOH, then $\\ce{H+}$",
+  "option4": "HCHO, NaOH",
+  "correct_option": "$\\ce{CHCl3}$, aq. NaOH, then $\\ce{H+}$"
+ },
+ "NCU16543": {
+  "question": "A compound of molecular formula $\\ce{C7H8O}$ is insoluble in water and dilute sodium bicarbonate but dissolves in dilute aqueous sodium hydroxide and gives a characteristic colour with aqueous $\\ce{FeCl3}$. On treatment with bromine water, it readily gives a precipitate of $\\ce{C7H5OBr3}$. The compound is",
+  "option1": "o-Cresol",
+  "option2": "m-Cresol",
+  "option3": "p-Cresol",
+  "option4": "Benzyl alcohol",
+  "correct_option": "m-Cresol"
+ },
+ "NCU16544": {
+  "question": "p-Xylene is reacted with concentrated sulphuric acid and the resultant product is fused with KOH, followed by acidification. The product is",
+  "option1": "2,5-Dimethylphenol",
+  "option2": "2,4-Dimethylphenol",
+  "option3": "2,5-Dimethylbenzenesulphonic acid",
+  "option4": "Terephthalic acid",
+  "correct_option": "2,5-Dimethylphenol"
+ },
+ "NCU16545": {
+  "question": "Phenol is acidic because of resonance stabilisation of its conjugate base, namely ___.",
+  "option1": "Benzyl cation",
+  "option2": "Phenoxide ion",
+  "option3": "Cyclohexadienyl cation",
+  "option4": "Phenyl carbanion",
+  "correct_option": "Phenoxide ion"
+ },
+ "NCU16546": {
+  "question": "Formation of phenol from chlorobenzene is an example of ___ aromatic substitution.",
+  "option1": "Electrophilic",
+  "option2": "Free radical",
+  "option3": "Nucleophilic",
+  "option4": "Elimination–addition free radical",
+  "correct_option": "Nucleophilic"
+ },
+ "NCU16547": {
+  "question": "The acidity of phenol is due to the ___ of its anion.",
+  "option1": "Inductive destabilisation",
+  "option2": "Hyperconjugation",
+  "option3": "Steric strain",
+  "option4": "Resonance stabilisation",
+  "correct_option": "Resonance stabilisation"
+ },
+ "NCU16549": {
+  "question": "Which one of the following reactions will not lead to the desired ether formation in major proportion?\n(iso-Bu = isobutyl, sec-Bu = sec-butyl, n-Pr = n-propyl, $^t$Bu = tert-butyl, Et = ethyl)",
+  "option1": "$^t\\text{BuO}^{-}\\text{Na}^{+}$ + EtBr → $^t$Bu–O–Et",
+  "option2": "Cyclohexyl–$\\text{O}^{-}\\text{Na}^{+}$ + $\\ce{CH3Br}$ → Cyclohexyl–O–$\\ce{CH3}$",
+  "option3": "$\\text{Na}^{+}\\,{}^{-}$O–Ph + n-PrBr → n-Pr–O–Ph",
+  "option4": "iso-Bu$\\text{O}^{-}\\text{Na}^{+}$ + sec-BuBr → sec-Bu–O–iso-Bu",
+  "correct_option": "iso-Bu$\\text{O}^{-}\\text{Na}^{+}$ + sec-BuBr → sec-Bu–O–iso-Bu"
+ },
+ "NCU16550": {
   "_img": {
-   "question_image": "145_q.png"
+   "option1_image": "194_o1.png",
+   "option2_image": "194_o2.png",
+   "option3_image": "194_o3.png",
+   "option4_image": "194_o4.png"
   },
-  "question": "Arrange the following compounds in order of decreasing acidity."
+  "question": "Which one of the following, with HBr, will give a phenol?",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
  },
- "NCU16507": {
-  "question": "Consider the following reaction:\nThe electrophile involved in the above reaction is",
-  "option1": "dichloromethyl cation ($\\ce{^{+}CHCl2}$)",
-  "option2": "dichlorocarbene ($\\ce{:CCl2}$)",
-  "option3": "trichloromethyl anion ($\\ce{^{-}CCl3}$)",
-  "option4": "formyl cation ($\\ce{^{+}CHO}$)",
-  "correct_option": "dichlorocarbene ($\\ce{:CCl2}$)",
+ "NCU16552": {
+  "question": "Major product formed in the following reaction is a mixture of",
+  "option1": "Iodocyclohexane and $\\ce{(CH3)3CI}$",
+  "option2": "Iodocyclohexane and $\\ce{(CH3)3COH}$",
+  "option3": "Cyclohexanol and $\\ce{(CH3)3CI}$",
+  "option4": "Cyclohexanol and $\\ce{(CH3)3COH}$",
+  "correct_option": "Cyclohexanol and $\\ce{(CH3)3CI}$",
   "_img": {
-   "question_image": "151_q.png"
+   "question_image": "196_q.png"
   }
  },
- "NCU16508": {
-  "option1": "$\\ce{CH3CH2CH(OH)CH2CH3}$",
-  "option2": "$\\ce{C6H5CH2CH2OH}$",
-  "option3": "$\\ce{(CH3)2CHCH2OH}$",
-  "option4": "$\\ce{C6H5CH(OH)CH3}$",
-  "correct_option": "$\\ce{C6H5CH(OH)CH3}$"
- },
- "NCU16511": {
-  "question": "$\\ce{C6H5OH + C2H5I ->[\\ce{^{-}OC2H5}][\\text{Anhydrous }\\ce{C2H5OH}]}$ ?\nThe product is",
-  "option1": "$\\ce{C6H5OC2H5}$",
-  "option2": "$\\ce{C2H5OC2H5}$",
-  "option3": "$\\ce{C6H5OC6H5}$",
-  "option4": "$\\ce{C6H5I}$",
-  "correct_option": "$\\ce{C2H5OC2H5}$"
- },
- "NCU16512": {
-  "question": "When phenol is reacted with $\\ce{CHCl3}$ and NaOH followed by acidification, salicylaldehyde is obtained. Which of the following species is involved in the above mentioned reaction as an intermediate?"
- },
- "NCU16516": {
+ "NCU16553": {
   "_img": {
-   "question_image": "160_q.png"
+   "option1_image": "197_o1.png",
+   "option2_image": "197_o2.png",
+   "option3_image": "197_o3.png",
+   "option4_image": "197_o4.png",
+   "question_image": "197_q.png"
   },
-  "question": "In the following reaction, the product(s) formed is (are)\n(a) P (major)\n(b) Q (minor)\n(c) R (minor)\n(d) S (major)\nChoose the correct option."
+  "question": "The major product (P) in the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
  },
- "NCU16518": {
+ "NCU16554": {
+  "option1": "Benzene, MeBr",
+  "option2": "Ph–Br, $\\ce{MeO-Na+}$",
+  "option3": "$\\ce{PhO-Na+}$, MeBr",
+  "option4": "$\\ce{PhO-Na+}$, MeOH",
+  "correct_option": "$\\ce{PhO-Na+}$, MeBr"
+ },
+ "NCU16555": {
   "_img": {
-   "question_image": "162_q.png"
+   "option1_image": "199_o1.png",
+   "option2_image": "199_o2.png",
+   "option3_image": "199_o3.png",
+   "option4_image": "199_o4.png",
+   "question_image": "199_q.png"
   },
-  "question": "In the following reaction, the intermediate(s) is (are)\n(a), (b), (c) and (d) as shown below.\nChoose the correct option."
+  "question": "'A' and 'B' formed in the following set of reactions are",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
  },
- "NCU16519": {
-  "question": "The reaction of $\\ce{CH3CH=CH-C6H4-OH}$ (p-isomer) with HBr gives",
-  "option1": "$\\ce{CH3CHBrCH2-C6H4-OH}$",
-  "option2": "$\\ce{CH3CH2CHBr-C6H4-OH}$",
-  "option3": "$\\ce{CH3CHBrCH2-C6H4-Br}$",
-  "option4": "$\\ce{CH3CH2CHBr-C6H4-Br}$",
-  "correct_option": "$\\ce{CH3CH2CHBr-C6H4-OH}$"
- },
- "NCU16520": {
-  "question": "Consider the given chemical reaction sequence:\n$\\text{Phenol}\\xrightarrow{\\text{Conc. }\\ce{H2SO4}}\\text{Product A}\\xrightarrow{\\text{Conc. }\\ce{HNO3}}\\text{Product B}$\nTotal sum of oxygen atoms in product A and product B is ___."
- },
- "NCU16521": {
-  "question": "A trisubstituted compound 'A', $\\ce{C10H12O2}$ gives neutral $\\ce{FeCl3}$ test positive. Treatment of compound 'A' with NaOH and $\\ce{CH3Br}$ gives $\\ce{C11H14O2}$, with hydroiodic acid gives methyl iodide and with hot conc. NaOH gives a compound B, $\\ce{C10H12O2}$. Compound 'A' also decolorises alkaline $\\ce{KMnO4}$. The number of π bond/s present in the compound 'A' is ___."
- },
- "NCU16522": {
-  "question": "Compound (P) on nitration with dil. $\\ce{HNO3}$ yields two isomers (A) and (B). These isomers can be separated by steam distillation. Isomers (A) and (B) show the intramolecular and intermolecular hydrogen bonding respectively. Compound (P) on reaction with conc. $\\ce{HNO3}$ yields a yellow compound (C), a strong acid. The number of oxygen atoms present in compound (C) is ___."
- },
- "NCU16523": {
-  "question": "Match List-I (Reactions) with List-II (Products).",
-  "col_a1": "$\\ce{C6H5NH2}\\xrightarrow[\\text{(ii) }\\ce{H2O}\\text{, warm}]{\\text{(i) }\\ce{NaNO2 + HCl}}$",
-  "col_a2": "$\\ce{C6H5OH}\\xrightarrow[\\ce{H2SO4}]{\\ce{Na2Cr2O7}}$",
-  "col_a3": "$\\ce{C6H5OH}\\xrightarrow[\\text{(ii) }\\ce{H+}]{\\text{(i) }\\ce{CHCl3}\\text{ + aq. NaOH}}$",
-  "col_a4": "$\\ce{C6H5OH}\\xrightarrow[\\text{(ii) }\\ce{CO2}\\text{, (iii) }\\ce{H+}]{\\text{(i) NaOH}}$",
-  "col_b1": "Salicylaldehyde",
-  "col_b2": "Phenol",
-  "col_b3": "Salicylic acid",
-  "col_b4": "p-Benzoquinone"
- },
- "NCU16524": {
-  "question": "Match List-I (Reactants) with List-II (Product).",
-  "question_type": "Match the Column",
-  "question_image": null,
-  "mtc_label_a": "upper",
-  "mtc_label_b": "roman_upper",
-  "col_a1": "Phenol, Zn/Δ",
-  "col_a2": "Phenol, $\\ce{CHCl3}$, NaOH, HCl",
-  "col_a3": "Phenol, $\\ce{CO2}$, NaOH, HCl",
-  "col_a4": "Phenol, conc. $\\ce{HNO3}$",
-  "col_b1": "Salicylaldehyde",
-  "col_b2": "Salicylic acid",
-  "col_b3": "Benzene",
-  "col_b4": "Picric acid"
- },
- "NCU16525": {
-  "question": "Match List-I (Reaction) with List-II (Reagent(s)).",
-  "question_type": "Match the Column",
-  "mtc_label_a": "upper",
-  "mtc_label_b": "roman_upper",
-  "option1": "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
-  "option2": "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)",
-  "option3": "(A)-(IV), (B)-(I), (C)-(III), (D)-(II)",
-  "option4": "(A)-(II), (B)-(I), (C)-(III), (D)-(IV)",
-  "correct_option": "(A)-(IV), (B)-(III), (C)-(I), (D)-(II)",
-  "col_a1": "",
-  "col_a2": "",
-  "col_a3": "",
-  "col_a4": "",
-  "col_b1": "$\\ce{Na2Cr2O7}$, $\\ce{H2SO4}$",
-  "col_b2": "(i) NaOH (ii) $\\ce{CH3Cl}$",
-  "col_b3": "(i) NaOH, $\\ce{CHCl3}$ (ii) NaOH (iii) HCl",
-  "col_b4": "(i) NaOH (ii) $\\ce{CO2}$ (iii) HCl",
+ "NCU16557": {
   "_img": {
-   "col_a1_image": "169_a1.png",
-   "col_a2_image": "169_a2.png",
-   "col_a3_image": "169_a3.png",
-   "col_a4_image": "169_a4.png"
+   "option1_image": "201_o1.png",
+   "option2_image": "201_o2.png",
+   "option3_image": "201_o3.png",
+   "option4_image": "201_o4.png",
+   "question_image": "201_q.png"
+  },
+  "question": "The major product of the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16558": {
+  "_img": {
+   "option1_image": "202_o1.png",
+   "option2_image": "202_o2.png",
+   "option3_image": "202_o3.png",
+   "option4_image": "202_o4.png",
+   "question_image": "202_q.png"
+  },
+  "question": "Compound I is heated with conc. HI to give a hydroxy compound A which is further heated with Zn dust to give compound B. Identify A and B.",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
+ },
+ "NCU16559": {
+  "_img": {
+   "option1_image": "203_o1.png",
+   "option2_image": "203_o2.png",
+   "option3_image": "203_o3.png",
+   "option4_image": "203_o4.png",
+   "question_image": "203_q.png"
+  },
+  "question": "The major product formed in the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
+ },
+ "NCU16560": {
+  "question": "Main products formed during a reaction of 1-methoxynaphthalene with hydroiodic acid are",
+  "option1": "1-Iodonaphthalene and $\\ce{CH3I}$",
+  "option2": "1-Naphthol and $\\ce{CH3I}$",
+  "option3": "1-Naphthol and $\\ce{CH3OH}$",
+  "option4": "1-Iodonaphthalene and $\\ce{CH3OH}$",
+  "correct_option": "1-Naphthol and $\\ce{CH3I}$"
+ },
+ "NCU16561": {
+  "_img": {
+   "option1_image": "205_o1.png",
+   "option2_image": "205_o2.png",
+   "option3_image": "205_o3.png",
+   "option4_image": "205_o4.png",
+   "question_image": "205_q.png"
+  },
+  "question": "The major aromatic product C in the following reaction sequence will be",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16562": {
+  "option1": "$\\ce{C6H5-O-CH2-CH=CH2}$",
+  "option2": "$\\ce{C6H5-CH2-O-CH=CH2}$",
+  "option3": "$\\ce{C6H5-O-CH=CH-CH3}$",
+  "option4": "$\\ce{H3C-C6H4-O-CH=CH2}$",
+  "correct_option": "$\\ce{C6H5-CH2-O-CH=CH2}$",
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU16563": {
+  "question": "The major product [B] in the following reactions is\n$\\mathrm{CH_3{-}CH_2{-}\\overset{\\overset{\\displaystyle CH_3}{|}}{C}H{-}CH_2{-}OCH_2{-}CH_3}\\xrightarrow[\\text{Heat}]{\\text{HI}}[\\text{A}]\\text{ alcohol}\\xrightarrow[\\Delta]{\\ce{H2SO4}}[\\text{B}]$",
+  "option1": "$\\ce{CH3-CH2-CH=CH-CH3}$",
+  "option2": "$\\ce{CH2=CH2}$",
+  "option3": "$\\mathrm{CH_3{-}CH{=}\\overset{\\overset{\\displaystyle CH_3}{|}}{C}{-}CH_3}$",
+  "option4": "$\\mathrm{CH_3{-}CH_2{-}\\overset{\\overset{\\displaystyle CH_3}{|}}{C}{=}CH_2}$",
+  "correct_option": "$\\mathrm{CH_3{-}CH{=}\\overset{\\overset{\\displaystyle CH_3}{|}}{C}{-}CH_3}$"
+ },
+ "NCU16564": {
+  "option3": "",
+  "option4": ""
+ },
+ "NCU16565": {
+  "_img": {
+   "option1_image": "209_o1.png",
+   "option2_image": "209_o2.png",
+   "option3_image": "209_o3.png",
+   "option4_image": "209_o4.png",
+   "question_image": "209_q.png"
+  },
+  "question": "The major product of the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16566": {
+  "_img": {
+   "option1_image": "210_o1.png",
+   "option2_image": "210_o2.png",
+   "option3_image": "210_o3.png",
+   "option4_image": "210_o4.png"
+  },
+  "question": "What will be the major product when m-cresol is reacted with propargyl bromide ($\\ce{HC#C-CH2Br}$) in presence of $\\ce{K2CO3}$ in acetone?",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU16568": {
+  "_img": {
+   "option1_image": "212_o1.png",
+   "option2_image": "212_o2.png",
+   "option3_image": "212_o3.png",
+   "option4_image": "212_o4.png",
+   "question_image": "212_q.png"
+  },
+  "question": "The major product formed in the following reaction is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4"
+ },
+ "NCU16569": {
+  "option1": "$\\ce{C4-O5}$",
+  "option2": "$\\ce{O2-C3}$",
+  "option3": "$\\ce{O5-C6}$",
+  "option4": "$\\ce{C1-O2}$",
+  "correct_option": "$\\ce{O2-C3}$",
+  "question": "On treatment of the following compound with a strong acid, the most susceptible site for bond cleavage is",
+  "_img": {
+   "question_image": "213_q.png"
   }
  },
- "NCU16526": {
-  "question": "Match List-I (Compound) with List-II ($\\text{p}K_\\text{a}$ value)."
- },
- "NCU16527": {
-  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nWhich of the following reagents is used in the above reaction?",
-  "option1": "aq. NaOH + $\\ce{CH3Cl}$",
-  "option2": "aq. NaOH + $\\ce{CH2Cl2}$",
-  "option3": "aq. NaOH + $\\ce{CHCl3}$",
-  "option4": "aq. NaOH + $\\ce{CCl4}$",
-  "correct_option": "aq. NaOH + $\\ce{CHCl3}$",
+ "NCU16570": {
   "_img": {
-   "question_image": "171_q.png"
+   "question_image": "214_q.png"
+  },
+  "question": "The total number of optically active compounds formed in the following reaction is"
+ },
+ "NCU16571": {
+  "_img": {
+   "question_image": "215_q.png"
+  },
+  "question": "The acidic hydrolysis of ether (X) shown below is fastest when"
+ },
+ "NCU16572": {
+  "question": "An ether (A), $\\ce{C5H12O}$, when heated with excess of hot concentrated HI produced two alkyl halides which when treated with NaOH yielded compounds (B) and (C). Oxidation of (B) and (C) gave a propanone and an ethanoic acid respectively. The IUPAC name of the ether (A) is",
+  "option1": "2-Ethoxypropane",
+  "option2": "Ethoxypropane",
+  "option3": "Methoxybutane",
+  "option4": "2-Methoxybutane",
+  "correct_option": "2-Ethoxypropane"
+ },
+ "NCU16574": {
+  "question": "In the reaction, $\\ce{C6H5-OCH3 ->[HBr]}$ the products are",
+  "option1": "$\\ce{Br-C6H4-OCH3}$ and $\\ce{H2}$",
+  "option2": "$\\ce{C6H5-Br}$ and $\\ce{CH3Br}$",
+  "option3": "$\\ce{C6H5-Br}$ and $\\ce{CH3OH}$",
+  "option4": "$\\ce{C6H5-OH}$ and $\\ce{CH3Br}$",
+  "correct_option": "$\\ce{C6H5-OH}$ and $\\ce{CH3Br}$"
+ },
+ "NCU16575": {
+  "question": "HBr reacts with $\\ce{CH2=CH-OCH3}$ under anhydrous conditions at room temperature to give",
+  "option1": "$\\ce{CH3CHO}$ and $\\ce{CH3Br}$",
+  "option2": "$\\ce{BrCH2CHO}$ and $\\ce{CH3OH}$",
+  "option3": "$\\ce{BrCH2-CH2-OCH3}$",
+  "option4": "$\\ce{H3C-CHBr-OCH3}$",
+  "correct_option": "$\\ce{H3C-CHBr-OCH3}$"
+ },
+ "NCU16577": {
+  "question": "The reaction products of $\\ce{C6H5OCH3 + HI ->[\\Delta]}$ are",
+  "option1": "$\\ce{C6H5OH + CH3I}$",
+  "option2": "$\\ce{C6H5I + CH3OH}$",
+  "option3": "$\\ce{C6H5CH3 + HOI}$",
+  "option4": "$\\ce{C6H6 + CH3OH}$",
+  "correct_option": "$\\ce{C6H5OH + CH3I}$"
+ },
+ "NCU16579": {
+  "_img": {
+   "question_image": "223_q.png"
+  },
+  "question": "Consider the following reaction sequence:\nThe ratio of number of oxygen atoms to bromine atoms in the product Q is ___ × $10^{-1}$."
+ },
+ "NCU16583": {
+  "question": "The main organic products formed when $\\ce{(CH3)2CHOCH3}$ is heated with excess HI are",
+  "option1": "$\\ce{(CH3)2CHOH}$ and $\\ce{CH3I}$",
+  "option2": "$\\ce{(CH3)2CHI}$ and $\\ce{CH3I}$",
+  "option3": "$\\ce{(CH3)2CHI}$ and $\\ce{CH3OH}$",
+  "option4": "$\\ce{CH3CH2CH2I}$ and $\\ce{CH3I}$",
+  "correct_option": "$\\ce{(CH3)2CHI}$ and $\\ce{CH3I}$"
+ },
+ "NCU16584": {
+  "question": "For the following reaction, the correct sequence of intermediate steps is",
+  "option1": "Protonation of –OH, loss of water to give an aryl cation, attack of the C=C on it",
+  "option2": "Protonation of the C=C to give a 2° carbocation, then attack of phenolic O on it and loss of $\\ce{H+}$",
+  "option3": "Protonation of the C=C to give a 1° carbocation, then attack of phenolic O on it and loss of $\\ce{H+}$",
+  "option4": "Loss of $\\ce{H+}$ from –OH, then attack of phenoxide on the C=C, then protonation of the carbanion",
+  "correct_option": "Protonation of the C=C to give a 2° carbocation, then attack of phenolic O on it and loss of $\\ce{H+}$",
+  "_img": {
+   "question_image": "228_q.png"
   }
  },
- "NCU16528": {
-  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nThe electrophile in this reaction is",
-  "option1": "$\\ce{:CHCl}$",
-  "option2": "$\\ce{^{+}CHCl2}$",
-  "option3": "$\\ce{:CCl2}$",
-  "option4": "$\\ce{^{.}CCl3}$",
-  "correct_option": "$\\ce{:CCl2}$",
-  "_img": {
-   "question_image": "171_q.png"
-  }
+ "NCU16585": {
+  "question": "2,2-Dimethyloxirane is cleaved by acid ($\\ce{H+}$) in methanol. The correct statement about the mechanism is",
+  "option1": "The epoxide oxygen is protonated and $\\ce{CH3OH}$ attacks the less substituted carbon by pure $\\text{S}_\\text{N}2$",
+  "option2": "The ring opens without protonation and $\\ce{CH3OH}$ attacks the more substituted carbon",
+  "option3": "The epoxide oxygen is protonated and $\\ce{CH3OH}$ attacks the more substituted (3°) carbon, which carries more positive charge",
+  "option4": "The ring opens by a free radical mechanism at the less substituted carbon",
+  "correct_option": "The epoxide oxygen is protonated and $\\ce{CH3OH}$ attacks the more substituted (3°) carbon, which carries more positive charge"
  },
- "NCU16529": {
-  "question": "Read the passage: Reimer-Tiemann reaction introduces an aldehyde group on to the aromatic ring of phenol, ortho to the hydroxyl group. This reaction involves electrophilic aromatic substitution. This is a general method for the synthesis of substituted salicylaldehydes as depicted below.\nThe structure of the intermediate I is",
-  "_img": {
-   "question_image": "171_q.png"
-  }
+ "NCU16586": {
+  "question": "Which of the following is the correct method for synthesising methyl t-butyl ether?\n(i) $\\ce{(CH3)3CBr + NaOMe ->}$\n(ii) $\\ce{CH3Br}$ + NaO-t-Bu →",
+  "option1": "(i), because 3° halides react fastest by $\\text{S}_\\text{N}2$",
+  "option2": "(ii), because $\\text{S}_\\text{N}2$ at $\\ce{CH3Br}$ is easy, while (i) gives mainly elimination (isobutylene)",
+  "option3": "Both (i) and (ii) give the ether in equal yield",
+  "option4": "Neither, because alkoxides do not react with alkyl halides",
+  "correct_option": "(ii), because $\\text{S}_\\text{N}2$ at $\\ce{CH3Br}$ is easy, while (i) gives mainly elimination (isobutylene)"
  },
- "NCU16531": {
-  "question": "Given below are two statements:\nStatement I: Bromination of phenol in solvent with low polarity such as $\\ce{CHCl3}$ or $\\ce{CS2}$ requires Lewis acid catalyst.\nStatement II: The Lewis acid catalyst polarises the bromine to generate $\\ce{Br+}$.\nChoose the correct option."
+ "NCU16588": {
+  "question": "An organic compound containing C, H and O exists in two isomeric forms A and B. An amount of 0.108 g of one of the isomers gives on combustion 0.308 g of $\\ce{CO2}$ and 0.072 g of $\\ce{H2O}$. A is insoluble in NaOH and $\\ce{NaHCO3}$ while B is soluble in NaOH. A reacts with concentrated HI to give compounds C and D. C can be separated from D by the ethanolic $\\ce{AgNO3}$ solution and D is soluble in NaOH. B reacts readily with bromine water to give compound E of molecular formula $\\ce{C7H5OBr3}$. A, B and E, respectively, are",
+  "option1": "Anisole, p-cresol, 2,4,6-tribromo-3-methylphenol",
+  "option2": "Benzyl alcohol, m-cresol, 2,4,6-tribromo-3-methylphenol",
+  "option3": "Anisole, m-cresol, 2,4,6-tribromo-3-methylphenol",
+  "option4": "Anisole, o-cresol, 4,6-dibromo-2-methylphenol",
+  "correct_option": "Anisole, m-cresol, 2,4,6-tribromo-3-methylphenol"
  },
- "NCU16536": {
-  "question": "Phenol can be converted into aspirin by the following sequence of reagents:",
-  "option1": "(i) NaOH, $\\ce{CO2}$, 400 K, 4–7 atm; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$",
-  "option2": "(i) $\\ce{CHCl3}$, NaOH; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$",
-  "option3": "(i) $\\ce{CH3COCl}$, pyridine; (ii) $\\ce{KMnO4}$, $\\ce{H+}$",
-  "option4": "(i) NaOH, $\\ce{CO2}$, 400 K; (ii) $\\ce{H+}$; (iii) $\\ce{CH3OH}$, $\\ce{H+}$",
-  "correct_option": "(i) NaOH, $\\ce{CO2}$, 400 K, 4–7 atm; (ii) $\\ce{H+}$; (iii) $\\ce{(CH3CO)2O}$, $\\ce{H+}$"
+ "NCU16589": {
+  "question": "Sodium metal can be used for drying diethyl ether but not ethanol, because",
+  "option1": "diethyl ether reacts with sodium only on heating",
+  "option2": "ethanol reacts with sodium to form sodium ethoxide and $\\ce{H2}$, while diethyl ether has no acidic hydrogen",
+  "option3": "sodium dissolves in ethanol without any reaction",
+  "option4": "ethanol is less polar than diethyl ether",
+  "correct_option": "ethanol reacts with sodium to form sodium ethoxide and $\\ce{H2}$, while diethyl ether has no acidic hydrogen"
  },
- "NCU16537": {
-  "question": "Although phenoxide ion has more number of resonating structures than benzoate ion, benzoic acid is a stronger acid than phenol. This is because",
-  "option1": "in phenoxide ion, the negative charge is mostly on less electronegative carbon atoms, while in benzoate ion it is spread over two equivalent oxygen atoms",
-  "option2": "phenol forms stronger intermolecular hydrogen bonds than benzoic acid",
-  "option3": "the phenyl ring withdraws electrons more strongly from the –OH of phenol than from the –COOH group",
-  "option4": "the resonance structures of phenoxide ion are all equivalent, so they give no stabilisation",
-  "correct_option": "in phenoxide ion, the negative charge is mostly on less electronegative carbon atoms, while in benzoate ion it is spread over two equivalent oxygen atoms"
+ "NCU16590": {
+  "question": "A compound (X) containing C, H and O is unreactive towards sodium. It does not add bromine. It also does not react with Schiff's reagent. On refluxing with an excess of hydriodic acid, (X) yields only one organic product (Y). On hydrolysis, (Y) yields a new compound (Z) which can be converted into (Y) by reaction with red phosphorus and iodine. The compound (Z) on oxidation with potassium permanganate gives a carboxylic acid. The equivalent weight of this acid is 60. X, Y and Z, respectively, are",
+  "option1": "Dimethyl ether, $\\ce{CH3I}$, $\\ce{CH3OH}$",
+  "option2": "Diethyl ether, $\\ce{C2H5I}$, $\\ce{C2H5OH}$",
+  "option3": "Ethyl methyl ether, $\\ce{C2H5I}$, $\\ce{C2H5OH}$",
+  "option4": "Diethyl ether, $\\ce{C2H5OH}$, $\\ce{C2H5I}$",
+  "correct_option": "Diethyl ether, $\\ce{C2H5I}$, $\\ce{C2H5OH}$"
  },
- "NCU16538": {
-  "question": "A compound D ($\\ce{C8H10O}$) upon treatment with an alkaline solution of iodine gives a yellow precipitate. The filtrate on acidification gives a white solid E ($\\ce{C7H6O2}$). D and E, respectively, are",
-  "option1": "Acetophenone and benzoic acid",
-  "option2": "1-Phenylethanol and benzoic acid",
-  "option3": "2-Phenylethanol and phenylacetic acid",
-  "option4": "4-Ethylphenol and benzoic acid",
-  "correct_option": "1-Phenylethanol and benzoic acid"
- },
- "NCU16539": {
-  "question": "The final product of the following reaction sequence is\n$\\ce{C6H5SO3H ->[\\text{fuming }\\ce{H2SO4}] ? ->[\\text{1. NaOH (fuse)}][\\text{2. }\\ce{H+}]}$ ?",
-  "option1": "Catechol (benzene-1,2-diol)",
-  "option2": "Resorcinol (benzene-1,3-diol)",
-  "option3": "Quinol (benzene-1,4-diol)",
-  "option4": "Phenol",
-  "correct_option": "Resorcinol (benzene-1,3-diol)"
- },
- "NCU16540": {
-  "question": "Complete the following reaction:\n$\\ce{C6H5SO3H ->[?] C6H5OH ->[\\ce{CHCl3/NaOH}]}$ ?\nThe reagent (?) and the final product, respectively, are",
-  "option1": "(i) aq. NaOH, reflux; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde",
-  "option2": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 4-hydroxybenzaldehyde",
-  "option3": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde",
-  "option4": "(i) Zn/HCl, Δ; (ii) $\\ce{H+}$ and 2-hydroxybenzoic acid",
-  "correct_option": "(i) NaOH, fuse; (ii) $\\ce{H+}$ and 2-hydroxybenzaldehyde"
- },
- "NCU16541": {
-  "question": "Phenol is an acid but it does not react with sodium bicarbonate because",
-  "option1": "phenol is insoluble in water, so it cannot react with aqueous $\\ce{NaHCO3}$",
-  "option2": "$\\ce{NaHCO3}$ is too weak a base to react with any acid",
-  "option3": "phenol is a weaker acid than carbonic acid",
-  "option4": "phenoxide ion is less stable than bicarbonate ion because it has no resonance",
-  "correct_option": "phenol is a weaker acid than carbonic acid"
+ "NCU16591": {
+  "option1": "Aldehydes",
+  "option2": "Carboxylic acids",
+  "option3": "Peroxides",
+  "option4": "Esters",
+  "correct_option": "Peroxides"
  }
 }
