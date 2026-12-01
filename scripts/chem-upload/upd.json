@@ -1,0 +1,194 @@
+{
+ "NCU17527": {
+  "question": "Positive Tollens' test is observed for\nChoose the correct answer from the options given below:",
+  "option1": "(a) and (b) only",
+  "option2": "(a), (b) and (c) only",
+  "option3": "(b) and (c) only",
+  "option4": "(a), (b), (c) and (d)",
+  "correct_option": "(a), (b) and (c) only"
+ },
+ "NCU17528": {
+  "question": "Reagent(s) which can be used to bring about the following transformation is(are)\n(a) $\\ce{LiAlH4}$ in $\\ce{(C2H5)2O}$\n(b) $\\ce{BH3}$ in THF\n(c) $\\ce{NaBH4}$ in $\\ce{C2H5OH}$\n(d) Raney Ni/$\\ce{H2}$ in THF\nChoose the correct answer from the options given below:",
+  "option1": "(a) only",
+  "option2": "(b) and (c) only",
+  "option3": "(c) and (d) only",
+  "option4": "(c) only",
+  "correct_option": "(c) only",
+  "_img": {
+   "question_image": "b5/182_q.png"
+  }
+ },
+ "NCU17530": {
+  "question": "After completion of the reactions (I and II), the organic compound(s) in the reaction mixtures is(are)",
+  "option1": "Reaction I : P and Reaction II : P",
+  "option2": "Reaction I : U, acetone and Reaction II : Q, acetone",
+  "option3": "Reaction I : T, U, acetone and Reaction II : P",
+  "option4": "Reaction I : R, acetone and Reaction II : S, acetone",
+  "correct_option": "Reaction I : T, U, acetone and Reaction II : P"
+ },
+ "NCU17534": {
+  "question": "Which of the following will give yellow precipitate with $\\ce{I2}$/NaOH?\n(1) $\\ce{ICH2COCH2CH3}$\n(2) $\\ce{CH3COOCOCH3}$\n(3) $\\ce{CH3CONH2}$\n(4) $\\ce{CH3CH(OH)CH2CH3}$\nChoose the correct answer from the options given below:"
+ },
+ "NCU17538": {
+  "question": "Identify the structure of the final product (D) in the following sequence of the reactions:\nTotal number of $sp^2$ hybridised carbon atoms in product D is",
+  "option1": "6",
+  "option2": "7",
+  "option3": "8",
+  "option4": "9",
+  "correct_option": "7",
+  "_img": {
+   "question_image": "b5/192_q.png"
+  }
+ },
+ "NCU17539": {
+  "question": "In the following reaction sequence, 0.1 mole of compound 'S' will weigh ______ g.\n(Given molar mass in g mol$^{-1}$ C : 12, H : 1, O : 16)",
+  "option1": "11",
+  "option2": "12",
+  "option3": "13",
+  "option4": "14",
+  "correct_option": "13",
+  "_img": {
+   "question_image": "b5/193_q.png"
+  }
+ },
+ "NCU17541": {
+  "option1": "9",
+  "option2": "10",
+  "option3": "11",
+  "option4": "12",
+  "correct_option": "11"
+ },
+ "NCU17543": {
+  "option1": "8",
+  "option2": "9",
+  "option3": "10",
+  "option4": "11",
+  "correct_option": "9"
+ },
+ "NCU17551": {
+  "question": "The mass of $\\ce{NH3}$ produced when 131.8 kg of cyclohexanecarbaldehyde undergoes Tollens' test is ______ kg. (Nearest integer)\nMolar mass of C = 12 g/mol, N = 14 g/mol, O = 16 g/mol",
+  "option1": "20",
+  "option2": "40",
+  "option3": "60",
+  "option4": "80",
+  "correct_option": "60"
+ },
+ "NCU17552": {
+  "question": "Number of isomeric compounds with molecular formula $\\ce{C9H10O}$ which (i) do not dissolve in NaOH (ii) do not dissolve in HCl (iii) do not give orange precipitate with 2,4-DNP (iv) on hydrogenation give identical compound with molecular formula $\\ce{C9H12O}$ is"
+ },
+ "NCU17553": {
+  "question": "The spin only magnetic moment of the complex present in Fehling's reagent is ______ B.M. (nearest integer)",
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "correct_option": "2"
+ },
+ "NCU17556": {
+  "question": "In the given reaction, the number of $\\pi$ electrons present in the product P is",
+  "option1": "2",
+  "option2": "4",
+  "option3": "6",
+  "option4": "8",
+  "correct_option": "4"
+ },
+ "NCU17559": {
+  "question": "For the following reaction scheme, percentage yields are given along the arrow. x g and y g are mass of R and U, respectively. U decolourises Baeyer's reagent.\n(Use: Molar mass (in g mol$^{-1}$) of H, C and O as 1, 12 and 16 respectively)\nThe value of x is",
+  "option1": "1.62",
+  "option2": "0.81",
+  "option3": "3.24",
+  "option4": "2.43",
+  "correct_option": "1.62",
+  "_img": {
+   "question_image": "b5/213_q.png"
+  }
+ },
+ "NCU17560": {
+  "question": "For the following reaction scheme, percentage yields are given along the arrow. x g and y g are mass of R and U, respectively. U decolourises Baeyer's reagent.\n(Use: Molar mass (in g mol$^{-1}$) of H, C and O as 1, 12 and 16 respectively)\nThe value of y is",
+  "option1": "2.4",
+  "option2": "3.2",
+  "option3": "4.0",
+  "option4": "4.8",
+  "correct_option": "3.2",
+  "_img": {
+   "question_image": "b5/214_q.png"
+  }
+ },
+ "NCU17563": {
+  "option1": "60.0",
+  "option2": "64.9",
+  "option3": "66.7",
+  "option4": "70.0",
+  "correct_option": "66.7"
+ },
+ "NCU17565": {
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "6",
+  "correct_option": "5"
+ },
+ "NCU17569": {
+  "question": "Treatment of benzene with CO/HCl in the presence of anhydrous $\\ce{AlCl3}$/CuCl followed by reaction with $\\ce{Ac2O}$/NaOAc gives compound X as the major product. Compound X upon reaction with $\\ce{Br2}$/$\\ce{Na2CO3}$, followed by heating at 473 K with moist KOH furnishes Y as the major product. Reaction of X with $\\ce{H2}$/Pd-C, followed by $\\ce{H3PO4}$ treatment gives Z as the major product.\nThe compound Y is"
+ },
+ "NCU17570": {
+  "question": "Treatment of benzene with CO/HCl in the presence of anhydrous $\\ce{AlCl3}$/CuCl followed by reaction with $\\ce{Ac2O}$/NaOAc gives compound X as the major product. Compound X upon reaction with $\\ce{Br2}$/$\\ce{Na2CO3}$, followed by heating at 473 K with moist KOH furnishes Y as the major product. Reaction of X with $\\ce{H2}$/Pd-C, followed by $\\ce{H3PO4}$ treatment gives Z as the major product.\nThe compound Z is"
+ },
+ "NCU17571": {
+  "question": "Two aliphatic aldehydes P and Q react in the presence of aqueous $\\ce{K2CO3}$ to give compound R, which upon treatment with HCN provides compound S. On acidification and heating, S gives the product shown in the figure.\nThe compounds P and Q respectively are"
+ },
+ "NCU17572": {
+  "_img": {
+   "question_image": "b5/226_q.png"
+  },
+  "question": "Two aliphatic aldehydes P and Q react in the presence of aqueous $\\ce{K2CO3}$ to give compound R, which upon treatment with HCN provides compound S. On acidification and heating, S gives the product shown in the figure.\nThe compound R is"
+ },
+ "NCU17573": {
+  "_img": {
+   "question_image": "b5/227_q.png"
+  },
+  "question": "Two aliphatic aldehydes P and Q react in the presence of aqueous $\\ce{K2CO3}$ to give compound R, which upon treatment with HCN provides compound S. On acidification and heating, S gives the product shown in the figure.\nThe compound S is"
+ },
+ "NCU17574": {
+  "question": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\nThe structure of the carbonyl compound P is"
+ },
+ "NCU17575": {
+  "question": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\nThe structures of the products Q and R, respectively, are"
+ },
+ "NCU17576": {
+  "question": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\nThe structure of product S is"
+ },
+ "NCU17577": {
+  "question": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\nThe structure of the product I is",
+  "option1": "$\\ce{Me-CH2-CH=CH-CH2-CH2-Br}$ (trans)",
+  "option2": "$\\ce{Me-CH2-CH=CH-CH2-CH2-Br}$ (cis)",
+  "option3": "$\\ce{Me-CH=CH-CH2-CH2-CH2-Br}$ (trans)",
+  "option4": "$\\ce{Me-CH2-C#C-CH2-CH2-Br}$",
+  "correct_option": "$\\ce{Me-CH2-C#C-CH2-CH2-Br}$",
+  "_img": {
+   "question_image": "b5/231_q.png"
+  }
+ },
+ "NCU17578": {
+  "question": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\nThe structures of compounds J and K, respectively, are",
+  "option1": "$\\ce{Me-CH2-C#C-CH2-CH2-COOH}$ and $\\ce{SOCl2}$",
+  "option2": "$\\ce{Me-CH2-CH=CH-CH2-CH2-COOH}$ (trans) and $\\ce{SOCl2}$",
+  "option3": "$\\ce{Me-CH2-CH=CH-CH2-CH2-COOH}$ (cis) and $\\ce{SOCl2}$",
+  "option4": "$\\ce{Me-CH2-C#C-CH2-CH2-COOH}$ and $\\ce{CH3SO2Cl}$",
+  "correct_option": "$\\ce{Me-CH2-C#C-CH2-CH2-COOH}$ and $\\ce{SOCl2}$",
+  "_img": {
+   "question_image": "b5/232_q.png"
+  }
+ },
+ "NCU17579": {
+  "question": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\nThe structure of product L is",
+  "option1": "$\\ce{Me-CH2-C#C-CH2-CH2-CHO}$",
+  "option2": "$\\ce{Me-CH2-CH2-CH2-CH2-CH2-CHO}$",
+  "option3": "$\\ce{Me-CH2-CH=CH-CH2-CH2-CHO}$ (cis)",
+  "option4": "$\\ce{Me-CH2-CH=CH-CH2-CH2-CHO}$ (trans)",
+  "correct_option": "$\\ce{Me-CH2-CH=CH-CH2-CH2-CHO}$ (cis)",
+  "_img": {
+   "question_image": "b5/233_q.png"
+  }
+ }
+}
