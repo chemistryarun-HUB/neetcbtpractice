@@ -1,0 +1,111 @@
+{
+ "NCU17414": {
+  "_img": {
+   "option4_image": "b3/68_o4.png"
+  }
+ },
+ "NCU17421": {
+  "_img": {
+   "option1_image": "b3/75_o1.png",
+   "option2_image": "b3/75_o2.png",
+   "option3_image": "b3/75_o3.png",
+   "option4_image": "b3/75_o4.png",
+   "question_image": "b3/75_q.png"
+  },
+  "question": "The final product A formed in the following multistep reaction sequence is",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU17425": {
+  "question": "The major product formed in the following reaction is\nChoose the correct answer from the options given below:",
+  "option1": "D only",
+  "option2": "C only",
+  "option3": "A only",
+  "option4": "B only",
+  "correct_option": "B only",
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "b3/79_q.png"
+  }
+ },
+ "NCU17426": {
+  "_img": {
+   "option1_image": "b3/80_o1.png"
+  }
+ },
+ "NCU17433": {
+  "option1": "(i) $\\ce{Cr2O3}$, 770 K, 20 atm; (ii) $\\ce{CrO2Cl2}$, $\\ce{H3O+}$; (iii) NaOH; (iv) $\\ce{H3O+}$",
+  "option2": "(i) $\\ce{Mo2O3}$, Δ; (ii) $\\ce{CrO2Cl2}$, $\\ce{H3O+}$; (iii) NaOH; (iv) $\\ce{H3O+}$",
+  "option3": "(i) $\\ce{CrO2Cl2}$, $\\ce{H3O+}$; (ii) $\\ce{Cr2O3}$, 770 K, 20 atm; (iii) NaOH; (iv) $\\ce{H3O+}$",
+  "option4": "(i) $\\ce{KMnO4}$, $\\ce{OH-}$; (ii) $\\ce{Mo2O3}$, Δ; (iii) NaOH; (iv) $\\ce{H3O+}$",
+  "correct_option": "(i) $\\ce{Cr2O3}$, 770 K, 20 atm; (ii) $\\ce{CrO2Cl2}$, $\\ce{H3O+}$; (iii) NaOH; (iv) $\\ce{H3O+}$"
+ },
+ "NCU17434": {
+  "_img": {
+   "option4_image": "b3/88_o4.png"
+  }
+ },
+ "NCU17436": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17445": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17461": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17437": {
+  "question": "In the following reactions, P, Q, R, and S are the major products.\nThe correct statement about P, Q, R, and S is",
+  "option1": "P is a primary alcohol with four carbons",
+  "option2": "Q undergoes Kolbe's electrolysis to give an eight-carbon product",
+  "option3": "R has six carbons and it undergoes Cannizzaro reaction",
+  "option4": "S is a primary amine with six carbons",
+  "correct_option": "Q undergoes Kolbe's electrolysis to give an eight-carbon product",
+  "_img": {
+   "question_image": "b3/91_q.png"
+  }
+ },
+ "NCU17446": {
+  "_img": {
+   "question_image": "b3/100_q.png"
+  },
+  "question": "The reagent, from the following, which converts benzoic acid to benzaldehyde in one step is"
+ },
+ "NCU17454": {
+  "question": "Which among the above compound/s does/do not form silver mirror when treated with Tollens reagent?",
+  "option1": "Only (II)",
+  "option2": "Only (IV)",
+  "option3": "(III) and (IV) only",
+  "option4": "(I), (III) and (IV) only",
+  "correct_option": "Only (II)",
+  "_img": {
+   "question_image": "b3/108_q.png"
+  }
+ },
+ "NCU17455": {
+  "_img": {
+   "option2_image": "b3/109_o2.png"
+  }
+ },
+ "NCU17464": {
+  "_img": {
+   "question_image": "b3/118_q.png"
+  },
+  "question": "Which of the following reagent is suitable for the preparation of the product in the above reaction?"
+ }
+}
