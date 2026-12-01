@@ -1,0 +1,161 @@
+{
+ "NCU17470": {
+  "question": "The increasing order of the following compounds towards HCN addition is",
+  "option1": "(i) < (iii) < (iv) < (ii)",
+  "option2": "(iii) < (iv) < (i) < (ii)",
+  "option3": "(iii) < (i) < (iv) < (ii)",
+  "option4": "(iii) < (iv) < (ii) < (i)",
+  "correct_option": "(iii) < (i) < (iv) < (ii)",
+  "_img": {
+   "question_image": "b4/124_q.png"
+  }
+ },
+ "NCU17476": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17495": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17499": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17515": {
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": ""
+ },
+ "NCU17477": {
+  "_img": {
+   "option1_image": "b4/131_o1.png",
+   "option2_image": "b4/131_o2.png",
+   "option3_image": "b4/131_o3.png",
+   "option4_image": "b4/131_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option1"
+ },
+ "NCU17481": {
+  "_img": {
+   "option1_image": "b4/135_o1.png",
+   "option2_image": "b4/135_o2.png",
+   "option3_image": "b4/135_o3.png",
+   "option4_image": "b4/135_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option2"
+ },
+ "NCU17490": {
+  "question": "The aldehydes which will not form Grignard product with one equivalent Grignard reagent are",
+  "option1": "(C, D)",
+  "option2": "(B, D)",
+  "option3": "(B, C, D)",
+  "option4": "(B, C)",
+  "correct_option": "(B, D)",
+  "_img": {
+   "question_image": "b4/144_q.png"
+  }
+ },
+ "NCU17494": {
+  "question": "The correct sequence of reagents for the following conversion will be",
+  "option1": "$\\ce{CH3MgBr}$, $\\ce{[Ag(NH3)2]+OH-}$, $\\ce{H+}$/$\\ce{CH3OH}$",
+  "option2": "$\\ce{[Ag(NH3)2]+OH-}$, $\\ce{CH3MgBr}$, $\\ce{H+}$/$\\ce{CH3OH}$",
+  "option3": "$\\ce{[Ag(NH3)2]+OH-}$, $\\ce{H+}$/$\\ce{CH3OH}$, $\\ce{CH3MgBr}$",
+  "option4": "$\\ce{CH3MgBr}$, $\\ce{H+}$/$\\ce{CH3OH}$, $\\ce{[Ag(NH3)2]+OH-}$",
+  "correct_option": "$\\ce{[Ag(NH3)2]+OH-}$, $\\ce{H+}$/$\\ce{CH3OH}$, $\\ce{CH3MgBr}$",
+  "_img": {
+   "question_image": "b4/148_q.png"
+  }
+ },
+ "NCU17498": {
+  "question": "In the reaction sequence: 2$\\ce{CH3CHO}$ $\\xrightarrow{\\ce{OH-}\\text{}}$ A $\\xrightarrow{\\Delta}$ B; the product B is"
+ },
+ "NCU17502": {
+  "_img": {
+   "option1_image": "b4/156_o1.png"
+  }
+ },
+ "NCU17503": {
+  "question": "In the given transformation, which of the following is the most appropriate reagent?",
+  "option1": "Zn-Hg/HCl",
+  "option2": "Na, liq. $\\ce{NH3}$",
+  "option3": "$\\ce{NaBH4}$",
+  "option4": "$\\ce{NH2-NH2}$, $\\ce{OH-}$",
+  "correct_option": "$\\ce{NH2-NH2}$, $\\ce{OH-}$",
+  "_img": {
+   "question_image": "b4/157_q.png"
+  }
+ },
+ "NCU17504": {
+  "_img": {
+   "question_image": "b4/158_q.png"
+  },
+  "question": "The number of aldol reaction(s) that occurs in the given transformation is"
+ },
+ "NCU17506": {
+  "question": "Silver mirror test is given by which of the following compounds?\n(a) Acetaldehyde\n(b) Acetone\n(c) Formaldehyde\n(d) Benzophenone\nChoose the correct answer from the options given below:",
+  "option1": "(a) only",
+  "option2": "(a) and (c) only",
+  "option3": "(c) only",
+  "option4": "(a), (c) and (d) only",
+  "correct_option": "(a) and (c) only"
+ },
+ "NCU17514": {
+  "question": "The appropriate reagent for the following transformation is",
+  "option1": "Zn(Hg), HCl",
+  "option2": "$\\ce{NH2NH2}$, $\\ce{OH-}$",
+  "option3": "$\\ce{H2}$/Ni",
+  "option4": "$\\ce{NaBH4}$",
+  "correct_option": "$\\ce{NH2NH2}$, $\\ce{OH-}$",
+  "_img": {
+   "question_image": "b4/168_q.png"
+  }
+ },
+ "NCU17523": {
+  "question": "Reaction of iso-propylbenzene with $\\ce{O2}$ followed by the treatment with $\\ce{H3O+}$ forms phenol and a by-product P. Reaction of P with 3 equivalents of $\\ce{Cl2}$ gives compound Q. Treatment of Q with $\\ce{Ca(OH)2}$ produces compound R and calcium salt S.\nThe correct statement(s) regarding P, Q, R and S is(are)\n(a) reaction of P with R in the presence of KOH followed by acidification gives the compound shown in the figure\n(b) reaction of R with $\\ce{O2}$ in the presence of light gives phosgene gas\n(c) Q reacts with aqueous NaOH to produce $\\ce{Cl3CCH2OH}$ and $\\ce{Cl3CCOONa}$\n(d) S on heating gives P\nChoose the correct answer from the options given below:",
+  "option1": "(a), (b) and (d) only",
+  "option2": "(a) and (b) only",
+  "option3": "(b), (c) and (d) only",
+  "option4": "(a), (c) and (d) only",
+  "correct_option": "(a), (b) and (d) only"
+ },
+ "NCU17524": {
+  "question": "In the following reactions, P, Q, R, and S are the major products.\nThe correct statement(s) about P, Q, R, and S is(are)\n(a) Both P and Q have asymmetric carbon(s).\n(b) Both Q and R have asymmetric carbon(s).\n(c) Both P and R have asymmetric carbon(s).\n(d) P has asymmetric carbon(s), S does not have any asymmetric carbon.\nChoose the correct answer from the options given below:",
+  "option1": "(a) and (b) only",
+  "option2": "(b) and (c) only",
+  "option3": "(c) and (d) only",
+  "option4": "(a), (b), (c) and (d)",
+  "correct_option": "(c) and (d) only"
+ },
+ "NCU17525": {
+  "question": "In the reaction scheme shown below, Q, R and S are the major products. Which of the structures (a)-(d) in the figure are correct?\n(a) S is structure (a)\n(b) Q is structure (b)\n(c) R is structure (c)\n(d) S is structure (d)\nChoose the correct answer from the options given below:",
+  "option1": "(a) and (c) only",
+  "option2": "(a) and (b) only",
+  "option3": "(b) and (d) only",
+  "option4": "(c) and (d) only",
+  "correct_option": "(b) and (d) only"
+ },
+ "NCU17526": {
+  "question": "Choose the correct option(s) for the following reaction sequence. Consider Q, R and S as major products.\nChoose the correct answer from the options given below:",
+  "option1": "(a) and (b) only",
+  "option2": "(a) and (c) only",
+  "option3": "(b) and (c) only",
+  "option4": "(a) and (d) only",
+  "correct_option": "(a) and (d) only"
+ }
+}
