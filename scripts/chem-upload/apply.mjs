@@ -1,11 +1,18 @@
+import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
-const rows = JSON.parse(fs.readFileSync('scripts/chem-upload/urls.json', 'utf8'))
-fs.mkdirSync('scripts/chem-upload/dump/img', { recursive: true })
-const res = { ok: 0, fail: [] }
-async function one(u) {
-  for (let t = 0; t < 3; t++) try { const r = await fetch(u, { signal: AbortSignal.timeout(20000) }); if (!r.ok) throw new Error(r.status); fs.writeFileSync('scripts/chem-upload/dump/img/' + u.split('/').pop(), Buffer.from(await r.arrayBuffer())); res.ok++; return }
-  catch (e) { if (t === 2) res.fail.push([u, e.message]) }
+const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
+const fix = JSON.parse(fs.readFileSync('scripts/chem-upload/fix.json', 'utf8'))
+const res = { done: [], skip: [], fail: [] }
+for (const [qid, [from, to]] of Object.entries(fix)) {
+  const { data: [r] } = await sb.from('questions').select('*').eq('qid', qid)
+  if (!r || r.source !== from) { res.skip.push([qid, r?.source]); continue }
+  const u1 = { source: to, source_locked: false }
+  let { error } = await sb.from('questions').update(u1).eq('qid', qid)
+  if (error) { res.fail.push([qid, error.message]); continue }
+  ;({ error } = await sb.from('questions').update({ source_locked: r.source_locked }).eq('qid', qid))
+  if (error) { res.fail.push([qid, 'relock ' + error.message]); continue }
+  const { data: [n] } = await sb.from('questions').select('*').eq('qid', qid)
+  res.done.push([qid, n.source, n.source_locked, n.content_locked === r.content_locked, n.is_published === r.is_published])
 }
-for (let i = 0; i < rows.length; i += 8) await Promise.all(rows.slice(i, i + 8).map(one))
 fs.writeFileSync('scripts/chem-upload/dump/apply-result.json', JSON.stringify(res))
-console.log(res.ok, res.fail.length)
+console.log(JSON.stringify(res))
