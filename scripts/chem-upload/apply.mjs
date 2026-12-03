@@ -2,6 +2,7 @@ import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
 const fix = JSON.parse(fs.readFileSync('scripts/chem-upload/fix.json', 'utf8'))
+fs.mkdirSync('scripts/chem-upload/dump', { recursive: true })
 const res = { done: [], skip: [], fail: [] }
 for (const [qid, [from, to]] of Object.entries(fix)) {
   const { data: [r] } = await sb.from('questions').select('*').eq('qid', qid)
