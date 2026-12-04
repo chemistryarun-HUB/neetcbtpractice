@@ -1,0 +1,272 @@
+{
+ "NCU14001": {
+  "_img": {
+   "option1_image": "NCU14001_o1.png",
+   "option2_image": "NCU14001_o2.png",
+   "option3_image": "NCU14001_o3.png",
+   "option4_image": "NCU14001_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4",
+  "question_image": null
+ },
+ "NCU14002": {
+  "question": "IUPAC name of the following hydrocarbon (X) is:\n$\\ce{CH3-CH(CH3)-CH2-CH2-CH(CH3)-CH(CH3)-CH2-CH3}$",
+  "correct_option": "option1"
+ },
+ "NCU14003": {
+  "_img": {
+   "question_image": "NCU14003_q.png"
+  },
+  "question": "IUPAC name of the following compound (P) is",
+  "correct_option": "option2"
+ },
+ "NCU14004": {
+  "correct_option": "option2"
+ },
+ "NCU14005": {
+  "question": "In the following reaction 'X' is:\n$\\ce{CH3(CH2)4CH3}$ —Anhy. $\\ce{AlCl3}$ / $\\ce{HCl}$, Δ$\\ce{->}$ X (Major product)",
+  "option1": "$\\ce{Cl-CH2-(CH2)4-CH2-Cl}$",
+  "option3": "$\\ce{CH3(CH2)4CH2Cl}$",
+  "option4": "$\\ce{CH3-CH(CH3)-CH2-CH2-CH3}$",
+  "correct_option": "option4"
+ },
+ "NCU14008": {
+  "question": "Excess of isobutane on reaction with $\\ce{Br2}$ in presence of light at 125°C gives which one of the following, as the major product?",
+  "option1": "$\\ce{BrCH2-CH(CH3)-CH2Br}$",
+  "option2": "$\\ce{(CH3)2CH-CH2Br}$",
+  "option3": "$\\ce{(CH3)2C(Br)-CH2Br}$",
+  "option4": "$\\ce{(CH3)3C-Br}$",
+  "correct_option": "option4"
+ },
+ "NCU14009": {
+  "correct_option": "option1",
+  "question": "Arrange the following conformational isomers of n-butane in order of their increasing potential energy."
+ },
+ "NCU14010": {
+  "correct_option": "option3"
+ },
+ "NCU14011": {
+  "question": "Which of the following reagent is used for the following reaction?\n$\\ce{CH3CH2CH3 -> CH3CH2CHO}$",
+  "correct_option": "option2"
+ },
+ "NCU14012": {
+  "question": "For the given reaction, what is 'A'?",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "question_image": "NCU14012_q.png",
+   "option1_image": "NCU14012_o1.png",
+   "option2_image": "NCU14012_o2.png",
+   "option3_image": "NCU14012_o3.png",
+   "option4_image": "NCU14012_o4.png"
+  }
+ },
+ "NCU14013": {
+  "correct_option": "option3",
+  "question": "In the following skew conformation of ethane, H′–C–C–H″ dihedral angle is"
+ },
+ "NCU14014": {
+  "_img": {
+   "question_image": "NCU14014_q.png"
+  },
+  "question": "The IUPAC name of the following compound is",
+  "correct_option": "option4"
+ },
+ "NCU14015": {
+  "question": "The gas evolved on heating $\\ce{CH3MgBr}$ in methanol is:",
+  "option4": "$\\ce{HBr}$",
+  "correct_option": "option1"
+ },
+ "NCU14016": {
+  "_img": {
+   "question_image": "NCU14016_q.png"
+  },
+  "question": "The correct IUPAC name of the following compound is",
+  "correct_option": "option2"
+ },
+ "NCU14017": {
+  "_img": {
+   "question_image": "NCU14017_q.png"
+  },
+  "question": "Isomers of hexane, based on their branching, can be divided into three distinct classes as shown in the figure. The correct order of their boiling point is",
+  "correct_option": "option2"
+ },
+ "NCU14018": {
+  "correct_option": "option4",
+  "question": "Arrange in the correct order of stability (decreasing order) for the following molecules:",
+  "_img": {
+   "question_image": "NCU14018_q.png"
+  }
+ },
+ "NCU14019": {
+  "correct_option": "option1"
+ },
+ "NCU14020": {
+  "correct_option": "option2"
+ },
+ "NCU14021": {
+  "correct_option": "option2"
+ },
+ "NCU14022": {
+  "correct_option": "option4"
+ },
+ "NCU14023": {
+  "question": "Amongst the following compounds, the optically active alkane having lowest molecular mass is",
+  "correct_option": "option3",
+  "option1": "$\\ce{CH3-CH2-CH2-CH3}$",
+  "option2": "$\\ce{CH3-CH2-CH(CH3)-CH3}$",
+  "option3": "",
+  "option4": "$\\ce{CH3-CH2-C#C-H}$",
+  "_img": {
+   "option3_image": "NCU14023_o3.png"
+  }
+ },
+ "NCU14024": {
+  "correct_option": "option4"
+ },
+ "NCU14025": {
+  "correct_option": "option4"
+ },
+ "NCU14026": {
+  "question": "$\\ce{(CH3)3CMgCl}$ on reaction with $\\ce{D2O}$ produces:",
+  "option1": "$\\ce{(CH3)3CD}$",
+  "option2": "$\\ce{(CH3)3OD}$",
+  "option3": "$\\ce{(CD3)3CD}$",
+  "option4": "$\\ce{(CD3)3OD}$",
+  "correct_option": "option1"
+ },
+ "NCU14027": {
+  "question": "The chief reaction product of reaction between n-butane and bromine at 130°C is",
+  "correct_option": "option2",
+  "option1": "$\\ce{CH3CH2CH2CH2Br}$",
+  "option2": "$\\ce{CH3CH2CH(Br)CH3}$",
+  "option3": "$\\ce{CH3-C(Br)2-CH3}$",
+  "option4": "none of these"
+ },
+ "NCU14028": {
+  "correct_option": "option4",
+  "option1": "$\\ce{CH3CH(CH3)CH2OH}$ and $\\ce{CH3CH2MgBr}$",
+  "option2": "$\\ce{CH3CH(CH3)CH2CH2CH3}$ and $\\ce{Mg(OH)Br}$",
+  "option3": "$\\ce{CH3CH(CH3)CH3}$, $\\ce{CH2=CH2}$ and $\\ce{Mg(OH)Br}$",
+  "option4": "$\\ce{CH3CH(CH3)CH3}$ and $\\ce{CH3CH2OMgBr}$"
+ },
+ "NCU14029": {
+  "question": "The reaction conditions leading to the best yields of $\\ce{C2H5Cl}$ are:",
+  "option1": "$\\ce{C2H6}$ (excess) + $\\ce{Cl2}$ —UV light$\\ce{->}$",
+  "option2": "$\\ce{C2H6 + Cl2}$ —dark, room temperature$\\ce{->}$",
+  "option3": "$\\ce{C2H6 + Cl2}$ (excess) —UV light$\\ce{->}$",
+  "option4": "$\\ce{C2H6 + Cl2}$ —UV light$\\ce{->}$",
+  "correct_option": "option1"
+ },
+ "NCU14030": {
+  "correct_option": "option2"
+ },
+ "NCU14031": {
+  "correct_option": "option1"
+ },
+ "NCU14032": {
+  "question": "Which of the following reactions produce(s) propane as a major product?\nChoose the correct answer from the options given below:",
+  "correct_option": "option3",
+  "option1": "(A) and (B) only",
+  "option2": "(B) and (D) only",
+  "option3": "(A) and (C) only",
+  "option4": "(A), (C) and (D) only",
+  "_img": {
+   "question_image": "NCU14032_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14033": {
+  "correct_option": "option3"
+ },
+ "NCU14034": {
+  "question": "Number of alkanes obtained on electrolysis of a mixture of $\\ce{CH3COONa}$ and $\\ce{C2H5COONa}$ is:",
+  "correct_option": "option2"
+ },
+ "NCU14035": {
+  "correct_option": "option3"
+ },
+ "NCU14036": {
+  "question": "Number of bromo derivatives obtained on treating ethane with excess of $\\ce{Br2}$ in diffused sunlight is:",
+  "correct_option": "option2"
+ },
+ "NCU14037": {
+  "question": "The total number of monobromo derivatives formed by the alkanes with molecular formula $\\ce{C5H12}$ is (excluding stereoisomers):",
+  "correct_option": "option3"
+ },
+ "NCU14038": {
+  "question": "A 100 mL solution of $\\ce{CH3CH2MgBr}$ on treatment with methanol produces 2.24 mL of a gas at STP. The weight of gas produced is:",
+  "correct_option": "option2"
+ },
+ "NCU14039": {
+  "correct_option": "option3"
+ },
+ "NCU14040": {
+  "correct_option": "option2"
+ },
+ "NCU14041": {
+  "question": "The minimum number of moles of $\\ce{O2}$ required for complete combustion of 1 mole of propane and 2 moles of butane is:",
+  "correct_option": "option3"
+ },
+ "NCU14042": {
+  "question": "Statement I: Neopentane forms only one monosubstituted derivative.\nStatement II: Melting point of neopentane is higher than n-pentane.\nChoose the most appropriate answer from the options given below:",
+  "correct_option": "option1"
+ },
+ "NCU14043": {
+  "question": "Statement-I: 2-Methylbutane on oxidation with $\\ce{KMnO4}$ gives 2-methylbutan-2-ol.\nStatement-II: n-Alkanes can be easily oxidised to corresponding alcohols with $\\ce{KMnO4}$.\nChoose the correct option.",
+  "correct_option": "option2"
+ },
+ "NCU14044": {
+  "question": "In the less stable (gauche) staggered form of n-butane, what is the reason for its lower stability compared to the anti-staggered form?",
+  "correct_option": "option3",
+  "option1": "Torsional strain only",
+  "option2": "Neither factor is responsible",
+  "option3": "Van der Waals' repulsion only",
+  "option4": "Both van der Waals' repulsion and torsional strain"
+ },
+ "NCU14045": {
+  "question": "What is the major product formed in the following case?\n$\\ce{CH3CH2CHCl2}$ —boil, alkali$\\ce{->}$ ?",
+  "correct_option": "option2",
+  "option1": "$\\ce{CH3CH2CH(OH)2}$",
+  "option2": "$\\ce{CH3CH2CHO}$",
+  "option3": "$\\ce{CH3CH2COOH}$",
+  "option4": "$\\ce{CH2=CHCH2Cl}$"
+ },
+ "NCU14046": {
+  "question": "An organic compound X, on analysis, gives 24.24% carbon and 4.04% hydrogen. Sodium extract of 1.0 g of X gives 2.90 g of $\\ce{AgCl}$ with acidified silver nitrate solution. X exists as two isomers Y and Z; Y on treatment with aqueous $\\ce{KOH}$ gives a dihydroxy compound, while Z under similar treatment gives ethanal. What is the molecular formula of X?",
+  "correct_option": "option4",
+  "option1": "$\\ce{CH2Cl2}$",
+  "option2": "$\\ce{C2H2Cl2}$",
+  "option3": "$\\ce{C3H6Cl2}$",
+  "option4": "$\\ce{C2H4Cl2}$"
+ },
+ "NCU14047": {
+  "correct_option": "option2"
+ },
+ "NCU14048": {
+  "question": "Why does methane not react with chlorine in the dark?",
+  "correct_option": "option3",
+  "option1": "Methane is completely inert towards chlorine",
+  "option2": "The reaction is ionic and needs an acid catalyst",
+  "option3": "Light is needed to split $\\ce{Cl2}$ into Cl free radicals",
+  "option4": "Chlorine cannot break the C–H bond of methane"
+ },
+ "NCU14049": {
+  "question": "State the conditions under which lead tetraethyl is prepared from ethyl chloride and sodium-lead alloy.",
+  "correct_option": "option4",
+  "option1": "Ethyl chloride is passed over molten lead at 300°C",
+  "option2": "Ethyl chloride and lead alloy in aqueous $\\ce{NaOH}$ at room temperature",
+  "option3": "Ethyl bromide is electrolysed with a lead cathode at 0°C",
+  "option4": "Ethyl chloride is heated with Na–Pb alloy under pressure, in dry conditions"
+ }
+}
