@@ -1,0 +1,606 @@
+{
+ "NCU13109": {
+  "question": "Which of the given statement(s) about N, O, P and Q with respect to M is(are) correct?\n(a) M and N are non-mirror image stereo-isomers.\n(b) M and O are identical.\n(c) M and P are enantiomers.\n(d) M and Q are identical.\nChoose the correct answer from the options given below:",
+  "correct_option": "option1",
+  "option1": "(a), (b) and (c) only",
+  "option2": "(a) and (d) only",
+  "option3": "(b) and (c) only",
+  "option4": "(a), (b), (c) and (d)",
+  "_img": {
+   "question_image": "NCU13109_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13110": {
+  "question": "Amongst the given options, the compound(s) in which all the atoms are in one plane in all the possible conformations (if any), is (are)\n(a) $\\ce{H2C=CH-CH=CH2}$\n(b) $\\ce{H-C#C-CH=CH2}$\n(c) $\\ce{H2C=C=O}$\n(d) $\\ce{H2C=C=CH2}$\nChoose the correct answer from the options given below:",
+  "correct_option": "option3",
+  "option1": "(c) only",
+  "option2": "(a) and (d) only",
+  "option3": "(b) and (c) only",
+  "option4": "(a), (b) and (c) only",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13111": {
+  "question": "In the Newman projection for 2,2-dimethylbutane, X and Y can respectively be\n(a) H and H\n(b) H and $\\ce{C2H5}$\n(c) $\\ce{C2H5}$ and H\n(d) $\\ce{CH3}$ and $\\ce{CH3}$\nChoose the correct answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "(a) and (b) only",
+  "option2": "(b) and (d) only",
+  "option3": "(c) and (d) only",
+  "option4": "(b) only",
+  "_img": {
+   "question_image": "NCU13111_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13112": {
+  "question": "The correct statement(s) about the compound $\\ce{H3C(HO)HC-CH=CH-CH(OH)CH3}$ (X) is(are)\n(a) the total number of stereoisomers possible for X is 6\n(b) the total number of diastereomers possible for X is 3\n(c) if the stereochemistry about the double bond in X is trans, the number of enantiomers possible for X is 4\n(d) if the stereochemistry about the double bond in X is cis, the number of enantiomers possible for X is 2\nChoose the correct answer from the options given below:",
+  "correct_option": "option3",
+  "option1": "(a) and (c) only",
+  "option2": "(b) and (d) only",
+  "option3": "(a) and (d) only",
+  "option4": "(a), (b) and (d) only",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13113": {
+  "question": "The correct statement(s) about the compound given below is (are)\n(a) the compound is optically active\n(b) the compound possesses centre of symmetry\n(c) the compound possesses plane of symmetry\n(d) the compound possesses axis of symmetry\nChoose the correct answer from the options given below:",
+  "correct_option": "option4",
+  "option1": "(b) and (c) only",
+  "option2": "(a) and (c) only",
+  "option3": "(c) only",
+  "option4": "(a) and (d) only",
+  "_img": {
+   "question_image": "NCU13113_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13114": {
+  "question": "The correct statement(s) concerning the structures E, F and G is (are)\n(a) E, F and G are resonance structures\n(b) E, F and E, G are tautomers\n(c) F and G are geometrical isomers\n(d) F and G are diastereomers\nChoose the correct answer from the options given below:",
+  "correct_option": "option1",
+  "option1": "(b), (c) and (d) only",
+  "option2": "(a) and (b) only",
+  "option3": "(b) and (c) only",
+  "option4": "(c) and (d) only",
+  "_img": {
+   "question_image": "NCU13114_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13115": {
+  "question": "Which of the following compounds will show geometrical isomerism?\n(a) 2-Butene\n(b) Propene\n(c) 1-Phenylpropene\n(d) 2-Methyl-2-butene\nChoose the correct answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "(a) and (b) only",
+  "option2": "(a) and (c) only",
+  "option3": "(c) and (d) only",
+  "option4": "(a), (c) and (d) only",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13116": {
+  "question": "Tautomerism is exhibited by\nChoose the correct answer from the options given below:",
+  "correct_option": "option3",
+  "option1": "(a) and (b) only",
+  "option2": "(b) and (c) only",
+  "option3": "(a), (c) and (d) only",
+  "option4": "(a), (b), (c) and (d)",
+  "_img": {
+   "question_image": "NCU13116_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13117": {
+  "question": "Which of the following have asymmetric carbon atom?",
+  "correct_option": "option4",
+  "option1": "$\\ce{CH2Cl-CH2Br}$",
+  "option2": "$\\ce{CH3-CHCl2}$",
+  "option3": "$\\ce{CH3-CH2Cl}$",
+  "option4": "$\\ce{BrCH2-CH(OH)-CH3}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13118": {
+  "question": "The total number of structural isomers possible for the substituted benzene derivatives with the molecular formula $\\ce{C9H12}$ is ______.",
+  "correct_option": "option4",
+  "option1": "5",
+  "option2": "6",
+  "option3": "7",
+  "option4": "8",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13119": {
+  "question": "The number of different chain isomers for $\\ce{C7H16}$ is ______.",
+  "correct_option": "option2",
+  "option1": "8",
+  "option2": "9",
+  "option3": "10",
+  "option4": "11",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13120": {
+  "question": "Total number of compounds with chiral carbon atoms from following is ______.\n$\\ce{CH3-CH2-CH(NO2)-COOH}$\n$\\ce{CH3-CH2-CHBr-CH2-CH3}$\n$\\ce{CH3-CH(I)-CH2-NO2}$\n$\\ce{CH3-CH2-CH(OH)-CH2OH}$\n$\\ce{CH3-CH(I)-CH(I)-C2H5}$",
+  "correct_option": "option3",
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "6",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "NCU13120_q.png"
+  }
+ },
+ "NCU13121": {
+  "question": "Number of compounds among the following which contain sulphur as heteroatom is ______.\nFuran, Thiophene, Pyridine, Pyrrole, Cysteine, Tyrosine",
+  "correct_option": "option1",
+  "option1": "2",
+  "option2": "3",
+  "option3": "4",
+  "option4": "5",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13122": {
+  "question": "Total number of isomers, considering both structural and stereoisomers, of cyclic ethers with the molecular formula $\\ce{C4H8O}$ is ______.",
+  "correct_option": "option4",
+  "option1": "7",
+  "option2": "8",
+  "option3": "9",
+  "option4": "10",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13123": {
+  "question": "For the given compound X, the total number of optically active stereoisomers is ______.\n(Bold/hashed bonds: the configuration at that carbon and the geometry of that double bond are fixed. Wavy bonds: the configuration at that carbon and the geometry of that double bond are not fixed.)",
+  "correct_option": "option3",
+  "option1": "4",
+  "option2": "6",
+  "option3": "7",
+  "option4": "8",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "NCU13123_q.png"
+  }
+ },
+ "NCU13124": {
+  "question": "The total number of stereoisomers that can exist for M is ______.",
+  "correct_option": "option2",
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "NCU13124_q.png"
+  }
+ },
+ "NCU13125": {
+  "question": "The total number(s) of stable conformers with non-zero dipole moment for the following compound is (are) ______.",
+  "correct_option": "option1",
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "6",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "question_image": "NCU13125_q.png"
+  }
+ },
+ "NCU13126": {
+  "question": "The total number of cyclic isomers possible for a hydrocarbon with the molecular formula $\\ce{C4H6}$ is ______.",
+  "correct_option": "option2",
+  "option1": "4",
+  "option2": "5",
+  "option3": "6",
+  "option4": "7",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13127": {
+  "question": "The total number of cyclic structural as well as stereoisomers possible for a compound with the molecular formula $\\ce{C5H10}$ is ______.",
+  "correct_option": "option4",
+  "option1": "4",
+  "option2": "5",
+  "option3": "6",
+  "option4": "7",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13128": {
+  "question": "Match List-I (Structure) with List-II (IUPAC Name).",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper",
+  "mtc_label_b": "roman_upper",
+  "col_a1": "$\\ce{H3C-CH2-CH(C2H5)-CH2-CH(CH3)-C2H5}$",
+  "col_a2": "$\\ce{(CH3)2C(C3H7)2}$",
+  "col_a3": "",
+  "col_a4": "",
+  "col_b1": "4-Methylpent-1-ene",
+  "col_b2": "3-Ethyl-5-methylheptane",
+  "col_b3": "4,4-Dimethylheptane",
+  "col_b4": "2-Methyl-1,3-pentadiene",
+  "correct_option": "option3",
+  "option1": "(A)-(III), (B)-(II), (C)-(IV), (D)-(I)",
+  "option2": "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)",
+  "option3": "(A)-(II), (B)-(III), (C)-(IV), (D)-(I)",
+  "option4": "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "col_a3_image": "NCU13128_a3.png",
+   "col_a4_image": "NCU13128_a4.png"
+  }
+ },
+ "NCU13129": {
+  "question": "Match List-I (Pair of compounds) with List-II (Isomerism).",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper",
+  "mtc_label_b": "roman_upper",
+  "col_a1": "n-propanol and isopropanol",
+  "col_a2": "Methoxypropane and ethoxyethane",
+  "col_a3": "Propanone and propanal",
+  "col_a4": "Neopentane and isopentane",
+  "col_b1": "Metamerism",
+  "col_b2": "Chain isomerism",
+  "col_b3": "Position isomerism",
+  "col_b4": "Functional isomerism",
+  "correct_option": "option2",
+  "option1": "(A)-II, (B)-I, (C)-IV, (D)-III",
+  "option2": "(A)-III, (B)-I, (C)-IV, (D)-II",
+  "option3": "(A)-III, (B)-I, (C)-II, (D)-IV",
+  "option4": "(A)-I, (B)-III, (C)-IV, (D)-II",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13130": {
+  "question": "Match List-I (Isomeric pairs) with List-II (Type of isomers).",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper",
+  "mtc_label_b": "roman_upper",
+  "col_a1": "Propanamine and N-Methylethanamine",
+  "col_a2": "Hexan-2-one and Hexan-3-one",
+  "col_a3": "Ethanamide and Hydroxyethanimine",
+  "col_a4": "o-Nitrophenol and p-Nitrophenol",
+  "col_b1": "Metamers",
+  "col_b2": "Positional isomers",
+  "col_b3": "Functional isomers",
+  "col_b4": "Tautomers",
+  "correct_option": "option2",
+  "option1": "A-II, B-III, C-I, D-IV",
+  "option2": "A-III, B-I, C-IV, D-II",
+  "option3": "A-III, B-IV, C-I, D-II",
+  "option4": "A-IV, B-III, C-I, D-II",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13131": {
+  "question": "The Fischer projection of D-erythrose is shown below. D-Erythrose and its isomers are listed as P, Q, R and S in Column-I. Choose the correct relationship of P, Q, R and S with D-erythrose from Column-II.",
+  "question_type": "Match the Column",
+  "mtc_label_a": "upper_pu",
+  "mtc_label_b": "num",
+  "col_a1": "",
+  "col_a2": "",
+  "col_a3": "",
+  "col_a4": "",
+  "col_b1": "Diastereomer",
+  "col_b2": "Identical",
+  "col_b3": "Enantiomer",
+  "correct_option": "option3",
+  "option1": "P → 2, Q → 3, R → 2, S → 2",
+  "option2": "P → 3, Q → 1, R → 1, S → 2",
+  "option3": "P → 2, Q → 1, R → 1, S → 3",
+  "option4": "P → 2, Q → 3, R → 3, S → 1",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null,
+  "_img": {
+   "col_a1_image": "NCU13131_a1.png",
+   "col_a2_image": "NCU13131_a2.png",
+   "col_a3_image": "NCU13131_a3.png",
+   "col_a4_image": "NCU13131_a4.png",
+   "question_image": "NCU13131_q.png"
+  },
+  "col_b4": null
+ },
+ "NCU13132": {
+  "_img": {
+   "question_image": "NCU13132_q.png"
+  },
+  "question": "Given below are two statements:\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+  "correct_option": "option1",
+  "option1": "Statement I is correct but statement II is incorrect",
+  "option2": "Statement I is incorrect but statement II is correct",
+  "option3": "Both statement I and statement II are correct",
+  "option4": "Both statement I and statement II are incorrect"
+ },
+ "NCU13133": {
+  "_img": {
+   "question_image": "NCU13133_q.png"
+  },
+  "question": "Given below are two statements:\nIn the light of the above statements, choose the correct answer from the options given below.",
+  "correct_option": "option3",
+  "option1": "Statement I is false but Statement II is true",
+  "option2": "Statement I is true but Statement II is false",
+  "option3": "Both Statement I and Statement II are true",
+  "option4": "Both Statement I and Statement II are false"
+ },
+ "NCU13134": {
+  "_img": {
+   "question_image": "NCU13134_q.png"
+  },
+  "question": "Given below are two statements:\nStatement-I: IUPAC name of compound A is 4-chloro-1,3-dinitrobenzene.\nStatement-II: IUPAC name of compound B is 4-ethyl-2-methylaniline.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+  "correct_option": "option3",
+  "option1": "Statement-I is correct but Statement-II is incorrect",
+  "option2": "Both Statement-I and Statement-II are incorrect",
+  "option3": "Statement-I is incorrect but Statement-II is correct",
+  "option4": "Both Statement-I and Statement-II are correct"
+ },
+ "NCU13135": {
+  "question": "Given below are two statements:\nStatement-I: IUPAC name of $\\ce{HO-CH2-(CH2)3-CH2-COCH3}$ is 7-hydroxyheptan-2-one.\nStatement-II: 2-oxoheptan-7-ol is the correct IUPAC name for above compound.\nIn the light of the above statements, choose the most appropriate answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "Both statement I and statement II are incorrect",
+  "option2": "Statement I is correct but statement II is incorrect",
+  "option3": "Both statement I and statement II are correct",
+  "option4": "Statement I is incorrect but statement II is correct"
+ },
+ "NCU13136": {
+  "question": "Statement-1: Molecules that are not superimposable on their mirror images are chiral.\nStatement-2: All chiral molecules have chiral centres.",
+  "correct_option": "option3",
+  "option1": "Statements-1 and 2 are true and statement-2 is a correct explanation for statement-1",
+  "option2": "Statements-1 and 2 are true and statement-2 is not a correct explanation for statement-1",
+  "option3": "Statement-1 is true, statement-2 is false",
+  "option4": "Statement-1 is false, statement-2 is true"
+ },
+ "NCU13137": {
+  "question": "For a molecule Z–CH₂–CH₂–Z, the observed dipole moment is μ(obs) = Σ μᵢxᵢ, where μᵢ is the dipole moment of a stable conformer and xᵢ is its mole fraction.\nGiven: μ(obs) = 1.0 D and x(anti) = 0.82. The dipole moment of the gauche conformer, μ(gauche), is about",
+  "correct_option": "option2",
+  "option1": "1.00 D",
+  "option2": "5.56 D",
+  "option3": "1.22 D",
+  "option4": "0.18 D",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13138": {
+  "question": "Identify the pairs of enantiomers and diastereomers from the following compounds I, II and III.",
+  "correct_option": "option2",
+  "option1": "I and II are enantiomers; I & III and II & III are diastereomers",
+  "option2": "I and III are enantiomers; I & II and II & III are diastereomers",
+  "option3": "II and III are enantiomers; I & II and I & III are diastereomers",
+  "option4": "All three compounds are identical",
+  "_img": {
+   "question_image": "NCU13138_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13139": {
+  "question": "Identify the stereochemistry of the products in the following reactions.",
+  "correct_option": "option3",
+  "option1": "(i) alcohol with retained configuration; (ii) trans-alkene",
+  "option2": "(i) alcohol with retained configuration; (ii) cis-alkene",
+  "option3": "(i) alcohol with inverted configuration; (ii) cis-alkene",
+  "option4": "(i) racemic alcohol; (ii) trans-alkene",
+  "_img": {
+   "question_image": "NCU13139_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13140": {
+  "question": "Which of the following is a keto tautomer of phenol?",
+  "correct_option": "option2",
+  "option1": "Cyclohexanone",
+  "option2": "Cyclohexa-2,4-dien-1-one",
+  "option3": "Cyclohexa-1,3-dien-1-ol",
+  "option4": "Benzaldehyde",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13141": {
+  "question": "The IUPAC name of the following compound is\n$\\ce{CH3-N(CH3)-C(CH3)(C2H5)-CH2CH3}$",
+  "correct_option": "option2",
+  "option1": "N,N-Dimethyl-3-methylbutan-2-amine",
+  "option2": "N,N,3-Trimethylpentan-3-amine",
+  "option3": "3-Ethyl-N,N-dimethylbutan-3-amine",
+  "option4": "N,N,3-Trimethylpentan-2-amine",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13142": {
+  "question": "The IUPAC name of the following compound is",
+  "correct_option": "option4",
+  "option1": "3-Methyl-5,6-diethyldec-4-ene",
+  "option2": "5,6-Diethyl-8-methyldec-6-ene",
+  "option3": "4,5-Diethyl-8-methyldec-6-ene",
+  "option4": "5,6-Diethyl-3-methyldec-4-ene",
+  "_img": {
+   "question_image": "NCU13142_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13143": {
+  "question": "The structural formula of 4-chloro-2-pentene is",
+  "correct_option": "option2",
+  "option1": "$\\ce{CH3-CH=CH-CH2-CH2Cl}$",
+  "option2": "$\\ce{CH3-CH=CH-CHCl-CH3}$",
+  "option3": "$\\ce{CH2=CH-CH2-CHCl-CH3}$",
+  "option4": "$\\ce{CH3-CH=CCl-CH2-CH3}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13144": {
+  "question": "The IUPAC name of $\\ce{CH3CH2CH=CHCOOH}$ is",
+  "correct_option": "option3",
+  "option1": "Pent-3-enoic acid",
+  "option2": "But-2-enoic acid",
+  "option3": "Pent-2-enoic acid",
+  "option4": "Hex-2-enoic acid",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13145": {
+  "question": "The number of structurally isomeric alcohols having the molecular formula $\\ce{C4H10O}$ is",
+  "correct_option": "option2",
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "2",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13146": {
+  "question": "2,3,4-Trichloropentane has three asymmetric carbon atoms. This statement is",
+  "correct_option": "option2",
+  "option1": "True, all three carbons C-2, C-3 and C-4 are asymmetric",
+  "option2": "False, only C-2 and C-4 are asymmetric",
+  "option3": "False, it has no asymmetric carbon",
+  "option4": "False, only C-3 is asymmetric",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13147": {
+  "question": "The IUPAC name of succinic acid is ______.",
+  "correct_option": "option4",
+  "option1": "Ethanedioic acid",
+  "option2": "Propanedioic acid",
+  "option3": "Pentanedioic acid",
+  "option4": "Butanedioic acid",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13148": {
+  "question": "Isomers which are ______ mirror images are known as ______.",
+  "correct_option": "option3",
+  "option1": "superimposable; enantiomers",
+  "option2": "non-superimposable; diastereomers",
+  "option3": "non-superimposable; enantiomers",
+  "option4": "superimposable; epimers",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13149": {
+  "question": "A ______ diol has two hydroxyl groups on ______ carbon atoms.",
+  "correct_option": "option1",
+  "option1": "vicinal; adjacent",
+  "option2": "geminal; the same",
+  "option3": "vicinal; the same",
+  "option4": "geminal; adjacent",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13150": {
+  "correct_option": "option4",
+  "question": "Consider the compound X: with $\\ce{C-H}$ bonds labelled I, II, III, IV. The most stable and least stable carbon radicals, respectively, produced by homolytic cleavage of the corresponding $\\ce{C-H}$ bond are"
+ }
+}
