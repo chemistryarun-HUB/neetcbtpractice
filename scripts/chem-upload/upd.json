@@ -1,0 +1,155 @@
+{
+ "NCU14134": {
+  "question": "The correct statement(s) for the following addition reactions is(are)\n(A) O and P are identical molecules\n(B) Bromination proceeds through trans-addition in both the reactions\n(C) (M and O) and (N and P) are two pairs of enantiomers\n(D) (M and O) and (N and P) are two pairs of diastereomers\nChoose the correct answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "(A) and (B) only",
+  "option2": "(B) and (D) only",
+  "option3": "(B), (C) and (D) only",
+  "option4": "(C) and (D) only",
+  "_img": {
+   "question_image": "NCU14134_q.png"
+  }
+ },
+ "NCU14135": {
+  "_img": {
+   "question_image": "NCU14135_q.png",
+   "option1_image": "NCU14135_o1.png",
+   "option2_image": "NCU14135_o2.png",
+   "option3_image": "NCU14135_o3.png",
+   "option4_image": "NCU14135_o4.png"
+  },
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "correct_option": "option4",
+  "question": "In the following reaction, the major product is"
+ },
+ "NCU14136": {
+  "correct_option": "option2"
+ },
+ "NCU14137": {
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "correct_option": "option3"
+ },
+ "NCU14138": {
+  "option1": "4",
+  "option2": "5",
+  "option3": "6",
+  "option4": "8",
+  "correct_option": "option1",
+  "question": "3-Methylhex-2-ene on reaction with $\\ce{HBr}$ in presence of peroxide forms an addition product (A). The number of possible stereoisomers for 'A' is ____."
+ },
+ "NCU14139": {
+  "option1": "0",
+  "option2": "1",
+  "option3": "2",
+  "option4": "3",
+  "correct_option": "option2",
+  "_img": {
+   "question_image": "NCU14139_q.png"
+  },
+  "question": "Consider the given reaction. The total number of oxygen atom(s) present per molecule of the product (P) is ____."
+ },
+ "NCU14140": {
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "correct_option": "option4",
+  "_img": {
+   "question_image": "NCU14140_q.png"
+  },
+  "question": "Number of geometrical isomers possible for the given structure is/are ____."
+ },
+ "NCU14141": {
+  "option1": "68",
+  "option2": "70",
+  "option3": "72",
+  "option4": "84",
+  "correct_option": "option2",
+  "question": "Molar mass of the hydrocarbon (X) which on ozonolysis consumes one mole of $\\ce{O3}$ per mole of (X) and gives one mole each of ethanal and propanone is ____ g mol⁻¹."
+ },
+ "NCU14142": {
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "6",
+  "correct_option": "option1",
+  "question": "17 mg of a hydrocarbon (M.F. $\\ce{C10H16}$) takes up 8.40 mL of $\\ce{H2}$ gas measured at 0°C and 760 mm Hg. Ozonolysis of the same hydrocarbon yields:\n$\\ce{CH3-CO-CH3}$, $\\ce{H-CHO}$, $\\ce{H-CO-CH2-CH2-CO-CHO}$\nThe number of double bond(s) present in the hydrocarbon is ____."
+ },
+ "NCU14143": {
+  "option1": "2",
+  "option2": "3",
+  "option3": "4",
+  "option4": "6",
+  "correct_option": "option1",
+  "question": "The major product 'A' of the following given reaction has ____ sp² hybridized carbon atoms:\n2,7-Dimethyl-2,6-octadiene + $\\ce{H^+ ->}$ A (Major product)"
+ },
+ "NCU14144": {
+  "option1": "0",
+  "option2": "1",
+  "option3": "2",
+  "option4": "3",
+  "correct_option": "option2",
+  "question": "The major product of the following reaction contains ____ bromine atom(s).",
+  "_img": {
+   "question_image": "NCU14144_q.png"
+  }
+ },
+ "NCU14145": {
+  "option1": "0",
+  "option2": "2",
+  "option3": "4",
+  "option4": "6",
+  "correct_option": "option1",
+  "_img": {
+   "question_image": "NCU14145_q.png"
+  },
+  "question": "The number of $\\ce{-CH2-}$ (methylene) groups in the product formed from the following reaction sequence is ____."
+ },
+ "NCU14146": {
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "correct_option": "option3"
+ },
+ "NCU14147": {
+  "option1": "3",
+  "option2": "4",
+  "option3": "5",
+  "option4": "6",
+  "correct_option": "option4"
+ },
+ "NCU14148": {
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "correct_option": "option2",
+  "_img": {
+   "question_image": "NCU14148_q.png"
+  },
+  "question": "Consider the following chemical reaction. The total number of stereoisomers possible for product 'P' is ____."
+ },
+ "NCU14149": {
+  "option1": "5",
+  "option2": "6",
+  "option3": "7",
+  "option4": "8",
+  "correct_option": "option4",
+  "question": "The total number of monohalogenated organic products in the following (including stereoisomers) reaction is ____:\nA (simplest optically active alkene) —(i) $\\ce{H2}$/Ni,Δ (ii) $\\ce{X2}$/Δ$\\ce{->}$"
+ },
+ "NCU14150": {
+  "option1": "4",
+  "option2": "5",
+  "option3": "6",
+  "option4": "7",
+  "correct_option": "option2",
+  "question": "The total number of alkenes possible by dehydrobromination of 3-bromo-3-cyclopentylhexane using alcoholic $\\ce{KOH}$ is."
+ }
+}
