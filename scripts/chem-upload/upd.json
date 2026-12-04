@@ -1,0 +1,329 @@
+{
+ "NCU13222": {
+  "question": "The compound given below, on hydrolysis in aqueous acetone, will give",
+  "correct_option": "option1",
+  "option1": "mixture of (i) and (ii)",
+  "option2": "mixture of (i) and (iii)",
+  "option3": "only (iii)",
+  "option4": "only (i)",
+  "_img": {
+   "question_image": "NCU13222_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13223": {
+  "question": "The reaction $\\ce{(CH3)3C-Br + H2O -> (CH3)3C-OH}$ proceeds via",
+  "correct_option": "option2"
+ },
+ "NCU13224": {
+  "correct_option": "option2"
+ },
+ "NCU13225": {
+  "option1": "$\\ce{CH3CHFCOOH}$",
+  "option2": "$\\ce{FCH2CH2COOH}$",
+  "option3": "$\\ce{BrCH2CH2COOH}$",
+  "option4": "$\\ce{CH3CHBrCOOH}$",
+  "correct_option": "option3"
+ },
+ "NCU13226": {
+  "question": "Identify the correct order of boiling points of the given compounds: \n$\\ce{CH3CH2CH2CH2OH}$ (1), $\\ce{CH3CH2CH2CHO}$ (2), $\\ce{CH3CH2CH2COOH}$ (3)",
+  "correct_option": "option2"
+ },
+ "NCU13227": {
+  "correct_option": "option3"
+ },
+ "NCU13228": {
+  "question": "An $\\ce{SN2}$ reaction at an asymmetric carbon of a compound always gives",
+  "correct_option": "option4"
+ },
+ "NCU13229": {
+  "option1": "$\\ce{F^-}$",
+  "option2": "$\\ce{OH^-}$",
+  "option3": "$\\ce{CH3^-}$",
+  "option4": "$\\ce{NH2^-}$",
+  "correct_option": "option3"
+ },
+ "NCU13230": {
+  "question": "The order of reactivities of the following alkyl halides for a $\\ce{SN2}$ reaction is",
+  "option1": "$\\ce{RF}$ > $\\ce{RCl}$ > $\\ce{RBr}$ > $\\ce{RI}$",
+  "option2": "$\\ce{RF}$ > $\\ce{RBr}$ > $\\ce{RCl}$ > $\\ce{RI}$",
+  "option3": "$\\ce{RCl}$ > $\\ce{RBr}$ > $\\ce{RF}$ > $\\ce{RI}$",
+  "option4": "$\\ce{RI}$ > $\\ce{RBr}$ > $\\ce{RCl}$ > $\\ce{RF}$",
+  "correct_option": "option4"
+ },
+ "NCU13231": {
+  "correct_option": "option2"
+ },
+ "NCU13232": {
+  "option1": "$\\ce{HC#CH}$",
+  "option2": "$\\ce{C6H6}$",
+  "option3": "$\\ce{C2H6}$",
+  "option4": "$\\ce{CH3OH}$",
+  "correct_option": "option1"
+ },
+ "NCU13233": {
+  "question": "In the following groups:\n $\\ce{-OAc(I)}$, $\\ce{-OMe(II)}$, $\\ce{-OSO2Me(III)}$, $\\ce{-OSO2CF3(IV)}$, \nthe order of leaving group ability is",
+  "correct_option": "option2"
+ },
+ "NCU13234": {
+  "option1": "$\\ce{MeCOCl}$",
+  "option2": "$\\ce{MeCHO}$",
+  "option3": "$\\ce{MeCOOMe}$",
+  "option4": "$\\ce{MeCOOCOMe}$",
+  "correct_option": "option1"
+ },
+ "NCU13235": {
+  "question": "In the following compounds, the order of acidity is",
+  "correct_option": "option4",
+  "option1": "III > IV > I > II",
+  "option2": "I > IV > III > II",
+  "option3": "II > I > III > IV",
+  "option4": "IV > III > I > II",
+  "_img": {
+   "question_image": "NCU13235_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13236": {
+  "correct_option": "option3"
+ },
+ "NCU13237": {
+  "option1": "p — $\\ce{NO2}$ — $\\ce{C6H4}$ — $\\ce{CH2^+}$ ",
+  "option2": "$\\ce{C6H5CH2^+}$ ",
+  "option3": "p — Cl — $\\ce{C6H4}$ — $\\ce{CH2^+}$",
+  "option4": "p — $\\ce{CH3O}$ — $\\ce{C6H4}$ — $\\ce{CH2^+}$",
+  "correct_option": "option4"
+ },
+ "NCU13238": {
+  "question": "The products of combustion of an aliphatic thiol $\\ce{(RSH)}$ at 298 K are",
+  "correct_option": "option2"
+ },
+ "NCU13239": {
+  "option1": "$\\ce{CH3-CH(CH3)-CH2OH}$ (2-Methylpropan-1-ol)\n",
+  "option2": "$\\ce{(CH3)3C-OH}$ (2-Methylpropan-2-ol)",
+  "option3": "$\\ce{CH3-CH2-CH2-CH2OH}$ (Butan-1-ol)",
+  "option4": "$\\ce{CH3-CH(OH)-CH2-CH3}$ (Butan-2-ol)",
+  "correct_option": "option2"
+ },
+ "NCU13240": {
+  "question": "In $\\ce{CH3CH2OH}$, the bond that undergoes heterolytic cleavage most readily is",
+  "option1": "$\\ce{C-C}$",
+  "option2": "$\\ce{C-O}$",
+  "option3": "$\\ce{C-H}$",
+  "option4": "$\\ce{O-H}$",
+  "correct_option": "option4"
+ },
+ "NCU13241": {
+  "correct_option": "option3"
+ },
+ "NCU13242": {
+  "correct_option": "option1",
+  "option1": "σ $\\ce{->}$ p (empty) and σ $\\ce{->}$ π* electron delocalisations",
+  "option2": "σ $\\ce{->}$ σ* and σ $\\ce{->}$ π electron delocalisations",
+  "option3": "σ $\\ce{->}$ p (filled) and σ $\\ce{->}$ π electron delocalisations",
+  "option4": "p(filled) $\\ce{->}$ σ* and σ $\\ce{->}$ π* electron delocalisations."
+ },
+ "NCU13243": {
+  "correct_option": "option2",
+  "question": "2-Methylbutane on $\\ce{Cl2}$/hv gives isomeric products $\\ce{C5H11Cl}$ (N), which on fractional distillation gives M. Give the numbers of N and M."
+ },
+ "NCU13244": {
+  "correct_option": "option1",
+  "question": "What is the decreasing order of strength of the bases \n$\\ce{OH^-}$, $\\ce{NH2^-}$, $\\ce{H-C#C^-}$ and $\\ce{CH3-CH2^-}$?",
+  "option1": "$\\ce{CH3-CH2^-}$ > $\\ce{NH2^-}$ > $\\ce{H-C#C^-}$ > $\\ce{OH^-}$",
+  "option2": "$\\ce{H-C#C^-}$ > $\\ce{CH3-CH2^-}$ > $\\ce{NH2^-}$ > $\\ce{OH^-}$",
+  "option3": "$\\ce{OH^-}$ > $\\ce{NH2^-}$ > $\\ce{H-C#C^-}$ > $\\ce{CH3-CH2^-}$",
+  "option4": "$\\ce{NH2^-}$ > $\\ce{H-C#C^-}$ > $\\ce{OH^-}$ > $\\ce{CH3-CH2^-}$"
+ },
+ "NCU13245": {
+  "correct_option": "option4"
+ },
+ "NCU13246": {
+  "question": "Resonance structures of a molecule should have\n(A) identical arrangements of atoms\n(B) nearly the same energy content\n(C) the same number of paired electrons\n(D) identical bonding\nChoose the correct answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "(A) and (B) only",
+  "option2": "(A), (B) and (C) only",
+  "option3": "(B), (C) and (D) only",
+  "option4": "(A), (B), (C) and (D)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13247": {
+  "question": "Number of carbocations from the following that are not stabilised by hyperconjugation is",
+  "correct_option": "option1",
+  "option1": "5",
+  "option2": "3",
+  "option3": "4",
+  "option4": "6",
+  "_img": {
+   "question_image": "NCU13247_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13248": {
+  "question": "How many compounds among the following show inductive, mesomeric as well as hyperconjugation effects?",
+  "correct_option": "option2",
+  "option1": "2",
+  "option2": "4",
+  "option3": "6",
+  "option4": "8",
+  "_img": {
+   "question_image": "NCU13248_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13249": {
+  "correct_option": "option4",
+  "question": "Among the following, total number of meta directing functional groups is: \n$\\ce{-OCH3}$, $\\ce{-NO2}$, $\\ce{-CN}$, $\\ce{-CH3}$, $\\ce{-NHCOCH3}$, $\\ce{-COR}$, $\\ce{-OH}$, $\\ce{-COOH}$, -Cl"
+ },
+ "NCU13250": {
+  "question": "The number of hyperconjugation structures involved to stabilize the carbocation formed in the above reaction is",
+  "correct_option": "option3",
+  "option1": "5",
+  "option2": "6",
+  "option3": "7",
+  "option4": "4",
+  "_img": {
+   "question_image": "NCU13250_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13251": {
+  "question": "The total number of chiral compound(s) from the following is",
+  "correct_option": "option2",
+  "option1": "3",
+  "option2": "2",
+  "option3": "4",
+  "option4": "1",
+  "_img": {
+   "question_image": "NCU13251_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13252": {
+  "question": "Number of electrophilic centres in the given compound is",
+  "correct_option": "option3",
+  "option1": "2",
+  "option2": "4",
+  "option3": "3",
+  "option4": "5",
+  "_img": {
+   "question_image": "NCU13252_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13253": {
+  "question": "The total number of chiral molecules formed from one molecule of P on complete ozonolysis ($\\ce{O3}$, Zn/$\\ce{H2O}$) is",
+  "correct_option": "option2",
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "_img": {
+   "question_image": "NCU13253_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13254": {
+  "question": "In the following monobromination reaction, the number of possible chiral products is",
+  "correct_option": "option2",
+  "option1": "4",
+  "option2": "5",
+  "option3": "6",
+  "option4": "8",
+  "_img": {
+   "question_image": "NCU13254_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13255": {
+  "question": "The number of resonance structures of N is",
+  "correct_option": "option2",
+  "option1": "6",
+  "option2": "9",
+  "option3": "1",
+  "option4": "3",
+  "_img": {
+   "question_image": "NCU13255_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13256": {
+  "question": "The number of hydroxyl group(s) in Q is",
+  "correct_option": "option3",
+  "option1": "2",
+  "option2": "3",
+  "option3": "4",
+  "option4": "5",
+  "_img": {
+   "question_image": "NCU13256_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13257": {
+  "question": "The maximum number of isomers (including stereoisomers) that are possible on monochlorination of the following compound, is",
+  "correct_option": "option3",
+  "option1": "6",
+  "option2": "7",
+  "option3": "8",
+  "option4": "9",
+  "_img": {
+   "question_image": "NCU13257_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13258": {
+  "question": "Amongst the following, the total number of compounds soluble in aqueous $\\ce{NaOH}$ is",
+  "correct_option": "option4",
+  "option1": "8",
+  "option2": "3",
+  "option3": "5",
+  "option4": "4",
+  "_img": {
+   "question_image": "NCU13258_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ }
+}
