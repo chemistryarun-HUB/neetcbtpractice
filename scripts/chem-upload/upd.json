@@ -1,0 +1,169 @@
+{
+ "NCU13189": {
+  "question": "The correct order of stability for the following alkoxides is",
+  "correct_option": "option1",
+  "option1": "(C) > (B) > (A)",
+  "option2": "(B) > (A) > (C)",
+  "option3": "(B) > (C) > (A)",
+  "option4": "(C) > (A) > (B)",
+  "_img": {
+   "question_image": "NCU13189_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13190": {
+  "question": "The increasing order of basicity for the following intermediates is (from weak to strong)\n(i) $\\ce{(CH3)3C^{-}}$  (ii) $\\ce{H2C=CH-CH2^{-}}$  (iii) $\\ce{HC#C^{-}}$  (iv) $\\ce{CH3^{-}}$  (v) $\\ce{^{-}CN}$",
+  "correct_option": "option1",
+  "option1": "(v) < (iii) < (ii) < (iv) < (i)",
+  "option2": "(iii) < (i) < (ii) < (iv) < (v)",
+  "option3": "(v) < (i) < (iv) < (ii) < (iii)",
+  "option4": "(iii) < (iv) < (ii) < (i) < (v)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13191": {
+  "question": "The increasing order of reactivity of the following compounds towards aromatic electrophilic substitution reaction is",
+  "correct_option": "option4",
+  "option1": "D < B < A < C",
+  "option2": "B < C < A < D",
+  "option3": "A < B < C < D",
+  "option4": "D < A < C < B",
+  "_img": {
+   "question_image": "NCU13191_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13192": {
+  "question": "The increasing order of the reactivity of the following compounds towards electrophilic aromatic substitution reaction is",
+  "correct_option": "option1",
+  "option1": "(III) < (I) < (II)",
+  "option2": "(III) < (II) < (I)",
+  "option3": "(I) < (III) < (II)",
+  "option4": "(II) < (I) < (III)",
+  "_img": {
+   "question_image": "NCU13192_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13193": {
+  "question": "The increasing order of nucleophilicity of the following nucleophiles is\nI. $\\ce{CH3CO2^{-}}$   II. $\\ce{H2O}$   III. $\\ce{CH3SO3^{-}}$   IV. $\\ce{^{-}OH}$",
+  "correct_option": "option1",
+  "option1": "II < III < I < IV",
+  "option2": "II < III < IV < I",
+  "option3": "I < IV < III < II",
+  "option4": "IV < I < III < II",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13194": {
+  "question": "The increasing order of the $pK_b$ of the following compounds is",
+  "correct_option": "option2",
+  "option1": "(B) < (D) < (C) < (A)",
+  "option2": "(B) < (D) < (A) < (C)",
+  "option3": "(A) < (C) < (D) < (B)",
+  "option4": "(C) < (A) < (D) < (B)",
+  "_img": {
+   "question_image": "NCU13194_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13195": {
+  "correct_option": "option3",
+  "option1": "$\\ce{CHI3}$",
+  "option2": "$\\ce{CHBr3}$",
+  "option3": "$\\ce{CH(CN)3}$",
+  "option4": "$\\ce{CHCl3}$"
+ },
+ "NCU13196": {
+  "question": "The decreasing order of ease of alkaline hydrolysis for the following esters is",
+  "correct_option": "option1",
+  "option1": "III > II > I > IV",
+  "option2": "III > II > IV > I",
+  "option3": "IV > II > III > I",
+  "option4": "II > III > I > IV",
+  "_img": {
+   "question_image": "NCU13196_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13197": {
+  "question": "The increasing order of the $pK_a$ values of the following compounds is",
+  "correct_option": "option2",
+  "option1": "D < A < C < B",
+  "option2": "B < C < A < D",
+  "option3": "C < B < A < D",
+  "option4": "B < C < D < A",
+  "_img": {
+   "question_image": "NCU13197_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13198": {
+  "question": "Among the following four aromatic compounds, which one will have the lowest melting point?",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13198_o1.png",
+   "option2_image": "NCU13198_o2.png",
+   "option3_image": "NCU13198_o3.png",
+   "option4_image": "NCU13198_o4.png"
+  }
+ },
+ "NCU13199": {
+  "question": "The correct order of acid strength of the following carboxylic acids is",
+  "correct_option": "option1",
+  "option1": "I > II > III > IV",
+  "option2": "II > I > IV > III",
+  "option3": "I > III > II > IV",
+  "option4": "III > II > I > IV",
+  "_img": {
+   "question_image": "NCU13199_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13200": {
+  "question": "The increasing order of nitration of the following compounds is",
+  "correct_option": "option4",
+  "option1": "(B) < (A) < (C) < (D)",
+  "option2": "(B) < (A) < (D) < (C)",
+  "option3": "(A) < (B) < (C) < (D)",
+  "option4": "(A) < (B) < (D) < (C)",
+  "_img": {
+   "question_image": "NCU13200_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ }
+}
