@@ -1,0 +1,258 @@
+{
+ "NCU13067": {
+  "correct_option": "option3"
+ },
+ "NCU13068": {
+  "question": "The IUPAC name for the following compound is",
+  "correct_option": "option3",
+  "option1": "3-methyl-4-(1-methylprop-2-ynyl)-1-heptene",
+  "option2": "3,5-dimethyl-4-propylhept-6-en-1-yne",
+  "option3": "3,5-dimethyl-4-propylhept-1-en-6-yne",
+  "option4": "3-methyl-4-(3-methylprop-1-enyl)-1-heptyne",
+  "_img": {
+   "question_image": "NCU13068_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13069": {
+  "question": "What is the IUPAC name of the following compound?",
+  "correct_option": "option1",
+  "option1": "4-Bromo-3-methylpent-2-ene",
+  "option2": "2-Bromo-3-methylpent-3-ene",
+  "option3": "3-Bromo-3-methyl-1,2-dimethylprop-1-ene",
+  "option4": "3-Bromo-1,2-dimethylbut-1-ene",
+  "_img": {
+   "question_image": "NCU13069_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13070": {
+  "correct_option": "option2",
+  "question": "3-Methylpent-2-ene on reaction with $\\ce{HBr}$ in presence of peroxide forms an addition product. The number of possible stereoisomers for the product is"
+ },
+ "NCU13071": {
+  "question": "The absolute configuration of the following compound is",
+  "correct_option": "option2",
+  "option1": "(2R, 3S)",
+  "option2": "(2S, 3R)",
+  "option3": "(2S, 3S)",
+  "option4": "(2R, 3R)",
+  "_img": {
+   "question_image": "NCU13071_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13072": {
+  "correct_option": "option3"
+ },
+ "NCU13073": {
+  "question": "Which of the following pairs of compounds are positional isomers?",
+  "correct_option": "option3",
+  "option1": "$\\ce{CH3CH2CH2CH2CHO}$ and $\\ce{CH3CH2CH2COCH3}$",
+  "option2": "$\\ce{CH3CH2CH2COCH3}$ and $\\ce{CH3CH(CH3)CH2CHO}$",
+  "option3": "$\\ce{CH3CH2CH2COCH3}$ and $\\ce{CH3CH2COCH2CH3}$",
+  "option4": "$\\ce{CH3CH2COCH2CH3}$ and $\\ce{(CH3)2CHCH2CHO}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13074": {
+  "correct_option": "option3",
+  "question": "The number of structural isomers for $\\ce{C6H14}$ is"
+ },
+ "NCU13075": {
+  "correct_option": "option2"
+ },
+ "NCU13076": {
+  "question": "The IUPAC name of the following compound is",
+  "correct_option": "option4",
+  "option1": "1,2-propoxide",
+  "option2": "propylene oxide",
+  "option3": "1,2-oxopropane",
+  "option4": "1,2-epoxypropane",
+  "_img": {
+   "question_image": "NCU13076_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13077": {
+  "correct_option": "option3"
+ },
+ "NCU13078": {
+  "correct_option": "option4"
+ },
+ "NCU13079": {
+  "correct_option": "option2"
+ },
+ "NCU13080": {
+  "correct_option": "option3",
+  "question": "The number of stereoisomers possible for a compound of the molecular formula $\\ce{CH3-CH=CH-CH(OH)-Me}$ is"
+ },
+ "NCU13081": {
+  "correct_option": "option3"
+ },
+ "NCU13082": {
+  "question": "The IUPAC name of the following compound is",
+  "correct_option": "option2",
+  "option1": "4-bromo-3-cyanophenol",
+  "option2": "2-bromo-5-hydroxybenzonitrile",
+  "option3": "2-cyano-4-hydroxybromobenzene",
+  "option4": "6-bromo-3-hydroxybenzonitrile",
+  "_img": {
+   "question_image": "NCU13082_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13083": {
+  "correct_option": "option2",
+  "option1": "$\\ce{-CONH2}$, $\\ce{-CHO}$, $\\ce{-SO3H}$, $\\ce{-COOH}$",
+  "option2": "$\\ce{-COOH}$, $\\ce{-SO3H}$, $\\ce{-CONH2}$, $\\ce{-CHO}$",
+  "option3": "$\\ce{-SO3H}$, $\\ce{-COOH}$, $\\ce{-CONH2}$, $\\ce{-CHO}$",
+  "option4": "$\\ce{-CHO}$, $\\ce{-COOH}$, $\\ce{-SO3H}$, $\\ce{-CONH2}$"
+ },
+ "NCU13084": {
+  "question": "The absolute configuration of the following compound is",
+  "correct_option": "option3",
+  "option1": "S, R",
+  "option2": "S, S",
+  "option3": "R, R",
+  "option4": "R, S",
+  "_img": {
+   "question_image": "NCU13084_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13085": {
+  "correct_option": "option2"
+ },
+ "NCU13086": {
+  "question": "Which of the following molecules is expected to rotate the plane-polarised light?",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13086_o1.png",
+   "option2_image": "NCU13086_o2.png",
+   "option3_image": "NCU13086_o3.png",
+   "option4_image": "NCU13086_o4.png"
+  },
+  "question_image": null
+ },
+ "NCU13087": {
+  "correct_option": "option3",
+  "question": "The number of structural isomers for $\\ce{C6H14}$ is"
+ },
+ "NCU13088": {
+  "correct_option": "option3"
+ },
+ "NCU13089": {
+  "question": "The IUPAC name of the compound shown below is",
+  "correct_option": "option3",
+  "option1": "2-bromo-6-chlorocyclohex-1-ene",
+  "option2": "6-bromo-2-chlorocyclohexene",
+  "option3": "3-bromo-1-chlorocyclohexene",
+  "option4": "1-bromo-3-chlorocyclohexene",
+  "_img": {
+   "question_image": "NCU13089_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13090": {
+  "correct_option": "option4",
+  "question": "The IUPAC name of $\\ce{C6H5COCl}$ is"
+ },
+ "NCU13091": {
+  "question": "3-Methylpent-2-ene on reaction with $\\ce{HBr}$ in presence of peroxide forms an addition product. The number of possible stereoisomers for the product is",
+  "correct_option": "option2"
+ },
+ "NCU13092": {
+  "question": "Among the following four structures I to IV,\n(I) $\\ce{C2H5-CH(CH3)-C3H7}$\n(II) $\\ce{CH3-CO-CH(CH3)-C2H5}$\n(III) $\\ce{H-\\overset{+}{C}H2}$\n(IV) $\\ce{C2H5-CH(CH3)-C2H5}$\nit is true that",
+  "correct_option": "option2",
+  "option1": "all four are chiral compounds",
+  "option2": "only I and II are chiral compounds",
+  "option3": "only III is a chiral compound",
+  "option4": "only II and IV are chiral compounds",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13093": {
+  "correct_option": "option3"
+ },
+ "NCU13094": {
+  "correct_option": "option3"
+ },
+ "NCU13095": {
+  "correct_option": "option4"
+ },
+ "NCU13096": {
+  "correct_option": "option4"
+ },
+ "NCU13097": {
+  "correct_option": "option4",
+  "question": "The number of isomers for the compound with molecular formula $\\ce{C2BrClFI}$ is"
+ },
+ "NCU13098": {
+  "correct_option": "option1"
+ },
+ "NCU13099": {
+  "correct_option": "option3"
+ },
+ "NCU13100": {
+  "correct_option": "option2"
+ },
+ "NCU13101": {
+  "correct_option": "option2",
+  "question": "The structure of $\\ce{(CH3)2C=C(H)-C(CH3)(H)-COOH}$ shows"
+ },
+ "NCU13102": {
+  "correct_option": "option1"
+ },
+ "NCU13103": {
+  "correct_option": "option4"
+ },
+ "NCU13104": {
+  "correct_option": "option2",
+  "question": "The IUPAC name of the compound $\\ce{CH2=CH-CH(CH3)2}$ is"
+ },
+ "NCU13105": {
+  "correct_option": "option4"
+ },
+ "NCU13106": {
+  "correct_option": "option3",
+  "question": "The IUPAC name of the compound having the formula $\\ce{H3C-C(CH3)2-CH=CH2}$ is"
+ },
+ "NCU13107": {
+  "correct_option": "option1"
+ },
+ "NCU13108": {
+  "correct_option": "option4"
+ }
+}
