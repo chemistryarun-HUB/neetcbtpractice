@@ -1,0 +1,330 @@
+{
+ "NCU13201": {
+  "question": "Which of the following compounds will form significant amount of meta product during mono-nitration reaction?",
+  "correct_option": "option1",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13201_o1.png",
+   "option2_image": "NCU13201_o2.png",
+   "option3_image": "NCU13201_o3.png",
+   "option4_image": "NCU13201_o4.png"
+  }
+ },
+ "NCU13202": {
+  "question": "Which of the following molecules is least resonance stabilised?",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13202_o1.png",
+   "option2_image": "NCU13202_o2.png",
+   "option3_image": "NCU13202_o3.png",
+   "option4_image": "NCU13202_o4.png"
+  }
+ },
+ "NCU13203": {
+  "question": "Which of the following compounds will show highest dipole moment?",
+  "correct_option": "option1",
+  "option1": "(I)",
+  "option2": "(III)",
+  "option3": "(II)",
+  "option4": "(IV)",
+  "_img": {
+   "question_image": "NCU13203_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13204": {
+  "correct_option": "option4",
+  "question": "The increasing order of the boiling points for the following compounds is: \n$\\ce{C2H5OH}$, $\\ce{C2H5Cl}$, $\\ce{C2H5CH3}$, $\\ce{C2H5OCH3}$",
+  "option1": "$\\ce{(IV)}$ < $\\ce{(III)}$ < (I) < $\\ce{(II)}$",
+  "option2": "$\\ce{(III)}$ < $\\ce{(II)}$ < (I) < $\\ce{(IV)}$",
+  "option3": "$\\ce{(II)}$ < $\\ce{(III)}$ < $\\ce{(IV)}$ < (I)",
+  "option4": "$\\ce{(III)}$ < $\\ce{(IV)}$ < $\\ce{(II)}$ < (I)"
+ },
+ "NCU13205": {
+  "question": "The order of stability of the following carbocations is",
+  "correct_option": "option1",
+  "option1": "III > I > II",
+  "option2": "III > II > I",
+  "option3": "II > III > I",
+  "option4": "I > II > III",
+  "_img": {
+   "question_image": "NCU13205_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13206": {
+  "question": "The number of optically active products obtained from the complete ozonolysis of the given compound is",
+  "correct_option": "option1",
+  "option1": "0",
+  "option2": "1",
+  "option3": "2",
+  "option4": "4",
+  "_img": {
+   "question_image": "NCU13206_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13207": {
+  "correct_option": "option3",
+  "question": "The bond energy (in kcal mol-1) of a $\\ce{C-C}$ single bond is approximately"
+ },
+ "NCU13208": {
+  "correct_option": "option3",
+  "question": "Arrange the carbanions,\n$\\ce{(CH3)3C^-}$, $\\ce{CCl3^-}$, $\\ce{(CH3)2CH^-}$, $\\ce{C6H5CH2^-}$\nin order of their decreasing stability.",
+  "option1": "$\\ce{C6H5CH2^-}$ > $\\ce{CCl3^-}$ > $\\ce{(CH3)3C^-}$ > $\\ce{(CH3)2CH^-}$",
+  "option2": "$\\ce{(CH3)2CH^-}$ > $\\ce{CCl3^-}$ > $\\ce{C6H5CH2^-}$ > $\\ce{(CH3)3C^-}$",
+  "option3": "$\\ce{CCl3^-}$ > $\\ce{C6H5CH2^-}$ > $\\ce{(CH3)2CH^-}$ > $\\ce{(CH3)3C^-}$",
+  "option4": "$\\ce{(CH3)3C^-}$ > $\\ce{(CH3)2CH^-}$ > $\\ce{C6H5CH2^-}$ > $\\ce{CCl3^-}$"
+ },
+ "NCU13209": {
+  "question": "The correct acidity order of the following is",
+  "correct_option": "option1",
+  "option1": "(III) > (IV) > (II) > (I)",
+  "option2": "(IV) > (III) > (I) > (II)",
+  "option3": "(III) > (II) > (I) > (IV)",
+  "option4": "(II) > (III) > (IV) > (I)",
+  "_img": {
+   "question_image": "NCU13209_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13210": {
+  "question": "In the following carbocation, H/CH₃ that is most likely to migrate to the positively charged carbon is\n$\\ce{\\underset{1}{H3C}-\\underset{2}{C}H(OH)-\\underset{3}{\\overset{+}{C}}H-\\underset{4}{C}H(CH3)-\\underset{5}{C}H3}$",
+  "correct_option": "option4",
+  "option1": "$\\ce{CH3}$ at C–4",
+  "option2": "H at C–4",
+  "option3": "$\\ce{CH3}$ at C–2",
+  "option4": "H at C–2",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13211": {
+  "question": "The correct stability order of the following resonance structures is\n(I) $\\ce{H2C=\\overset{+}{N}=\\overset{-}{N}}$   (II) $\\ce{H2\\overset{+}{C}-N=\\overset{-}{N}}$\n(III) $\\ce{H2\\overset{-}{C}-\\overset{+}{N}#N}$   (IV) $\\ce{H2\\overset{-}{C}-N=\\overset{+}{N}}$",
+  "correct_option": "option2",
+  "option1": "(I) > (II) > (IV) > (III)",
+  "option2": "(I) > (III) > (II) > (IV)",
+  "option3": "(II) > (I) > (III) > (IV)",
+  "option4": "(III) > (I) > (IV) > (II)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13212": {
+  "question": "The electrophile, E⁺, attacks the benzene ring to generate the intermediate σ-complex. Of the following, which σ-complex is of lowest energy?",
+  "correct_option": "option3",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13212_o1.png",
+   "option2_image": "NCU13212_o2.png",
+   "option3_image": "NCU13212_o3.png",
+   "option4_image": "NCU13212_o4.png"
+  }
+ },
+ "NCU13213": {
+  "question": "The major product of the following reaction is",
+  "correct_option": "option1",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "question_image": "NCU13213_q.png",
+   "option1_image": "NCU13213_o1.png",
+   "option2_image": "NCU13213_o2.png",
+   "option3_image": "NCU13213_o3.png",
+   "option4_image": "NCU13213_o4.png"
+  }
+ },
+ "NCU13214": {
+  "correct_option": "option2"
+ },
+ "NCU13215": {
+  "correct_option": "option4",
+  "option1": " $\\ce{(II)}$ > $\\ce{(IV)}$ > (I) > $\\ce{(III)}$    ",
+  "option2": "(I) > $\\ce{(II)}$ > $\\ce{(III)}$ > $\\ce{(IV)}$",
+  "option3": "$\\ce{(II)}$ > (I) > $\\ce{(IV)}$ > $\\ce{(III)}$",
+  "option4": "(I) > $\\ce{(III)}$ > $\\ce{(II)}$ > $\\ce{(IV)}$"
+ },
+ "NCU13216": {
+  "question": "The number of stereoisomers obtained by bromination of trans-2-butene is",
+  "correct_option": "option1",
+  "option1": "1",
+  "option2": "2",
+  "option3": "3",
+  "option4": "4",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13217": {
+  "question": "The increasing order of stability of the following free radicals is",
+  "correct_option": "option1",
+  "option1": "$\\ce{(CH3)2\\dot{C}H < (CH3)3\\dot{C} < (C6H5)2\\dot{C}H < (C6H5)3\\dot{C}}$",
+  "option2": "$\\ce{(C6H5)3\\dot{C} < (C6H5)2\\dot{C}H < (CH3)3\\dot{C} < (CH3)2\\dot{C}H}$",
+  "option3": "$\\ce{(C6H5)2\\dot{C}H < (C6H5)3\\dot{C} < (CH3)3\\dot{C} < (CH3)2\\dot{C}H}$",
+  "option4": "$\\ce{(CH3)2\\dot{C}H < (CH3)3\\dot{C} < (C6H5)3\\dot{C} < (C6H5)2\\dot{C}H}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13218": {
+  "question": "$\\ce{CH3Br}$ + Nu⁻ $\\ce{->}$ CH₃–Nu + $\\ce{Br^-}$\nThe decreasing order of the rate of the above reaction with nucleophiles (Nu⁻) A to D is\n[Nu⁻ = (A) $\\ce{PhO^-}$, (B) $\\ce{AcO^-}$, (C) $\\ce{HO^-}$, (D) $\\ce{CH3O^-}$]",
+  "correct_option": "option1",
+  "option1": "D > C > A > B",
+  "option2": "D > C > B > A",
+  "option3": "A > B > C > D",
+  "option4": "B > D > C > A",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13219": {
+  "correct_option": "option4",
+  "question": "The decreasing order of nucleophilicity among the nucleophiles is: \n(1) $\\ce{CH3COO^-}$ (2) $\\ce{CH3O^-}$ (3) $\\ce{CN^-}$ (4) p-$\\ce{CH3-C6H4-SO2-O^-}$"
+ },
+ "NCU13220": {
+  "correct_option": "option1"
+ },
+ "NCU13221": {
+  "question": "Which of the following resonating structures of 1-methoxy-1,3-butadiene is least stable?",
+  "correct_option": "option3",
+  "option1": "$\\ce{\\overset{-}{C}H2-CH=CH-CH=\\overset{+}{O}-CH3}$",
+  "option2": "$\\ce{CH2=CH-\\overset{-}{C}H-CH=\\overset{+}{O}-CH3}$",
+  "option3": "$\\ce{\\overset{-}{C}H2-\\overset{+}{C}H-CH=CH-O-CH3}$",
+  "option4": "$\\ce{CH2=CH-\\overset{-}{C}H-\\overset{+}{C}H-O-CH3}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13222": {
+  "question": "The compound ($\\ce{CH3O-C6H4}$ with $\\ce{CH3}$, $\\ce{CH3}$, $\\ce{CH3}$, H, Cl, $\\ce{CH3}$ substituted, $\\ce{NO2}$ on other ring) on hydrolysis in aqueous acetone will give Image"
+ },
+ "NCU13223": {
+  "correct_option": "option2",
+  "question": "The reaction $\\ce{(CH3)3C-Br + H2O -> (CH3)3C-OH}$ proceeds via"
+ },
+ "NCU13224": {
+  "correct_option": "option2"
+ },
+ "NCU13225": {
+  "correct_option": "option3",
+  "option1": "$\\ce{CH3CHFCOOH}$",
+  "option2": "$\\ce{FCH2CH2COOH}$",
+  "option3": "$\\ce{BrCH2CH2COOH}$",
+  "option4": "$\\ce{CH3CHBrCOOH}$"
+ },
+ "NCU13226": {
+  "correct_option": "option2",
+  "question": "Identify the correct order of boiling points of the given compounds: \n$\\ce{CH3CH2CH2CH2OH}$ (1), $\\ce{CH3CH2CH2CHO}$ (2), $\\ce{CH3CH2CH2COOH}$ (3)"
+ },
+ "NCU13227": {
+  "correct_option": "option3"
+ },
+ "NCU13228": {
+  "correct_option": "option4",
+  "question": "An $\\ce{SN2}$ reaction at an asymmetric carbon of a compound always gives"
+ },
+ "NCU13229": {
+  "correct_option": "option3",
+  "option1": "$\\ce{F^-}$",
+  "option2": "$\\ce{OH^-}$",
+  "option3": "$\\ce{CH3^-}$",
+  "option4": "$\\ce{NH2^-}$"
+ },
+ "NCU13230": {
+  "correct_option": "option4",
+  "question": "The order of reactivities of the following alkyl halides for a $\\ce{SN2}$ reaction is",
+  "option1": "$\\ce{RF}$ > $\\ce{RCl}$ > $\\ce{RBr}$ > $\\ce{RI}$",
+  "option2": "$\\ce{RF}$ > $\\ce{RBr}$ > $\\ce{RCl}$ > $\\ce{RI}$",
+  "option3": "$\\ce{RCl}$ > $\\ce{RBr}$ > $\\ce{RF}$ > $\\ce{RI}$",
+  "option4": "$\\ce{RI}$ > $\\ce{RBr}$ > $\\ce{RCl}$ > $\\ce{RF}$"
+ },
+ "NCU13231": {
+  "correct_option": "option2"
+ },
+ "NCU13232": {
+  "correct_option": "option4",
+  "option1": "$\\ce{HC#CH}$",
+  "option2": "$\\ce{C6H6}$",
+  "option3": "$\\ce{C2H6}$",
+  "option4": "$\\ce{CH3OH}$"
+ },
+ "NCU13233": {
+  "correct_option": "option2",
+  "question": "In the following groups:\n $\\ce{-OAc(I)}$, $\\ce{-OMe(II)}$, $\\ce{-OSO2Me(III)}$, $\\ce{-OSO2CF3(IV)}$, \nthe order of leaving group ability is"
+ },
+ "NCU13234": {
+  "correct_option": "option1",
+  "option1": "$\\ce{MeCOCl}$",
+  "option2": "$\\ce{MeCHO}$",
+  "option3": "$\\ce{MeCOOMe}$",
+  "option4": "$\\ce{MeCOOCOMe}$"
+ },
+ "NCU13235": {
+  "correct_option": "option4"
+ },
+ "NCU13236": {
+  "correct_option": "option3"
+ },
+ "NCU13237": {
+  "correct_option": "option4",
+  "option1": "p — $\\ce{NO2}$ — $\\ce{C6H4}$ — $\\ce{CH2^+}$ ",
+  "option2": "$\\ce{C6H5CH2^+}$ ",
+  "option3": "p — Cl — $\\ce{C6H4}$ — $\\ce{CH2^+}$",
+  "option4": "p — $\\ce{CH3O}$ — $\\ce{C6H4}$ — $\\ce{CH2^+}$"
+ },
+ "NCU13238": {
+  "correct_option": "option2",
+  "question": "The products of combustion of an aliphatic thiol $\\ce{(RSH)}$ at 298 K are"
+ },
+ "NCU13239": {
+  "correct_option": "option2",
+  "option1": "$\\ce{CH3-CH(CH3)-CH2OH}$ (2-Methylpropan-1-ol)\n",
+  "option2": "$\\ce{(CH3)3C-OH}$ (2-Methylpropan-2-ol)",
+  "option3": "$\\ce{CH3-CH2-CH2-CH2OH}$ (Butan-1-ol)",
+  "option4": "$\\ce{CH3-CH(OH)-CH2-CH3}$ (Butan-2-ol)"
+ },
+ "NCU13240": {
+  "correct_option": "option4",
+  "question": "In $\\ce{CH3CH2OH}$, the bond that undergoes heterolytic cleavage most readily is",
+  "option1": "$\\ce{C-C}$",
+  "option2": "$\\ce{C-O}$",
+  "option3": "$\\ce{C-H}$",
+  "option4": "$\\ce{O-H}$"
+ }
+}
