@@ -1,145 +1,29 @@
 {
  "updated": [
-  "NCU13001",
-  "NCU13002",
-  "NCU13003",
-  "NCU13004",
-  "NCU13005",
-  "NCU13006",
-  "NCU13007",
-  "NCU13008",
-  "NCU13009",
-  "NCU13010",
-  "NCU13011",
-  "NCU13012",
-  "NCU13013",
-  "NCU13014",
-  "NCU13015",
-  "NCU13016",
-  "NCU13017",
-  "NCU13018",
-  "NCU13019",
-  "NCU13020",
-  "NCU13021",
-  "NCU13022",
-  "NCU13023",
-  "NCU13024",
-  "NCU13025",
-  "NCU13026",
-  "NCU13027",
-  "NCU13028",
-  "NCU13029",
-  "NCU13030",
-  "NCU13031",
-  "NCU13032",
-  "NCU13033",
-  "NCU13034",
-  "NCU13035",
-  "NCU13036",
-  "NCU13037",
-  "NCU13038",
-  "NCU13039",
-  "NCU13040",
-  "NCU13041",
-  "NCU13042",
-  "NCU13043",
-  "NCU13044",
-  "NCU13045",
-  "NCU13067"
+  "NCU13046",
+  "NCU13047",
+  "NCU13048",
+  "NCU13049",
+  "NCU13050",
+  "NCU13051",
+  "NCU13052",
+  "NCU13053",
+  "NCU13054",
+  "NCU13055",
+  "NCU13056",
+  "NCU13057",
+  "NCU13058",
+  "NCU13059",
+  "NCU13060",
+  "NCU13061",
+  "NCU13062",
+  "NCU13063",
+  "NCU13064",
+  "NCU13065",
+  "NCU13066",
+  "NCU13088",
+  "NCU13091"
  ],
- "failed": [
-  [
-   "NCU13046",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13047",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13048",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13049",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13050",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13051",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13052",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13053",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13054",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13055",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13056",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13057",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13058",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13059",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13060",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13061",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13062",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13063",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13064",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13065",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13066",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13088",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ],
-  [
-   "NCU13091",
-   "null value in column \"mtc_label_a\" of relation \"questions\" violates not-null constraint"
-  ]
- ],
+ "failed": [],
  "bad": []
 }
