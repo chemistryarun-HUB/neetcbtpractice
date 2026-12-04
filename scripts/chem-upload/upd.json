@@ -1,327 +1,4 @@
 {
- "NCU13001": {
-  "correct_option": "option2"
- },
- "NCU13002": {
-  "question": "In the given structure, number of sp and sp² hybridised carbon atoms present respectively are",
-  "correct_option": "option3",
-  "option1": "4 and 5",
-  "option2": "4 and 6",
-  "option3": "3 and 5",
-  "option4": "3 and 6",
-  "_img": {
-   "question_image": "NCU13002_q.png"
-  }
- },
- "NCU13003": {
-  "correct_option": "option4"
- },
- "NCU13004": {
-  "question": "In the given compound, the number of 2° carbon atom/s is\n$\\ce{CH3-CH(CH3)-CH2-CH(CH3)-CH3}$",
-  "correct_option": "option3",
-  "option1": "Four",
-  "option2": "Three",
-  "option3": "One",
-  "option4": "Two"
- },
- "NCU13005": {
-  "question": "Bond line formula of $\\ce{HOCH(CN)2}$ is",
-  "correct_option": "option2",
-  "option1": "$\\ce{HO-CH(CN)2}$",
-  "option2": "",
-  "option3": "$\\ce{HO-C(H)(CN)2}$",
-  "option4": "$\\ce{HO-CH(C#N)2}$",
-  "_img": {
-   "option2_image": "NCU13005_o2.png"
-  }
- },
- "NCU13006": {
-  "correct_option": "option1",
-  "option1": "$\\ce{C2H4O2}$",
-  "option2": "$\\ce{CH2O}$",
-  "option3": "$\\ce{C2H2O2}$",
-  "option4": "$\\ce{C3H6O2}$"
- },
- "NCU13007": {
-  "question": "In the following molecule, hybridisation of carbon a, b and c respectively are",
-  "correct_option": "option4",
-  "option1": "sp³, sp², sp",
-  "option2": "sp³, sp, sp²",
-  "option3": "sp³, sp, sp",
-  "option4": "sp³, sp², sp²",
-  "_img": {
-   "question_image": "NCU13007_q.png"
-  }
- },
- "NCU13008": {
-  "correct_option": "option4",
-  "question": "In $\\ce{CH2=C=CH-CH3}$ molecule, the hybridization of carbon 1, 2, 3 and 4 respectively are"
- },
- "NCU13009": {
-  "correct_option": "option2",
-  "question": "In allene $\\ce{(C3H4)}$, the type(s) of hybridisation of the carbon atoms is(are)"
- },
- "NCU13010": {
-  "question": "Which of the following represents the given mode of hybridisation sp²–sp²–sp–sp from left to right?",
-  "correct_option": "option1",
-  "option1": "$\\ce{H2C=CH-C#N}$",
-  "option2": "$\\ce{HC#C-C#CH}$",
-  "option3": "$\\ce{H2C=C=C=CH2}$",
-  "option4": "$\\ce{H2C=CH-CH=CH2}$"
- },
- "NCU13011": {
-  "correct_option": "option1",
-  "option1": "$\\ce{CH3Cl}$",
-  "option2": "$\\ce{CH2Cl2}$",
-  "option3": "$\\ce{CHCl3}$",
-  "option4": "$\\ce{CCl4}$"
- },
- "NCU13012": {
-  "question": "Which of the following hydrocarbons has the lowest dipole moment?",
-  "correct_option": "option2",
-  "option1": "",
-  "option2": "$\\ce{CH3C#CCH3}$",
-  "option3": "$\\ce{CH3CH2C#CH}$",
-  "option4": "$\\ce{CH2=CH-C#CH}$",
-  "_img": {
-   "option1_image": "NCU13012_o1.png"
-  }
- },
- "NCU13013": {
-  "correct_option": "option4",
-  "question": "In the compound $\\ce{CH2=CH-CH2-CH2-C#CH}$ the $\\ce{C2-C3}$ bond is of the type"
- },
- "NCU13014": {
-  "correct_option": "option2",
-  "question": "Arrange the following compounds in order of increasing dipole moment: \ntoluene (I), m-dichlorobenzene $\\ce{(II)}$, o-dichlorobenzene $\\ce{(III)}$, p-dichlorobenzene $\\ce{(IV)}$"
- },
- "NCU13015": {
-  "correct_option": "option3"
- },
- "NCU13016": {
-  "correct_option": "option3",
-  "question": "The hybridisation of carbon atoms in $\\ce{C-C}$ single bond of $\\ce{HC#C-CH=CH2}$ is"
- },
- "NCU13017": {
-  "correct_option": "option3",
-  "question": "The $\\ce{C-H}$ bond distance is the longest in",
-  "option1": "$\\ce{C2H2}$",
-  "option2": "$\\ce{C2H4}$",
-  "option3": "$\\ce{C2H6}$",
-  "option4": "$\\ce{C2H2Br2}$"
- },
- "NCU13018": {
-  "correct_option": "option2"
- },
- "NCU13019": {
-  "correct_option": "option1",
-  "question": "The $\\ce{Cl-C-Cl}$ angle in 1,1,2,2-tetrachloroethene and tetrachloromethane respectively will be about"
- },
- "NCU13020": {
-  "correct_option": "option3"
- },
- "NCU13021": {
-  "question": "The bond between carbon atom (1) and carbon atom (2) in compound $\\ce{N#C-CH=CH2}$ (carbon 1 = C of $\\ce{C#N}$, carbon 2 = CH) involves the hybrids as",
-  "correct_option": "option3",
-  "option1": "sp² and sp²",
-  "option2": "sp³ and sp",
-  "option3": "sp and sp²",
-  "option4": "sp and sp"
- },
- "NCU13022": {
-  "correct_option": "option4"
- },
- "NCU13023": {
-  "correct_option": "option3"
- },
- "NCU13024": {
-  "correct_option": "option1"
- },
- "NCU13025": {
-  "question": "Dipole moment is shown by\n(a) 1,4-dichlorobenzene\n(b) cis-1,2-dichloroethene\n(c) trans-1,2-dichloroethene\n(d) trans-1,2-dichloro-2-pentene\nChoose the correct answer from the options given below:",
-  "correct_option": "option3",
-  "option1": "(a) and (b) only",
-  "option2": "(b) and (c) only",
-  "option3": "(b) and (d) only",
-  "option4": "(a), (b) and (d) only"
- },
- "NCU13026": {
-  "question": "The sum of sigma (σ) and pi (π) bonds in hex-1,3-dien-5-yne is ______.",
-  "correct_option": "option3",
-  "option1": "13",
-  "option2": "14",
-  "option3": "15",
-  "option4": "16"
- },
- "NCU13027": {
-  "question": "The total number of 'sigma' and 'pi' bonds in 2-formylhex-4-enoic acid is ______.",
-  "correct_option": "option4",
-  "option1": "16",
-  "option2": "18",
-  "option3": "20",
-  "option4": "22"
- },
- "NCU13028": {
-  "question": "The hybridisation of the three carbon atoms in allene $\\ce{(C3H4)}$, and the orientation of its two π bonds, are",
-  "correct_option": "option2",
-  "option1": "sp³, sp², sp³ with two parallel π bonds",
-  "option2": "sp², sp, sp² with two mutually perpendicular π bonds",
-  "option3": "sp, sp², sp with one π bond",
-  "option4": "sp², sp², sp² with three π bonds"
- },
- "NCU13029": {
-  "question": "The valence atomic orbitals on carbon in silver acetylide is ______ hybridised.",
-  "correct_option": "option3",
-  "option1": "sp³",
-  "option2": "sp²",
-  "option3": "sp",
-  "option4": "dsp²"
- },
- "NCU13030": {
-  "question": "The terminal carbon atom in butane is ______ hybridised.",
-  "correct_option": "option4",
-  "option1": "sp",
-  "option2": "sp²",
-  "option3": "sp³d",
-  "option4": "sp³"
- },
- "NCU13031": {
-  "question": "The compound having both sp and sp² hybridised carbon atoms is",
-  "correct_option": "option1",
-  "option1": "propadiene",
-  "option2": "propene",
-  "option3": "propane",
-  "option4": "propyne"
- },
- "NCU13032": {
-  "question": "Identify the correct statements from the following.\nChoose the correct answer from the options given below:",
-  "correct_option": "option2",
-  "option1": "A, B & C only",
-  "option2": "A & B only",
-  "option3": "C & D only",
-  "option4": "B & C only",
-  "_img": {
-   "question_image": "NCU13032_q.png"
-  }
- },
- "NCU13033": {
-  "question": "What is the correct IUPAC name of the following compound?",
-  "correct_option": "option1",
-  "option1": "3-Bromo-2-hydroxy-5-nitrobenzoic acid",
-  "option2": "5-Nitro-3-bromo-2-hydroxybenzoic acid",
-  "option3": "2-Hydroxy-3-bromo-5-nitrobenzoic acid",
-  "option4": "3-Bromo-4-hydroxy-1-nitrobenzoic acid",
-  "_img": {
-   "question_image": "NCU13033_q.png"
-  }
- },
- "NCU13034": {
-  "correct_option": "option2",
-  "question": "The IUPAC name of $\\ce{HC#C-CH2-CH(OH)-CH2-CH=CH2}$ is"
- },
- "NCU13035": {
-  "question": "Which of the following is the correct IUPAC name of given organic compound (X)?",
-  "correct_option": "option2",
-  "option1": "3-Bromo-3-methylprop-2-ene",
-  "option2": "1-Bromo-2-methylbut-2-ene",
-  "option3": "4-Bromo-3-methylbut-2-ene",
-  "option4": "2-Bromo-2-methylbut-2-ene",
-  "_img": {
-   "question_image": "NCU13035_q.png"
-  }
- },
- "NCU13036": {
-  "question": "What is the correct IUPAC name of the following compound?",
-  "correct_option": "option3",
-  "option1": "1-Ethylcyclopent-2-en-3-ol",
-  "option2": "1-Ethyl-3-hydroxycyclopent-2-ene",
-  "option3": "4-Ethylcyclopent-2-en-1-ol",
-  "option4": "4-Ethyl-1-hydroxycyclopent-2-ene",
-  "_img": {
-   "question_image": "NCU13036_q.png"
-  }
- },
- "NCU13037": {
-  "question": "The IUPAC name of the following compound is\n$\\ce{CH3-CH(COOH)-CH2-CH2-CH(COOCH3)-CH3}$",
-  "correct_option": "option1",
-  "option1": "6-Methoxycarbonyl-2,5-dimethylhexanoic acid",
-  "option2": "2-Carboxy-5-methoxycarbonylhexane",
-  "option3": "Methyl-6-carboxy-2,5-dimethylhexanoate",
-  "option4": "Methyl-5-carboxy-2-methylhexanoate"
- },
- "NCU13038": {
-  "correct_option": "option2"
- },
- "NCU13039": {
-  "question": "Which of the following is metamer of the given compound (X)?",
-  "correct_option": "option3",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "_img": {
-   "question_image": "NCU13039_q.png",
-   "option1_image": "NCU13039_o1.png",
-   "option2_image": "NCU13039_o2.png",
-   "option3_image": "NCU13039_o3.png",
-   "option4_image": "NCU13039_o4.png"
-  }
- },
- "NCU13040": {
-  "question": "Functional group present in sulphonic acid is",
-  "correct_option": "option4",
-  "option1": "$\\ce{-S-O}$",
-  "option2": "$\\ce{-SO4H}$",
-  "option3": "$\\ce{-SO2}$",
-  "option4": "$\\ce{-SO3H}$"
- },
- "NCU13041": {
-  "question": "Total number of stereoisomers possible for the given structure is",
-  "correct_option": "option4",
-  "option1": "3",
-  "option2": "4",
-  "option3": "2",
-  "option4": "8",
-  "_img": {
-   "question_image": "NCU13041_q.png"
-  }
- },
- "NCU13042": {
-  "question": "Highest enol content will be shown by",
-  "correct_option": "option4",
-  "option1": "",
-  "option2": "",
-  "option3": "",
-  "option4": "",
-  "_img": {
-   "option1_image": "NCU13042_o1.png",
-   "option2_image": "NCU13042_o2.png",
-   "option3_image": "NCU13042_o3.png",
-   "option4_image": "NCU13042_o4.png"
-  }
- },
- "NCU13043": {
-  "correct_option": "option4"
- },
- "NCU13044": {
-  "question": "According to IUPAC system, the following compound is named as",
-  "correct_option": "option3",
-  "option1": "cyclohex-1-en-3-ol",
-  "option2": "cyclohex-1-en-2-ol",
-  "option3": "cyclohex-2-en-1-ol",
-  "option4": "1-Hydroxyhex-2-ene",
-  "_img": {
-   "question_image": "NCU13044_q.png"
-  }
- },
- "NCU13045": {
-  "question": "Structure of 4-methylpent-2-enal is",
-  "correct_option": "option3",
-  "option1": "$\\ce{CH3-CH2-C(CH3)=CH-CHO}$",
-  "option2": "$\\ce{H2C=CH-CH(CH3)-CH2-CHO}$",
-  "option3": "$\\ce{CH3-CH(CH3)-CH=CH-CHO}$",
-  "option4": "$\\ce{CH3-CH2-CH=C(CH3)-CHO}$"
- },
  "NCU13046": {
   "question_image": null,
   "option1_image": null,
@@ -368,8 +45,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2024",
   "shuffle_options": true,
@@ -426,8 +101,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2023",
   "shuffle_options": true,
@@ -484,8 +157,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2022",
   "shuffle_options": true,
@@ -542,8 +213,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2022",
   "shuffle_options": true,
@@ -606,8 +275,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2022",
   "shuffle_options": true,
@@ -667,8 +334,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -725,8 +390,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -786,8 +449,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -850,8 +511,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -908,8 +567,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -969,8 +626,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -1033,8 +688,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -1091,8 +744,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -1149,8 +800,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2021",
   "shuffle_options": true,
@@ -1207,8 +856,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "IIT-2021",
   "shuffle_options": true,
@@ -1271,8 +918,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2020",
   "shuffle_options": true,
@@ -1332,8 +977,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2020",
   "shuffle_options": true,
@@ -1393,8 +1036,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2020",
   "shuffle_options": true,
@@ -1457,8 +1098,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "IIT-2020",
   "shuffle_options": true,
@@ -1518,8 +1157,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "IIT-2020",
   "shuffle_options": true,
@@ -1582,8 +1219,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "JEE(Main) 2019",
   "shuffle_options": true,
@@ -1640,8 +1275,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "AIEEE 2006",
   "shuffle_options": true,
@@ -1698,8 +1331,6 @@
   "col_b8_image": null,
   "col_b9_image": null,
   "col_b10_image": null,
-  "mtc_label_a": null,
-  "mtc_label_b": null,
   "question_type": "Single Choice MCQ",
   "question_tag": "IIT-2004",
   "shuffle_options": true,
@@ -1712,8 +1343,5 @@
   "_img": {
    "question_image": "NCU13091_q.png"
   }
- },
- "NCU13067": {
-  "question_tag": "JEE(Main) 2019"
  }
 }
