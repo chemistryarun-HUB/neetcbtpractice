@@ -1,0 +1,342 @@
+{
+ "NCU14151": {
+  "question": "Match List-I with List-II.\nChoose the correct answer from the options given below:",
+  "correct_option": "option1",
+  "option1": "(A)-(III), (B)-(IV), (C)-(I), (D)-(II)",
+  "option2": "(A)-(II), (B)-(III), (C)-(I), (D)-(IV)",
+  "option3": "(A)-(I), (B)-(IV), (C)-(III), (D)-(II)",
+  "option4": "(A)-(III), (B)-(II), (C)-(I), (D)-(IV)",
+  "_img": {
+   "question_image": "NCU14151_q.png"
+  }
+ },
+ "NCU14152": {
+  "question": "Given below are two statements:\nStatement I: Ozonolysis followed by treatment with Zn, $\\ce{H2O}$ of cis-2-butene gives ethanal.\nStatement II: The product obtained by ozonolysis followed by treatment with Zn, $\\ce{H2O}$ of 3,6-dimethyloct-4-ene has no chiral carbon atom.\nChoose the correct answer:",
+  "correct_option": "option1"
+ },
+ "NCU14153": {
+  "correct_option": "option4"
+ },
+ "NCU14154": {
+  "correct_option": "option1"
+ },
+ "NCU14155": {
+  "correct_option": "option3"
+ },
+ "NCU14156": {
+  "correct_option": "option2"
+ },
+ "NCU14157": {
+  "question": "Statement-1: 1-Butene on reaction with $\\ce{HBr}$ in the presence of a peroxide produces 1-bromobutane.\nStatement-2: It involves the formation of a primary radical.\nChoose the correct answer:",
+  "correct_option": "option3"
+ },
+ "NCU14158": {
+  "question": "Statement-1: Addition of $\\ce{Br2}$ to 1-butene gives two optical isomers.\nStatement-2: The product contains one asymmetric carbon.\nChoose the correct answer:",
+  "correct_option": "option1"
+ },
+ "NCU14159": {
+  "question": "Which heterogeneous catalyst is used in the polymerisation of ethylene?",
+  "correct_option": "option3",
+  "option1": "Lindlar catalyst (Pd/$\\ce{BaSO4}$ + quinoline)",
+  "option2": "Wilkinson's catalyst ([RhCl(PPh₃)₃])",
+  "option3": "Ziegler–Natta catalyst ($\\ce{TiCl4 + Al(C2H5)3}$)",
+  "option4": "Raney nickel ($\\ce{Ni-Al}$ alloy)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14160": {
+  "question": "A $\\ce{(C6H12)}$ adds $\\ce{HCl}$ to give B + C $\\ce{(C6H13Cl)}$. B with alc. $\\ce{KOH}$ gives D, an isomer of A. Ozonolysis of D gives E, which gives a negative Fehling test but a positive iodoform test. Ozonolysis of A gives F + G, both of which give a positive Tollens' test but no iodoform test. F + G with conc. $\\ce{NaOH}$ give $\\ce{HCOONa}$ and a primary alcohol. Compound A is",
+  "correct_option": "option3",
+  "option1": "4-methylpent-1-ene",
+  "option2": "2,3-dimethylbut-2-ene",
+  "option3": "3,3-dimethylbut-1-ene",
+  "option4": "hex-1-ene",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14161": {
+  "question": "An alkene A $\\ce{(C16H16)}$ on ozonolysis gives only one product B $\\ce{(C8H8O)}$. B with $\\ce{NaOH}$/$\\ce{I2}$ gives sodium benzoate, and with $\\ce{KOH}$/$\\ce{NH2NH2}$ gives a hydrocarbon C $\\ce{(C8H10)}$. Two isomeric structures are possible for A. Which isomer of A gives a racemic mixture on catalytic hydrogenation ($\\ce{H2}$/Pd–C)?",
+  "correct_option": "option2",
+  "option1": "(Z)-2,3-diphenylbut-2-ene",
+  "option2": "(E)-2,3-diphenylbut-2-ene",
+  "option3": "(E)-1,2-diphenylethene",
+  "option4": "(Z)-1,4-diphenylbut-2-ene",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14162": {
+  "question": "What is the major product of the following reaction?",
+  "correct_option": "option1",
+  "option1": "Only the $\\ce{C#C}$ is reduced, to a cis (Z) $\\ce{C=C}$; the ring $\\ce{C=C}$ is unchanged",
+  "option2": "Only the $\\ce{C#C}$ is reduced, to a trans (E) $\\ce{C=C}$; the ring $\\ce{C=C}$ is unchanged",
+  "option3": "Both the $\\ce{C#C}$ and the ring $\\ce{C=C}$ are reduced to $\\ce{C-C}$ single bonds",
+  "option4": "Only the ring $\\ce{C=C}$ is reduced; the $\\ce{C#C}$ is unchanged"
+ },
+ "NCU14163": {
+  "question": "Which three-step sequence of reagents (1, 2, 3) completes the following conversion?",
+  "correct_option": "option4",
+  "option1": "(1) $\\ce{H2}$, Pd   (2) $\\ce{Cl2}$, dark   (3) aq. $\\ce{KOH}$",
+  "option2": "(1) $\\ce{HBr}$, peroxide   (2) alc. $\\ce{KOH}$   (3) $\\ce{H2}$, Pd",
+  "option3": "(1) $\\ce{O3}$, Zn/$\\ce{H2O}$   (2) $\\ce{NaBH4}$   (3) conc. $\\ce{H2SO4}$, heat",
+  "option4": "(1) $\\ce{H2}$, Pd   (2) $\\ce{Br2}$, hν   (3) alc. $\\ce{KOH}$, heat",
+  "_img": {
+   "question_image": "NCU14163_q.png"
+  }
+ },
+ "NCU14164": {
+  "question": "The $\\ce{C-C}$ single bond in 1,3-butadiene is shorter than that in n-butane because",
+  "correct_option": "option2",
+  "option1": "its $\\ce{C2-C3}$ bond is formed by sp³–sp³ overlap",
+  "option2": "its $\\ce{C2-C3}$ bond is formed by sp²–sp² overlap and has partial double-bond character",
+  "option3": "1,3-butadiene has fewer hydrogen atoms than n-butane",
+  "option4": "n-butane shows hyperconjugation, which lengthens its $\\ce{C-C}$ bond",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14165": {
+  "question": "One mole of compound A $\\ce{(C8H12)}$, incapable of showing stereoisomerism, reacts with only one mole of $\\ce{H2}$ on hydrogenation over Pd. A undergoes ozonolysis to give a symmetrical diketone B $\\ce{(C8H12O2)}$. A and B are",
+  "correct_option": "option4",
+  "option1": "A = cycloocta-1,5-diene; B = butanedial",
+  "option2": "A = 1,2-dimethylenecyclohexane; B = cyclohexane-1,2-dione",
+  "option3": "A = bicyclo[2.2.2]oct-2-ene; B = cyclohexane-1,4-dicarbaldehyde",
+  "option4": "A = bicyclo[3.3.0]oct-1(5)-ene; B = cyclooctane-1,5-dione",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14166": {
+  "question": "The hydrocarbon A adds one mole of hydrogen in the presence of a platinum catalyst to form n-hexane. When A is oxidised vigorously with $\\ce{KMnO4}$, a single carboxylic acid containing three carbon atoms is isolated. A is",
+  "correct_option": "option3",
+  "option1": "Hex-1-ene",
+  "option2": "Hex-2-ene",
+  "option3": "Hex-3-ene",
+  "option4": "2-Methylpent-2-ene",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14167": {
+  "question": "A hydrocarbon A $\\ce{(C8H10)}$ on ozonolysis gives compound B $\\ce{(C4H6O2)}$ only. B can also be obtained from the alkyl bromide C $\\ce{(C3H5Br)}$ by treatment with Mg in dry ether, followed by $\\ce{CO2}$ and acidification. A is",
+  "correct_option": "option4",
+  "option1": "Octa-1,7-dien-4-yne",
+  "option2": "Octa-2,6-diyne",
+  "option3": "Cycloocta-1,3,5-triene",
+  "option4": "Dicyclopropylethyne",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14168": {
+  "question": "What is the major product when 3-ethylpent-2-ene reacts with $\\ce{HBr}$ in the presence of peroxide?",
+  "correct_option": "option1",
+  "option1": "2-Bromo-3-ethylpentane",
+  "option2": "3-Bromo-3-ethylpentane",
+  "option3": "1-Bromo-3-ethylpentane",
+  "option4": "3-Ethylpentan-3-ol",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14169": {
+  "question": "Penta-1,4-diene reacts with excess $\\ce{HCl}$ in the presence of benzoyl peroxide to give X, which with excess Mg in dry ether forms Y. Y on treatment with ethyl acetate followed by dilute acid yields Z. Z is",
+  "correct_option": "option3",
+  "option1": "1,2,3-Trimethylcyclobutan-1-ol",
+  "option2": "2,4-Dimethylcyclobutan-1-ol",
+  "option3": "1,2,4-Trimethylcyclobutan-1-ol",
+  "option4": "1,5-Dichloropentane",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14170": {
+  "question": "An organic compound E $\\ce{(C5H8)}$ on hydrogenation gives F $\\ce{(C5H12)}$. E on ozonolysis gives formaldehyde and 2-ketopropanal. E is",
+  "correct_option": "option1",
+  "option1": "2-Methylbuta-1,3-diene",
+  "option2": "Penta-1,3-diene",
+  "option3": "Penta-1,4-diene",
+  "option4": "3-Methylbut-1-yne",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14171": {
+  "question": "B $\\ce{(C4H8)}$ adds $\\ce{HBr}$ in the presence and in the absence of peroxide to give the same product, $\\ce{C4H9Br}$. B is",
+  "correct_option": "option3",
+  "option1": "But-1-ene",
+  "option2": "2-Methylpropene",
+  "option3": "But-2-ene",
+  "option4": "Methylcyclopropane",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14172": {
+  "question": "D $\\ce{(C6H12)}$ is an optically active hydrocarbon which on catalytic hydrogenation gives an optically inactive compound, $\\ce{C6H14}$. D is",
+  "correct_option": "option4",
+  "option1": "4-Methylpent-1-ene",
+  "option2": "4-Methylpent-2-ene",
+  "option3": "Hex-1-ene",
+  "option4": "3-Methylpent-1-ene",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14173": {
+  "question": "Cyclohexane and cyclohexene can be distinguished by",
+  "correct_option": "option2",
+  "option1": "cold dilute alkaline $\\ce{KMnO4}$, which is decolourised only by cyclohexane",
+  "option2": "cold dilute alkaline $\\ce{KMnO4}$, which is decolourised only by cyclohexene",
+  "option3": "bromine water, which is decolourised by both compounds",
+  "option4": "bromine in $\\ce{CCl4}$, which reacts with neither compound",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14174": {
+  "question": "Chloral $\\ce{(Cl3C-CHO)}$ is heated with aqueous sodium hydroxide. The products are",
+  "correct_option": "option3",
+  "option1": "$\\ce{CCl4}$ and $\\ce{HCOONa}$",
+  "option2": "$\\ce{Cl3C-CH2OH}$ and $\\ce{Cl3C-COONa}$",
+  "option3": "$\\ce{CHCl3}$ and $\\ce{HCOONa}$",
+  "option4": "$\\ce{CH3COONa}$ and $\\ce{NaCl}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14175": {
+  "question": "'2-Methylpropene can be converted into isobutyl bromide by hydrogen bromide' is true under which condition?",
+  "correct_option": "option4",
+  "option1": "$\\ce{HBr}$ in the dark, without peroxide",
+  "option2": "$\\ce{HBr}$ with anhydrous $\\ce{AlCl3}$",
+  "option3": "$\\ce{HBr}$ with an antioxidant such as hydroquinone",
+  "option4": "$\\ce{HBr}$ in the presence of a peroxide",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14176": {
+  "question": "Propene reacts with $\\ce{HBr}$ to give isopropyl bromide but not n-propyl bromide because",
+  "correct_option": "option3",
+  "option1": "the 1° carbocation formed by adding $\\ce{H^+}$ to C-2 is more stable than the 2° one",
+  "option2": "bromide ion always attacks the less substituted carbon",
+  "option3": "the 2° carbocation formed by adding $\\ce{H^+}$ to C-1 is more stable than the 1° one",
+  "option4": "$\\ce{HBr}$ adds by a free-radical chain even in the dark",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14177": {
+  "question": "Propene is bubbled through a hot aqueous solution of potassium permanganate. The products are",
+  "correct_option": "option2",
+  "option1": "propane-1,2-diol only",
+  "option2": "$\\ce{CH3COOH}$, $\\ce{CO2}$ and $\\ce{H2O}$",
+  "option3": "$\\ce{CH3CHO}$ and $\\ce{HCHO}$",
+  "option4": "$\\ce{CH3COCH3}$ and $\\ce{CO2}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14178": {
+  "question": "Ethene mixed with air is passed under pressure over a silver catalyst at 250°C. The major product is",
+  "correct_option": "option3",
+  "option1": "ethane-1,2-diol, $\\ce{HOCH2CH2OH}$",
+  "option2": "ethanal, $\\ce{CH3CHO}$",
+  "option3": "oxirane (epoxyethane), $\\ce{C2H4O}$",
+  "option4": "ethanoic acid, $\\ce{CH3COOH}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14179": {
+  "question": "Ethene can be converted into ethyne in two steps by",
+  "correct_option": "option4",
+  "option1": "$\\ce{HBr}$, then aqueous $\\ce{KOH}$",
+  "option2": "$\\ce{H2}$/Pd, then $\\ce{Cl2}$/hν",
+  "option3": "$\\ce{Br2}$/hν, then aqueous $\\ce{NaOH}$",
+  "option4": "$\\ce{Br2}$/$\\ce{CCl4}$, then excess alcoholic $\\ce{KOH}$ (or $\\ce{NaNH2}$)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14180": {
+  "question": "'Moist ethylene can be dried by passing it through concentrated sulphuric acid.' This statement is",
+  "correct_option": "option2",
+  "option1": "true, as conc. $\\ce{H2SO4}$ only absorbs the water",
+  "option2": "false, as ethylene is absorbed by conc. $\\ce{H2SO4}$ to form ethyl hydrogen sulphate",
+  "option3": "true, as ethylene does not react with acids",
+  "option4": "false, as conc. $\\ce{H2SO4}$ oxidises ethylene to $\\ce{CO2}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14181": {
+  "question": "Kolbe electrolysis of potassium succinate gives $\\ce{CO2}$ and ____.",
+  "correct_option": "option1",
+  "option1": "ethylene",
+  "option2": "ethane",
+  "option3": "acetylene",
+  "option4": "butane",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU14182": {
+  "question": "The starting material for the manufacture of polyvinyl chloride is obtained by reacting $\\ce{HCl}$ with ____.",
+  "correct_option": "option3",
+  "option1": "$\\ce{C2H4}$",
+  "option2": "$\\ce{C2H6}$",
+  "option3": "$\\ce{C2H2}$",
+  "option4": "$\\ce{CH4}$",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ }
+}
