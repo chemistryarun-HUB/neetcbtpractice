@@ -1,0 +1,223 @@
+{
+ "NCU13150": {
+  "question": "Consider the following compound (X):\n$\\ce{H-C#C-CH2-CH(CH3)-CH3}$\nThe $\\ce{C-H}$ bonds are labelled as: I = $\\ce{#C-H}$, II = $\\ce{C-H}$ of $\\ce{-CH2-}$, III = $\\ce{C-H}$ of $\\ce{-CH(CH3)-}$, IV = $\\ce{C-H}$ of terminal $\\ce{-CH3}$.\nThe most stable and least stable carbon radicals, respectively, produced by homolytic cleavage of the corresponding $\\ce{C-H}$ bond are",
+  "correct_option": "option4",
+  "option1": "III, II",
+  "option2": "II, IV",
+  "option3": "I, IV",
+  "option4": "II, I",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13151": {
+  "question": "The least acidic compound, among the following, is",
+  "correct_option": "option1",
+  "option1": "D",
+  "option2": "B",
+  "option3": "A",
+  "option4": "C",
+  "_img": {
+   "question_image": "NCU13151_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13152": {
+  "question": "In which pairs, the first ion is more stable than the second?\nChoose the correct answer from the options given below:",
+  "correct_option": "option1",
+  "option1": "(A) and (B) only",
+  "option2": "(B) and (D) only",
+  "option3": "(B) and (C) only",
+  "option4": "(A) and (C) only",
+  "_img": {
+   "question_image": "NCU13152_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13153": {
+  "question": "The most stable carbocation from the following is",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13153_o1.png",
+   "option2_image": "NCU13153_o2.png",
+   "option3_image": "NCU13153_o3.png",
+   "option4_image": "NCU13153_o4.png"
+  }
+ },
+ "NCU13154": {
+  "question": "Which one of the carbocations from the following is most stable?",
+  "correct_option": "option3",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13154_o1.png",
+   "option2_image": "NCU13154_o2.png",
+   "option3_image": "NCU13154_o3.png",
+   "option4_image": "NCU13154_o4.png"
+  }
+ },
+ "NCU13155": {
+  "question": "Identify correct statement/s:\n(A) $\\ce{-OCH3}$ and $\\ce{-NHCOCH3}$ are activating group.\n(B) $\\ce{-CN}$ and $\\ce{-OH}$ are meta directing group.\n(C) $\\ce{-CN}$ and $\\ce{-SO3H}$ are meta directing group.\n(D) Activating groups act as ortho- and para-directing groups.\n(E) Halides are activating groups.\nChoose the correct answer from the options given below:",
+  "correct_option": "option2",
+  "option1": "(A), (B) and (E) only",
+  "option2": "(A), (C) and (D) only",
+  "option3": "(A) only",
+  "option4": "(A) and (C) only",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13156": {
+  "question": "The correct order of stability of following carbocations is",
+  "correct_option": "option1",
+  "option1": "C > A > B > D",
+  "option2": "B > C > A > D",
+  "option3": "C > B > A > D",
+  "option4": "A > B > C > D",
+  "_img": {
+   "question_image": "NCU13156_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13157": {
+  "question": "Total number of nucleophiles from the following is\n$\\ce{NH3}$, $\\ce{PhSH}$, $\\ce{(H3C)2S}$, $\\ce{H2C=CH2}$, $\\ce{^-OH}$, $\\ce{H3O^+}$, $\\ce{(CH3)2CO}$, $\\ce{(CH3)2C=NCH3}$",
+  "correct_option": "option3",
+  "option1": "6",
+  "option2": "4",
+  "option3": "5",
+  "option4": "7",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13158": {
+  "correct_option": "option1",
+  "option1": "Hydrogen ion $\\ce{(H^+)}$ shows negative electromeric effect"
+ },
+ "NCU13159": {
+  "correct_option": "option1",
+  "question": "What will be the decreasing order of basic strength of the following conjugate bases: \n$\\ce{OH^-}$, $\\ce{RO^-}$, $\\ce{CH3COO^-}$, $\\ce{Cl^-}$",
+  "option1": "$\\ce{RO^-}$ > $\\ce{OH^-}$ > $\\ce{CH3COO^-}$ > $\\ce{Cl^-}$",
+  "option2": "$\\ce{Cl^-}$ > $\\ce{RO^-}$ > $\\ce{OH^-}$ > $\\ce{CH3COO^-}$",
+  "option3": "$\\ce{OH^-}$ > $\\ce{RO^-}$ > $\\ce{CH3COO^-}$ > $\\ce{Cl^-}$",
+  "option4": "$\\ce{Cl^-}$ > $\\ce{OH^-}$ > $\\ce{RO^-}$ > $\\ce{CH3COO^-}$"
+ },
+ "NCU13160": {
+  "question": "Correct order of stability of carbanion is",
+  "correct_option": "option2",
+  "option1": "A > B > C > D",
+  "option2": "D > C > B > A",
+  "option3": "D > A > C > B",
+  "option4": "C > B > D > A",
+  "_img": {
+   "question_image": "NCU13160_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13161": {
+  "question": "The correct arrangement for decreasing order of electrophilic substitution for the following compounds is",
+  "correct_option": "option4",
+  "option1": "(IV) > (I) > (II) > (III)",
+  "option2": "(III) > (IV) > (II) > (I)",
+  "option3": "(II) > (IV) > (III) > (I)",
+  "option4": "(III) > (I) > (II) > (IV)",
+  "_img": {
+   "question_image": "NCU13161_q.png"
+  },
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13162": {
+  "correct_option": "option2"
+ },
+ "NCU13163": {
+  "question": "Relative stability of the contributing structures is\n(I) $\\ce{CH2=CH-C(=O)-H}$ ⟷ (II) $\\ce{^{+}CH2-CH=C(-O^{-})-H}$ ⟷ (III) $\\ce{^{-}CH2-CH=C(-O^{+})-H}$",
+  "correct_option": "option3",
+  "option1": "(II) > (I) > (III)",
+  "option2": "(III) > (II) > (I)",
+  "option3": "(I) > (II) > (III)",
+  "option4": "(I) > (III) > (II)",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13164": {
+  "question": "The correct stability order of the following resonance structures of $\\ce{CH3-CH=CH-CHO}$ is\n(I) $\\ce{CH3-\\overset{-}{C}H-CH=C(-\\overset{+}{O})-H}$\n(II) $\\ce{CH3-\\overset{+}{C}H-CH=C(-O^{-})-H}$\n(III) $\\ce{CH3-CH=CH-CHO}$",
+  "correct_option": "option4",
+  "option1": "II > III > I",
+  "option2": "I > II > III",
+  "option3": "II > I > III",
+  "option4": "III > II > I",
+  "question_image": null,
+  "option1_image": null,
+  "option2_image": null,
+  "option3_image": null,
+  "option4_image": null
+ },
+ "NCU13165": {
+  "correct_option": "option3"
+ },
+ "NCU13166": {
+  "question": "Which of the following compound will most easily be attacked by an electrophile?",
+  "correct_option": "option2",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13166_o1.png",
+   "option2_image": "NCU13166_o2.png",
+   "option3_image": "NCU13166_o3.png",
+   "option4_image": "NCU13166_o4.png"
+  }
+ },
+ "NCU13167": {
+  "correct_option": "option3",
+  "option1": "$\\ce{-OH}$",
+  "option2": "$\\ce{-OR}$",
+  "option3": "$\\ce{-COOH}$",
+  "option4": "$\\ce{-NH2}$"
+ },
+ "NCU13168": {
+  "question": "Which of the following has highly acidic hydrogen?",
+  "correct_option": "option4",
+  "option1": "",
+  "option2": "",
+  "option3": "",
+  "option4": "",
+  "_img": {
+   "option1_image": "NCU13168_o1.png",
+   "option2_image": "NCU13168_o2.png",
+   "option3_image": "NCU13168_o3.png",
+   "option4_image": "NCU13168_o4.png"
+  }
+ }
+}
