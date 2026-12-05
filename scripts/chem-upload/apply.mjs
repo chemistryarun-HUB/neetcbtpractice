@@ -6,7 +6,7 @@ const out = {}
 for (const u of [13, 14, 15, 16, 17, 18, 21]) {
   let all = [], from = 0
   while (true) {
-    const { data, error } = await sb.from('questions').select('*').eq('subject', 'Chemistry').eq('unit', u).order('qid').range(from, from + 999)
+    const { data, error } = await sb.from('questions').select('*').like('qid', 'NCU' + u + '%').order('qid').range(from, from + 999)
     if (error) throw error
     all = all.concat(data); if (data.length < 1000) break; from += 1000
   }
