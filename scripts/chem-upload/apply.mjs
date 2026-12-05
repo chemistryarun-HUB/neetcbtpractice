@@ -1,17 +1,22 @@
 import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
+const { insert, move } = JSON.parse(fs.readFileSync('scripts/chem-upload/payload.json', 'utf8'))
 fs.mkdirSync('scripts/chem-upload/dump', { recursive: true })
-const out = {}
-for (const u of [13, 14, 15, 16, 17, 18, 21]) {
-  let all = [], from = 0
-  while (true) {
-    const { data, error } = await sb.from('questions').select('*').like('qid', 'NCU' + u + '%').order('qid').range(from, from + 999)
-    if (error) throw error
-    all = all.concat(data); if (data.length < 1000) break; from += 1000
-  }
-  out[u] = all
+const res = { inserted: [], moved: [], skipped: [], failed: [] }
+const { data: ex } = await sb.from('questions').select('qid').in('qid', insert.map(r => r.qid))
+const exists = new Set((ex || []).map(r => r.qid))
+for (const r of insert) {
+  if (exists.has(r.qid)) { res.skipped.push([r.qid, 'exists']); continue }
+  const { error } = await sb.from('questions').insert(r)
+  error ? res.failed.push([r.qid, error.message]) : res.inserted.push(r.qid)
 }
-fs.writeFileSync('scripts/chem-upload/dump/units.json', JSON.stringify(out))
-fs.writeFileSync('scripts/chem-upload/dump/apply-result.json', JSON.stringify(Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.length]))))
-console.log('RESULT')
+const { data: before } = await sb.from('questions').select('*').in('qid', move)
+fs.writeFileSync('scripts/chem-upload/dump/move-backup.json', JSON.stringify(before, null, 1))
+for (const r of before) {
+  if (r.is_published || r.level_locked) { res.skipped.push([r.qid, 'published/locked']); continue }
+  const { error } = await sb.from('questions').update({ level: 7, topic: 'Complete Chapter Test' }).eq('qid', r.qid)
+  error ? res.failed.push([r.qid, error.message]) : res.moved.push(r.qid)
+}
+fs.writeFileSync('scripts/chem-upload/dump/apply-result.json', JSON.stringify(res, null, 1))
+console.log('RESULT', res.inserted.length, res.moved.length, res.skipped.length, res.failed.length)
