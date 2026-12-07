@@ -1,0 +1,154 @@
+{
+"NCU23002": {
+"question": "The number of electrons present in the valence shell of the positively charged carbon of $\\ce{CH3CH2+}$ ion is:"
+},
+"NCU23009": {
+"option1": "$\\ce{CH3CH2+}$",
+"option2": "$\\ce{CH3-\\overset{+}{C}H-C2H5}$",
+"option3": "$\\ce{(CH3)2CH+}$",
+"option4": "$\\ce{(CH3)3C+}$",
+"correct_option": "$\\ce{CH3CH2+}$"
+},
+"NCU23010": {
+"question": "$\\ce{^{-}CH3}$ is less stable than",
+"option1": "$\\ce{CH3-\\overset{-}{C}H2}$",
+"option2": "$\\ce{CH3-\\overset{-}{C}H-CH3}$",
+"option3": "$\\ce{^{-}CH2-NO2}$",
+"option4": "$\\ce{CH3-\\overset{-}{C}H-C2H5}$",
+"correct_option": "$\\ce{^{-}CH2-NO2}$"
+},
+"NCU23011": {
+"option1": "–$\\ce{CH3}$",
+"option2": "$\\ce{CH3-CH2}$–",
+"option3": "$\\ce{(CH3)2CH}$–",
+"option4": "$\\ce{(CH3)3C}$–",
+"correct_option": "$\\ce{(CH3)3C}$–"
+},
+"NCU23012": {
+"question": "Decreasing order of $-I$ effect of the triad is",
+"option1": "–$\\ce{NH3+}$ > –$\\ce{NO2}$ > –$\\ce{CN}$",
+"option2": "–$\\ce{NH3+}$ > –$\\ce{CN}$ > –$\\ce{NO2}$",
+"option3": "–$\\ce{CN}$ > –$\\ce{NO2}$ > –$\\ce{NH3+}$",
+"option4": "–$\\ce{NO2}$ > –$\\ce{CN}$ > –$\\ce{NH3+}$",
+"correct_option": "–$\\ce{NH3+}$ > –$\\ce{NO2}$ > –$\\ce{CN}$"
+},
+"NCU23013": {
+"question": "Maximum $-I$ effect is exerted by the group",
+"option1": "–$\\ce{C6H5}$",
+"option2": "–$\\ce{OCH3}$",
+"option3": "–$\\ce{Cl}$",
+"option4": "–$\\ce{NO2}$",
+"correct_option": "–$\\ce{NO2}$"
+},
+"NCU23059": {
+"question": "Which is the correct order of stability of the following carbanions?\n(I) $\\ce{F-CH2-CH2-\\overset{-}{C}H2}$  (II) $\\ce{O2N-CH2-CH2-\\overset{-}{C}H2}$  (III) $\\ce{Cl-CH2-CH2-\\overset{-}{C}H2}$  (IV) $\\ce{Me3\\overset{+}{N}-CH2-CH2-\\overset{-}{C}H2}$"
+},
+"NCU23062": {
+"question": "Arrange the acidity of the given compounds in decreasing order:\n(I) $\\ce{CH3-NH-CH2-CH2-OH}$  (II) $\\ce{CH3-NH-CH2-CH2-CH2-OH}$  (III) $\\ce{(CH3)3\\overset{+}{N}-CH2-CH2-OH}$"
+},
+"NCU23085": {
+"question": "Which of the following is a $+I$ group?",
+"option1": "–$\\ce{CHO}$",
+"option2": "–$\\ce{COCH3}$",
+"option3": "–$\\ce{CONH2}$",
+"option4": "–$\\ce{COO-}$",
+"correct_option": "–$\\ce{COO-}$"
+},
+"NCU23095": {
+"question": "What is the degree of unsaturation of the following compound?",
+"_img": {
+"question_image": "NCU23095.png"
+}
+},
+"NCU23129": {
+"question": "Which effect(s) operate in acetic acid, $\\ce{CH3-C(=O)-OH}$?",
+"option4": "Inductive effect, Resonance and Hyperconjugation",
+"correct_option": "Inductive effect, Resonance and Hyperconjugation"
+},
+"NCU23132": {
+"question": "Which effect(s) operate in benzotrichloride (trichloromethylbenzene), $\\ce{C6H5-CCl3}$?"
+},
+"NCU23136": {
+"question": "Write the stability order of the following intermediates:\n(a) $\\ce{CF3-CH2+}$  (b) $\\ce{CCl3-CH2+}$  (c) $\\ce{CBr3-CH2+}$"
+},
+"NCU23137": {
+"question": "Write the stability order of the following carbanions:",
+"_img": {
+"question_image": "NCU23137.png"
+}
+},
+"NCU23138": {
+"question": "Write the stability order of the following intermediates:\n(a) $\\ce{HC#C-}$  (b) $\\ce{CH2=CH-}$  (c) $\\ce{CH3-CH2-}$"
+},
+"NCU23144": {
+"question": "Rank the following intermediates in increasing order of their stability:\n(a) $\\ce{CF3-CH2-CH2+}$  (b) $\\ce{CF3-CH2+}$  (c) $\\ce{CF3+}$",
+"option2": "c < b < a",
+"correct_option": "c < b < a"
+},
+"NCU23165": {
+"question": "Write the correct order of acidic strength of the following compounds:\n(a) $\\ce{CH3-CH2-OH}$  (b) $\\ce{(CH3)2CH-OH}$  (c) $\\ce{(CH3)3C-OH}$"
+},
+"NCU23166": {
+"question": "Write the correct order of acidic strength of the following compounds:\n(a) $\\ce{F-CH2-CH2-OH}$  (b) $\\ce{O2N-CH2-CH2-OH}$  (c) $\\ce{Br-CH2-CH2-OH}$  (d) $\\ce{H3\\overset{+}{N}-CH2-CH2-OH}$"
+},
+"NCU23168": {
+"question": "Write the correct order of basic strength of the following:\n(a) $\\ce{F-}$  (b) $\\ce{Cl-}$  (c) $\\ce{Br-}$  (d) $\\ce{I-}$"
+},
+"NCU23169": {
+"question": "Write the correct order of basic strength of the following:\n(a) $\\ce{CH3-}$  (b) $\\ce{NH2-}$  (c) $\\ce{OH-}$  (d) $\\ce{F-}$"
+},
+"NCU23171": {
+"question": "Write the increasing order of basic strength of the following (gas phase):\n(a) $\\ce{NH3}$  (b) $\\ce{MeNH2}$  (c) $\\ce{Me2NH}$  (d) $\\ce{Me3N}$"
+},
+"NCU23173": {
+"question": "Arrange the following compounds in increasing order of $\\mathrm{p}K_a$:\n(1) 1-Butyne  (2) 1-Butene  (3) Butane"
+},
+"NCU23174": {
+"question": "Arrange the following compounds in increasing order of $\\mathrm{p}K_a$:\n(1) Propanoic acid  (2) 3-Bromopropanoic acid  (3) 2-Nitropropanoic acid"
+},
+"NCU23175": {
+"question": "Which is a stronger acid: $\\ce{CH3CH3}$ or $\\ce{BrCH2NO2}$?",
+"option1": "$\\ce{CH3CH3}$",
+"option2": "$\\ce{BrCH2NO2}$",
+"correct_option": "$\\ce{BrCH2NO2}$"
+},
+"NCU23183": {
+"question": "Rank the following carbanions in increasing order of their stability:\n(a) $p\\text{-}\\ce{F-C6H4-CH2-}$  (b) $p\\text{-}\\ce{Cl-C6H4-CH2-}$"
+},
+"NCU23196": {
+"question": "What is the decreasing order of strength of the bases $\\ce{OH-}$, $\\ce{NH2-}$, $\\ce{HC#C-}$ and $\\ce{CH3-CH2-}$?",
+"option1": "$\\ce{CH3-CH2-}$ > $\\ce{NH2-}$ > $\\ce{HC#C-}$ > $\\ce{OH-}$",
+"option2": "$\\ce{HC#C-}$ > $\\ce{CH3-CH2-}$ > $\\ce{NH2-}$ > $\\ce{OH-}$",
+"option3": "$\\ce{OH-}$ > $\\ce{NH2-}$ > $\\ce{HC#C-}$ > $\\ce{CH3-CH2-}$",
+"option4": "$\\ce{NH2-}$ > $\\ce{HC#C-}$ > $\\ce{OH-}$ > $\\ce{CH3-CH2-}$",
+"correct_option": "$\\ce{CH3-CH2-}$ > $\\ce{NH2-}$ > $\\ce{HC#C-}$ > $\\ce{OH-}$"
+},
+"NCU23211": {
+"option1": "$\\ce{CH3CHFCOOH}$",
+"option2": "$\\ce{FCH2CH2COOH}$",
+"option3": "$\\ce{BrCH2CH2COOH}$",
+"option4": "$\\ce{CH3CHBrCOOH}$",
+"correct_option": "$\\ce{BrCH2CH2COOH}$"
+},
+"NCU23383": {
+"question": "In the following carbocation, the H/$\\ce{CH3}$ that is most likely to migrate to the positively charged carbon is\n$\\ce{\\underset{1}{H3C}-\\underset{2}{C}H(OH)-\\underset{3}{\\overset{+}{C}}H-\\underset{4}{C}H(CH3)-\\underset{5}{C}H3}$"
+},
+"NCU23390": {
+"question": "The arrangement of $\\ce{(CH3)3C}$–, $\\ce{(CH3)2CH}$– and $\\ce{CH3CH2}$– when attached to benzyl or an unsaturated group, in increasing order of inductive effect is",
+"option1": "$\\ce{(CH3)3C}$– < $\\ce{(CH3)2CH}$– < $\\ce{CH3CH2}$–",
+"option2": "$\\ce{CH3CH2}$– < $\\ce{(CH3)2CH}$– < $\\ce{(CH3)3C}$–",
+"option3": "$\\ce{(CH3)2CH}$– < $\\ce{(CH3)3C}$– < $\\ce{CH3CH2}$–",
+"option4": "$\\ce{(CH3)3C}$– < $\\ce{CH3CH2}$– < $\\ce{(CH3)2CH}$–"
+},
+"NCU23394": {
+"correct_option": "option4"
+},
+"NCU23398": {
+"question": "Identify the compound that gives the most stable carbocation (carbonium ion) upon acid-catalyzed dehydration:",
+"option1": "$\\ce{CH3-CH(CH3)-CH2OH}$ (2-Methylpropan-1-ol)"
+},
+"NCU23410": {
+"col_b3": "$sp^2$ hybridized carbon with empty p-orbital",
+"col_b4": "$sp^2/sp^3$ hybridized carbon with one unpaired electron"
+}
+}
