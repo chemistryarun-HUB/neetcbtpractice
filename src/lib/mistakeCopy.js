@@ -30,9 +30,20 @@ export function typeKeysFor(skipped, current) {
   return current && !list.includes(current) ? [...list, current] : list
 }
 
-// Right on this many different days = Cleared. Getting it right straight after
-// asking the teacher only shows the answer is still fresh, so one day isn't proof.
-export const CLEAR_AFTER_DAYS = 2
+// How many questions one re-attempt holds by default, as everywhere else in the app.
+export const RETEST_SIZES = [25, 50]
+
+// The questions for a re-attempt of `size` (a number, or 'all'): repeat mistakes
+// first, the rest in random order, so 25 at a time works through the whole copy.
+export function pickForRetest(items, size) {
+  const shuffled = [...items]
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
+  }
+  shuffled.sort((a, b) => Number(b.repeat) - Number(a.repeat))
+  return size === 'all' ? shuffled : shuffled.slice(0, size)
+}
 
 // One calendar for student, teacher and admin alike, whatever the device's clock says.
 const IST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata', year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -83,6 +94,17 @@ export async function loadMistakeData(studentId) {
   const questions = await fetchQuestions([...new Set(attempts.flatMap(a => a.question_ids || []))])
   const gsebAttempts = await fetchAll(() => supabase.from('gseb_attempts').select('*').eq('student_id', studentId).eq('submitted', true))
   const gsebQuestions = await fetchQuestions([...new Set(gsebAttempts.flatMap(a => a.question_ids || []))], 'gseb_questions', GSEB_QUESTION_SELECT)
+  // Online practice papers (migration_online_papers.sql). Before that setup has
+  // run the table is missing, and the copy simply has none.
+  const paperAttempts = await fetchAll(() => supabase.from('online_paper_attempts').select('*').eq('student_id', studentId).eq('submitted', true))
+    .catch(err => { if (isTableMissing(err)) return []; throw err })
+  let paperTitles = {}
+  if (paperAttempts.length) {
+    const { data: papers } = await supabase.from('online_papers').select('id, title').in('id', [...new Set(paperAttempts.map(a => a.paper_id))])
+    paperTitles = Object.fromEntries((papers || []).map(p => [p.id, p.title]))
+  }
+  const knownIds = new Set(questions.map(q => q.id))
+  const paperQuestions = await fetchQuestions([...new Set(paperAttempts.flatMap(a => a.question_ids || []))].filter(id => !knownIds.has(id)))
 
   // The copy can still be read before the migration has run; only saving needs it.
   let setupMissing = false
@@ -96,8 +118,12 @@ export async function loadMistakeData(studentId) {
     optional(() => supabase.from('mistake_retries').select('*').eq('student_id', studentId)),
   ])
   return {
-    attempts: [...attempts, ...gsebAttempts.map(a => ({ ...a, kind: 'gseb' }))],
-    questions: [...questions, ...gsebQuestions.map(gsebReviewQuestion)],
+    attempts: [
+      ...attempts,
+      ...gsebAttempts.map(a => ({ ...a, kind: 'gseb' })),
+      ...paperAttempts.map(a => ({ ...a, kind: 'paper', title: paperTitles[a.paper_id] || 'Practice paper' })),
+    ],
+    questions: [...questions, ...paperQuestions, ...gsebQuestions.map(gsebReviewQuestion)],
     entries, retries, setupMissing,
   }
 }
@@ -138,6 +164,7 @@ export function groupLabel(group, medium, t) {
 export function testName(group, medium, t) {
   const { attempt } = group.test
   if (group.source === 'gseb') return group.paper ? paperTitle(group.paper) : attempt.title || 'GSEB test'
+  if (attempt.kind === 'paper') return `${attempt.title} · ${t.mcPracticePaper}`
   return `${t.unit(group.groupNumber)} · ${groupName(group, medium)} · ${levelBadgeT(group.unitId, attempt.level, medium)} · ${t.mcAttempt(group.test.position)}`
 }
 
@@ -156,7 +183,8 @@ function replayAttempts(attempts, questionById) {
   const ordered = [...attempts].sort((a, b) => new Date(attemptTime(a)) - new Date(attemptTime(b)))
   const positions = {}
   for (const attempt of ordered) {
-    const slot = attempt.kind === 'gseb' ? `g-${attempt.paper_id || attempt.title}` : `${attempt.unit_id}-${attempt.level}`
+    const slot = attempt.kind === 'gseb' ? `g-${attempt.paper_id || attempt.title}`
+      : attempt.kind === 'paper' ? `p-${attempt.paper_id}` : `${attempt.unit_id}-${attempt.level}`
     positions[slot] = (positions[slot] || 0) + 1
     const test = { attempt, position: positions[slot] }
 
@@ -180,37 +208,57 @@ function replayAttempts(attempts, questionById) {
   return history
 }
 
-export function buildMistakeCopy({ attempts = [], questions = [], entries = [], retries = [], today = istDay(new Date()) }) {
+// Buckets: every mistake from a test lands in bucket 1 (Main). A question
+// answered wrong or left blank in a re-attempt moves one bucket up, up to the
+// last one; answered right (in a re-attempt or a later test) it is Cleared.
+// Going wrong again in a test sends it back to Main.
+export const BUCKETS = [1, 2, 3, 4, 5]
+const LAST_BUCKET = BUCKETS[BUCKETS.length - 1]
+
+function replayCopy({ attempts = [], questions = [], entries = [], retries = [] }) {
   const questionById = new Map(questions.map(q => [q.id, q]))
   const entryByQuestion = new Map(entries.map(e => [e.question_id, e]))
   const history = replayAttempts(attempts, questionById)
+  // One re-attempt's answers are saved in one insert, so they share created_at.
+  const sessions = new Map()
   for (const retry of retries) {
     const q = questionById.get(retry.question_id)
     if (!q) continue
     if (!history.has(retry.question_id)) history.set(retry.question_id, [])
-    history.get(retry.question_id).push({
+    const event = {
       at: retry.created_at,
       status: liveStatusOf(q, retry.selected),
-      selected: retry.selected,
+      selected: retry.selected || null,
       optionOrder: retry.option_order,
       test: null,
-    })
+      q,
+      bucket: null,
+    }
+    history.get(retry.question_id).push(event)
+    if (!sessions.has(retry.created_at)) sessions.set(retry.created_at, [])
+    sessions.get(retry.created_at).push(event)
   }
 
   const items = []
   for (const [qid, events] of history) {
     const q = questionById.get(qid)
-    // A question taken out of service leaves the copy along with the bank.
-    if (q.is_active === false || q.is_published === false) continue
     events.sort((a, b) => new Date(a.at) - new Date(b.at))
 
-    let wrongCount = 0, skippedCount = 0, lastMistake = null, lastTest = null, keyChanged = false
-    let correctDays = new Set(), clearedOn = null
+    let wrongCount = 0, skippedCount = 0, lastMistake = null, lastTest = null, keyChanged = false, fromPaper = false
+    let bucket = 1, clearedOn = null, retryCount = 0
     for (const e of events) {
+      if (!e.test) {
+        // A re-attempt: only of a question in the copy and not yet cleared.
+        if (!lastMistake || clearedOn) continue
+        e.bucket = bucket
+        retryCount++
+        if (e.status === 'correct') { clearedOn = e.at; continue }
+        if (e.status === 'wrong') wrongCount++; else skippedCount++
+        bucket = Math.min(bucket + 1, LAST_BUCKET)
+        continue
+      }
       if (e.status === 'correct') {
-        if (!lastMistake) continue
-        correctDays.add(istDay(e.at))
-        if (!clearedOn && correctDays.size >= CLEAR_AFTER_DAYS) clearedOn = e.at
+        if (lastMistake && !clearedOn) clearedOn = e.at
         continue
       }
       if (e.status === 'skipped') {
@@ -218,37 +266,61 @@ export function buildMistakeCopy({ attempts = [], questions = [], entries = [], 
         if (lastMistake) continue
       } else {
         wrongCount++
-        correctDays = new Set()
+        bucket = 1
         clearedOn = null
       }
       lastMistake = e
-      if (e.test) lastTest = e.test
+      lastTest = e.test
+      if (e.test.attempt.kind === 'paper') fromPaper = true
       if (e.keyChanged) keyChanged = true
     }
     // Re-attempts only ever follow a test, so no test left means nothing to show.
     if (!lastMistake || !lastTest) continue
+    // A question taken out of service leaves the copy along with the bank.
+    if (q.is_active === false || q.is_published === false) continue
 
-    const entry = entryByQuestion.get(qid) || null
-    const pending = !clearedOn
     items.push({
       q,
-      entry,
-      status: pending ? 'pending' : 'cleared',
+      entry: entryByQuestion.get(qid) || null,
+      status: clearedOn ? 'cleared' : 'pending',
+      bucket,
+      retryCount,
       ...placementOf(q, lastTest.attempt),
       test: lastTest,
       wrongCount,
       skippedCount,
       repeat: wrongCount >= 2,
+      fromPaper,
       lastMistake,
       keyChanged,
-      correctDays: correctDays.size,
       clearedOn,
-      doneToday: correctDays.has(today),
-      // Right today already counts for today, so another go today can't help.
-      canRetry: pending && !correctDays.has(today),
+      canRetry: !clearedOn,
     })
   }
-  return items.sort((a, b) => new Date(b.lastMistake.at) - new Date(a.lastMistake.at))
+  items.sort((a, b) => new Date(b.lastMistake.at) - new Date(a.lastMistake.at))
+
+  // Each re-attempt, newest first, numbered in the order they were taken.
+  const retests = [...sessions.entries()]
+    .sort((a, b) => new Date(a[0]) - new Date(b[0]))
+    .map(([at, rows], i) => {
+      const counted = rows.filter(r => r.bucket != null)
+      const byBucket = {}
+      for (const r of counted) byBucket[r.bucket] = (byBucket[r.bucket] || 0) + 1
+      const bucket = Number(Object.entries(byBucket).sort((x, y) => y[1] - x[1])[0]?.[0]) || null
+      const count = st => rows.filter(r => r.status === st).length
+      return { key: at, number: i + 1, at, bucket, rows, correct: count('correct'), wrong: count('wrong'), skipped: count('skipped') }
+    })
+    .reverse()
+  return { items, sessions: retests }
+}
+
+export function buildMistakeCopy(data) {
+  return replayCopy(data).items
+}
+
+// Every re-attempt the student has taken, newest first, for the Results tab.
+export function buildRetestHistory(data) {
+  return replayCopy(data).sessions
 }
 
 /**
@@ -314,7 +386,7 @@ export function groupByTest(items) {
   const tests = new Map()
   for (const it of items) {
     const id = it.test.attempt.id
-    if (!tests.has(id)) tests.set(id, { key: `t${id}`, test: it.test, ...groupFields(it), paper: it.test.attempt.paper_id ? it.q.paper : null, items: [] })
+    if (!tests.has(id)) tests.set(id, { key: `t${id}`, test: it.test, ...groupFields(it), paper: it.test.attempt.kind === 'gseb' && it.test.attempt.paper_id ? it.q.paper : null, items: [] })
     tests.get(id).items.push(it)
   }
   return [...tests.values()].sort((a, b) => new Date(attemptTime(b.test.attempt)) - new Date(attemptTime(a.test.attempt)))
@@ -367,7 +439,9 @@ export async function setMistakesChecked(studentId, questionIds, checkedBy) {
 export async function saveRetries(studentId, answers) {
   if (!answers.length) return []
   const { data, error } = await supabase.from('mistake_retries')
-    .insert(answers.map(a => ({ student_id: studentId, question_id: a.questionId, selected: a.selected, option_order: a.optionOrder })))
+    // A blank answer is saved as '' (the column is NOT NULL) so a skipped question
+    // still moves up a bucket.
+    .insert(answers.map(a => ({ student_id: studentId, question_id: a.questionId, selected: a.selected || '', option_order: a.optionOrder })))
     .select()
   if (error) throw error
   return data || []

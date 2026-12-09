@@ -30,7 +30,7 @@ export default function QuestionView({ q, mode = 'student', size = 'full', optio
   const reveal = mode === 'admin' || mode === 'review'
 
   const S = full
-    ? { stem: '1.1875rem', stemLead: 1.75, gap: '1.5rem', qImg: '42vh', optImg: 300,
+    ? { stem: '1.1875rem', stemLead: 1.75, gap: '1.5rem', qImg: '34vh', optImg: 240,
         optPad: '0.875rem 1.125rem', optFont: '1.0625rem', circle: 32, optGap: '0.75rem', radius: 12 }
     : { stem: '0.9rem', stemLead: 1.6, gap: '0.75rem', qImg: '180px', optImg: 120,
         optPad: '0.45rem 0.7rem', optFont: '0.8125rem', circle: 22, optGap: '0.4rem', radius: 8 }
