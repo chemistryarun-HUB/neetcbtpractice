@@ -539,13 +539,10 @@ kbd {
 .gx-subject-meta { display: block; font-size: 0.75rem; color: var(--gray-500); }
 
 .gx-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem 1rem; flex-wrap: wrap; margin-bottom: 1.25rem; }
-.gx-boards { display: flex; gap: 0.75rem; margin: 0 0 1rem; }
-.gx-board { display: flex; align-items: center; gap: 0.65rem; padding: 0.6rem 1.1rem; min-width: 190px; background: #fff; border: 2px solid var(--gray-200); border-radius: 14px; cursor: pointer; font: inherit; text-align: left; color: var(--gray-600); transition: border-color 0.15s, background 0.15s, color 0.15s; }
-.gx-board b { display: block; font-size: 1rem; font-weight: 800; letter-spacing: 0.02em; color: var(--gray-800); }
-.gx-board small { display: block; font-size: 0.75rem; color: var(--gray-500); }
-.gx-board:hover { border-color: var(--gray-300); }
-.gx-board.on { border-color: var(--c-deep, #1e3a8a); background: var(--c-deep, #1e3a8a); color: #fff; }
-.gx-board.on b, .gx-board.on small { color: #fff; }
+.gx-boards { display: inline-flex; align-items: center; gap: 0.55rem; margin: 0 0 1rem; padding: 0.4rem 0.5rem 0.4rem 0.85rem; background: #fff; border: 1px solid var(--gray-200); border-radius: 12px; box-shadow: var(--shadow); color: var(--c-deep, #1e3a8a); cursor: pointer; }
+.gx-boards-label { font-size: 0.8125rem; font-weight: 700; color: var(--gray-500); }
+.gx-boards select { font: inherit; font-weight: 700; font-size: 0.9375rem; color: var(--gray-800); border: 1px solid var(--gray-200); border-radius: 9px; padding: 0.4rem 2rem 0.4rem 0.7rem; background: var(--gray-50, #f9fafb); cursor: pointer; }
+.gx-boards select:focus { outline: 2px solid var(--c, #4f46e5); outline-offset: 1px; }
 .gx-seg { display: inline-flex; gap: 4px; padding: 4px; background: #fff; border: 1px solid var(--gray-200); border-radius: 13px; box-shadow: var(--shadow); }
 .gx-seg button { display: inline-flex; align-items: center; gap: 0.45rem; border: none; background: none; padding: 0.55rem 1.05rem; border-radius: 9px; font: inherit; font-weight: 700; font-size: 0.875rem; color: var(--gray-500); cursor: pointer; transition: background 0.15s, color 0.15s; }
 .gx-seg button.on { background: var(--c); color: #fff; box-shadow: 0 4px 12px -4px var(--c); }
@@ -638,8 +635,6 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
   .gx-subjects { gap: 0.5rem; margin: -1.9rem 0.5rem 1.25rem; }
   .gx-subject { flex-direction: column; text-align: center; gap: 0.35rem; padding: 0.7rem 0.4rem; }
   .gx-subject-meta { display: none; }
-  .gx-boards { gap: 0.5rem; }
-  .gx-board { flex: 1; min-width: 0; padding: 0.55rem 0.7rem; }
   .gx-seg { width: 100%; }
   .gx-seg button { flex: 1; justify-content: center; padding: 0.55rem 0.5rem; }
   .gx-grid { grid-template-columns: 1fr; }
