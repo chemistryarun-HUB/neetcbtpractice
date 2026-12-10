@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import toast from 'react-hot-toast'
 import { Download, X } from 'lucide-react'
-import { paperTitle, chapterName, GSEB_SUBJECT_LABELS } from '../../lib/gseb'
+import { paperTitle, chapterName, GSEB_SUBJECT_LABELS, boardLabel } from '../../lib/gseb'
 
 // "PDF" button for one GSEB paper, or one chapter across all papers, and its
 // small dialog: which parts, answer key or not, then the download with page
@@ -11,7 +11,7 @@ import { paperTitle, chapterName, GSEB_SUBJECT_LABELS } from '../../lib/gseb'
 //
 // paper: mcq / subjective can be passed when the page already has them
 // (admin); otherwise they are fetched. The counts fall back to the paper row.
-// chapter: { subject, chapter, mcqCount, writtenCount, includeDrafts }.
+// chapter: { subject, chapter, board, mcqCount, writtenCount, includeDrafts }.
 export default function GsebPdfButton({ paper, chapter, mcq, subjective, className = 'btn btn-outline btn-sm', label = 'PDF' }) {
   const [open, setOpen] = useState(false)
   const [opts, setOpts] = useState({ partA: true, partB: true, withKey: false })
@@ -52,7 +52,7 @@ export default function GsebPdfButton({ paper, chapter, mcq, subjective, classNa
             </div>
             <div className="modal-body">
               <div style={{ fontWeight: 700, marginBottom: '0.85rem' }}>
-                {chapter ? `${GSEB_SUBJECT_LABELS[chapter.subject]} · Ch ${chapter.chapter}. ${chapterName(chapter.subject, chapter.chapter)}` : paperTitle(paper)}
+                {chapter ? `${chapter.board && chapter.board !== 'gseb' ? `${boardLabel(chapter.board)} ` : ''}${GSEB_SUBJECT_LABELS[chapter.subject]} · Ch ${chapter.chapter}. ${chapterName(chapter.subject, chapter.chapter)}` : paperTitle(paper)}
               </div>
               <label className={`pdf-opt${nA ? '' : ' off'}`}>
                 <input type="checkbox" checked={partA} onChange={() => toggle('partA')} disabled={!nA} />

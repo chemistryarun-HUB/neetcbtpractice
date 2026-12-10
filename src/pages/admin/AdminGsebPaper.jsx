@@ -13,7 +13,7 @@ import GsebPdfButton from '../../components/shared/GsebPdfButton'
 import { supabase } from '../../lib/supabase'
 import { uploadQuestionImage } from '../../lib/storage'
 import { correctOptionKey } from '../../lib/questionOptions'
-import { chaptersOf, paperTitle, parseGsebQuestionsFile, publishProblems, ruleLabel, gsebQid, GSEB_SUBJECT_LABELS } from '../../lib/gseb'
+import { chaptersOf, paperTitle, parseGsebQuestionsFile, publishProblems, ruleLabel, gsebQid, GSEB_SUBJECT_LABELS, boardOf } from '../../lib/gseb'
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', end: true },
@@ -25,7 +25,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -199,7 +199,7 @@ export default function AdminGsebPaper() {
   if (!paper) return (
     <div className="dashboard">
       <Topbar links={NAV} />
-      <div className="page-content"><div className="empty-state">Paper not found. <Link to="/admin/gseb">Back to GSEB papers</Link></div></div>
+      <div className="page-content"><div className="empty-state">Paper not found. <Link to="/admin/gseb">Back to board papers</Link></div></div>
     </div>
   )
 
@@ -305,8 +305,8 @@ export default function AdminGsebPaper() {
     <div className="dashboard">
       <Topbar links={NAV} />
       <div className="page-content">
-        <Link to="/admin/gseb" className="back-btn" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
-          <ArrowLeft size={16} /> All GSEB papers
+        <Link to={`/admin/gseb?board=${boardOf(paper)}&subject=${paper.subject}`} className="back-btn" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
+          <ArrowLeft size={16} /> All board papers
         </Link>
 
         <div className="page-header" style={{ flexWrap: 'wrap', gap: '0.75rem', marginBottom: '0.75rem' }}>

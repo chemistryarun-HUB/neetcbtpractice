@@ -21,7 +21,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const QUESTION_COLUMNS = 'id, qid, question, unit, level, option1, option2, option3, option4, correct_option, is_active'

@@ -6,7 +6,7 @@ import Topbar from '../../components/shared/Topbar'
 import GsebPrintSheet from '../../components/shared/GsebPrintSheet'
 import { lookOf, lookVars } from '../../components/shared/GsebHub'
 import { supabase } from '../../lib/supabase'
-import { GSEB_SUBJECTS, GSEB_SUBJECT_LABELS, chaptersOf, paperTag, buildCustomPaper } from '../../lib/gseb'
+import { GSEB_SUBJECT_LABELS, chaptersOf, paperTag, buildCustomPaper, BOARD_IDS, savedBoard, boardSubjects, boardLabel } from '../../lib/gseb'
 import { fetchGsebBank } from '../../lib/gsebBank'
 
 const NAV = [
@@ -19,7 +19,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const SUB_MARKS = [2, 3, 4]
@@ -63,7 +63,9 @@ function Step({ n, title, hint, right, children }) {
 // question you don't like, then download it as a two-column PDF (or print).
 export default function AdminGsebGenerator() {
   const [params, setParams] = useSearchParams()
-  const subject = GSEB_SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : 'chemistry'
+  const board = BOARD_IDS.includes(params.get('board')) ? params.get('board') : savedBoard()
+  const SUBJECTS = boardSubjects(board)
+  const subject = SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : 'chemistry'
   const [published, setPublished] = useState([])
   const [bank, setBank] = useState(null)
   const [chapters, setChapters] = useState(new Set())
@@ -78,22 +80,22 @@ export default function AdminGsebGenerator() {
   const [busy, setBusy] = useState(null)
 
   useEffect(() => {
-    supabase.from('gseb_papers').select('subject, year').eq('is_published', true)
+    supabase.from('gseb_papers').select('subject, year').eq('is_published', true).eq('board', board)
       .then(({ data }) => setPublished(data || []))
-  }, [])
+  }, [board])
 
   useEffect(() => {
     let live = true
     setBank(null)
     setPaper(null)
-    fetchGsebBank(subject).then(b => {
+    fetchGsebBank(subject, { board }).then(b => {
       if (!live) return
       setBank(b)
       setChapters(new Set(chaptersOf(subject).map(c => c.id)))
       setYears(new Set(b.papers.map(p => p.year)))
     }).catch(err => toast.error(err.message))
     return () => { live = false }
-  }, [subject])
+  }, [subject, board])
 
   const pool = useMemo(() => {
     if (!bank) return { mcq: [], subjective: [] }
@@ -143,7 +145,7 @@ export default function AdminGsebGenerator() {
     setBusy('Preparing…')
     try {
       const { downloadGsebCustomPdf } = await import('../../lib/gsebPaperPdf')
-      await downloadGsebCustomPdf({ subject, title, minutes, paper, showYear, withKey, onProgress: (d, t) => setBusy(`Page ${d} of ${t}…`) })
+      await downloadGsebCustomPdf({ subject, board, title, minutes, paper, showYear, withKey, onProgress: (d, t) => setBusy(`Page ${d} of ${t}…`) })
       toast.success('PDF downloaded')
     } catch (err) {
       toast.error(err.message || 'Could not make the PDF')
@@ -159,7 +161,7 @@ export default function AdminGsebGenerator() {
   const totalMarks = paper ? paper.mcq.length + sections.reduce((t, m) => t + m * paper.subjective[m].length, 0) : 0
   const planned = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + m * Math.min(subCounts[m], subjectiveAvail(m)), 0)
   const plannedQs = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + Math.min(subCounts[m], subjectiveAvail(m)), 0)
-  const tag = q => showYear && q.paper ? <span className="gp-tag">[GSEB {paperTag(q.paper)}]</span> : null
+  const tag = q => showYear && q.paper ? <span className="gp-tag">[{paperTag(q.paper)}]</span> : null
   const SubjectIcon = lookOf(subject).icon
 
   function toggle(setter, id) {
@@ -172,13 +174,13 @@ export default function AdminGsebGenerator() {
       <div className="page-content gx" style={lookVars(subject)}>
         <div className="no-print">
           <div className="gx-admin-actions" style={{ justifyContent: 'space-between' }}>
-            <Link to={`/admin/gseb?subject=${subject}`} className="btn btn-ghost btn-sm"><ArrowLeft size={15} /> All GSEB papers</Link>
+            <Link to={`/admin/gseb?board=${board}&subject=${subject}`} className="btn btn-ghost btn-sm"><ArrowLeft size={15} /> All board papers</Link>
           </div>
 
           <section className="gx-hero">
             <SubjectIcon className="gx-hero-art" size={220} strokeWidth={1} aria-hidden />
             <div>
-              <div className="gx-eyebrow">Admin · GSEB · Paper Generator</div>
+              <div className="gx-eyebrow">Admin · {boardLabel(board)} · Paper Generator</div>
               <h1>Make a {GSEB_SUBJECT_LABELS[subject]} test</h1>
               <p>Pick chapters, years and how many questions. Swap any question you don't like, then download a two-column PDF.</p>
             </div>
@@ -189,12 +191,12 @@ export default function AdminGsebGenerator() {
             </div>
           </section>
 
-          <div className="gx-subjects">
-            {GSEB_SUBJECTS.map(x => {
+          <div className="gx-subjects" style={{ gridTemplateColumns: `repeat(${SUBJECTS.length}, 1fr)` }}>
+            {SUBJECTS.map(x => {
               const Icon = lookOf(x.id).icon
               const n = published.filter(p => p.subject === x.id).length
               return (
-                <button key={x.id} className={`gx-subject${subject === x.id ? ' on' : ''}`} style={lookVars(x.id)} onClick={() => setParams({ subject: x.id })}>
+                <button key={x.id} className={`gx-subject${subject === x.id ? ' on' : ''}`} style={lookVars(x.id)} onClick={() => setParams({ board, subject: x.id })}>
                   <span className="gx-subject-icon"><Icon size={22} /></span>
                   <span>
                     <span className="gx-subject-name">{x.label}</span>
