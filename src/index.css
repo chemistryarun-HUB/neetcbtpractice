@@ -87,6 +87,15 @@ textarea.form-control { resize: vertical; min-height: 80px; }
 .topbar-nav a, .topbar-nav button { color: rgba(255,255,255,0.85); text-decoration: none; padding: 0.4rem 0.75rem; border-radius: var(--radius); font-size: 0.875rem; font-weight: 500; background: none; border: none; cursor: pointer; transition: all 0.15s; }
 .topbar-nav a:hover, .topbar-nav a.active, .topbar-nav button:hover { color: #fff; background: rgba(255,255,255,0.15); }
 .topbar-only-menu { display: none; }
+.topbar-dd { position: relative; }
+.topbar-nav .topbar-dd-btn { display: inline-flex; align-items: center; gap: 0.25rem; }
+.topbar-nav .topbar-dd-btn.active { color: #fff; background: rgba(255,255,255,0.15); }
+.topbar-dd-menu { display: none; position: absolute; top: calc(100% + 6px); left: 0; min-width: 190px; background: #fff; border-radius: 12px; box-shadow: 0 14px 30px -10px rgba(15,23,42,0.35); padding: 0.35rem; z-index: 120; }
+.topbar-dd-menu.open { display: block; }
+.topbar-nav .topbar-dd-menu button { display: block; width: 100%; text-align: left; color: var(--gray-700); padding: 0.55rem 0.75rem; border-radius: 8px; }
+.topbar-nav .topbar-dd-menu button:hover, .topbar-nav .topbar-dd-menu button.on { background: var(--gray-100); color: var(--gray-900); }
+.topbar-dd-menu b { display: block; font-size: 0.9rem; font-weight: 800; }
+.topbar-dd-menu small { display: block; font-size: 0.75rem; color: var(--gray-500); font-weight: 500; }
 .topbar-menu { display: none; background: none; border: none; color: #fff; cursor: pointer; padding: 0.4rem; border-radius: var(--radius); }
 /* Phones and small tablets: the nav folds into a drop-down under the bar. */
 @media (max-width: 1100px) {
@@ -98,6 +107,10 @@ textarea.form-control { resize: vertical; min-height: 80px; }
   .topbar-nav > span { padding: 0.5rem 0.85rem 0 !important; }
   .topbar-nav button { display: flex; align-items: center; gap: 0.4rem; }
   .topbar-only-menu { display: inline; }
+  .topbar-dd-menu { position: static; box-shadow: none; background: rgba(255,255,255,0.1); margin: 0.15rem 0 0.3rem 0.75rem; }
+  .topbar-nav .topbar-dd-menu button { color: #fff; }
+  .topbar-nav .topbar-dd-menu button:hover, .topbar-nav .topbar-dd-menu button.on { background: rgba(255,255,255,0.18); color: #fff; }
+  .topbar-dd-menu small { color: rgba(255,255,255,0.7); }
 }
 
 .page-content { flex: 1; padding: 2rem; max-width: 1200px; margin: 0 auto; width: 100%; }

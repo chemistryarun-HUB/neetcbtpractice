@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
+import { useSearchParams } from 'react-router-dom'
 import Topbar from '../../components/shared/Topbar'
 import GsebPdfButton from '../../components/shared/GsebPdfButton'
 import { useAuth } from '../../hooks/useAuth'
@@ -20,6 +21,10 @@ export default function FacultyGsebPapers() {
   const [board, setBoardState] = useState(savedBoard())
   const setBoard = b => { saveBoard(b); setBoardState(b); if (!boardSubjects(b).some(s => s.id === subject)) setSubject(boardSubjects(b)[0].id) }
   const SUBJECTS = boardSubjects(board)
+  // The menu's Board Papers > GSEB / CBSE opens this page with ?board=.
+  const [params] = useSearchParams()
+  const asked = params.get('board')
+  useEffect(() => { if (BOARD_IDS.includes(asked) && asked !== board) setBoard(asked) }, [asked]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     supabase.from('gseb_papers').select('*, gseb_subjective(count)').eq('is_published', true)
