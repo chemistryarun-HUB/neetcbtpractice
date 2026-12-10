@@ -7,7 +7,7 @@ import {
 import Topbar from '../../components/shared/Topbar'
 import GsebPdfButton from '../../components/shared/GsebPdfButton'
 import BoardPaperImport from '../../components/shared/BoardPaperImport'
-import { lookOf, lookVars, PracticeCard, SkeletonGrid, chapterOfAttempt, answeredOf, pctOf, BoardSwitch, boardOfAttempt } from '../../components/shared/GsebHub'
+import { lookOf, lookVars, PracticeCard, SkeletonGrid, chapterOfAttempt, answeredOf, pctOf, boardOfAttempt } from '../../components/shared/GsebHub'
 import { supabase } from '../../lib/supabase'
 import {
   GSEB_MEDIUM_LABELS, GSEB_SUBJECT_LABELS, chaptersOf, BOARD_IDS, savedBoard, saveBoard, boardSubjects, boardInfo, boardOf,
@@ -273,7 +273,6 @@ export default function AdminGsebPapers() {
 
         {importing && <BoardPaperImport onClose={() => setImporting(false)} onDone={() => { setImporting(false); load() }} />}
 
-        <BoardSwitch board={board} onChange={setBoard} counts={Object.fromEntries(BOARD_IDS.map(b => [b, papers.filter(p => boardOf(p) === b).length]))} />
 
         {showForm && (
           <div className="card card-body" style={{ marginBottom: '1.5rem' }}>
