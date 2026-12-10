@@ -19,7 +19,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const PERIODS = [['today', 'Today'], ['7', 'Last 7 days'], ['30', 'Last 30 days']]
@@ -93,7 +93,7 @@ export default function AdminActivity() {
     if (e.kind === 'gseb') {
       const { data, error } = await supabase.from('gseb_attempts').select('*, paper:gseb_papers(subject, year, session, set_no, medium)').eq('id', e.id).single()
       if (error) { toast.error(error.message); return }
-      setReview({ ...data, kind: 'gseb', review_title: data.paper ? paperTitle(data.paper) : data.title || 'GSEB test' })
+      setReview({ ...data, kind: 'gseb', review_title: data.paper ? paperTitle(data.paper) : data.title || 'Board paper test' })
       return
     }
     if (e.kind !== 'practice') { navigate(`/admin/performance?student=${e.student_id}`); return }

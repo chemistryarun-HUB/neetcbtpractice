@@ -20,8 +20,43 @@ export const GSEB_MEDIUM_LABELS = { en: 'English', gu: 'Gujarati' }
 // to year): March is the main paper, July the supplementary one.
 export const GSEB_EXAM_LABELS = { march: 'Main Paper', july: 'Supplementary Paper' }
 
-// "2025 · Supplementary Paper"
+// Board papers come from two boards. The tables keep their gseb_ names; a
+// paper's `board` column says which board set it (missing = GSEB, the only
+// board before CBSE was added). CBSE has one board exam a year, printed in
+// several regional sets (56/1/1, 56/2/1 …), and split into two terms in 2022.
+export const BOARDS = [
+  { id: 'gseb', label: 'GSEB', name: 'Gujarat Board', classLabel: 'Std 12 Science', subjects: ['physics', 'chemistry', 'biology'],
+    exams: GSEB_EXAM_LABELS },
+  { id: 'cbse', label: 'CBSE', name: 'CBSE', classLabel: 'Class 12 Science', subjects: ['physics', 'chemistry'],
+    paperCodes: { physics: '042', chemistry: '043', biology: '044' },
+    exams: { march: 'Board Exam', term1: 'Term I', term2: 'Term II' } },
+]
+export const BOARD_IDS = BOARDS.map(b => b.id)
+export const boardOf = p => (p?.board && BOARD_IDS.includes(p.board) ? p.board : 'gseb')
+export const boardInfo = id => BOARDS.find(b => b.id === id) || BOARDS[0]
+export const boardLabel = id => boardInfo(id).label
+export const boardSubjects = id => GSEB_SUBJECTS.filter(s => boardInfo(id).subjects.includes(s.id))
+export const examLabels = id => boardInfo(id).exams
+export function paperCodeFor(board, subject) {
+  return board === 'gseb' ? GSEB_SUBJECTS.find(s => s.id === subject)?.paperCode || '' : boardInfo(board).paperCodes?.[subject] || ''
+}
+
+// The board last opened, so every Board Papers screen opens on it again.
+const BOARD_KEY = 'neetcbt_board'
+export function savedBoard() {
+  try { const b = localStorage.getItem(BOARD_KEY); return BOARD_IDS.includes(b) ? b : 'gseb' } catch { return 'gseb' }
+}
+export function saveBoard(b) {
+  try { localStorage.setItem(BOARD_KEY, b) } catch { /* private mode */ }
+}
+
+// The exam part of a paper's name, without the board.
+// GSEB "2025 · Supplementary Paper"; CBSE "2026 · Set 56/1/1", "2022 · Term I".
 export function paperExam(p) {
+  if (boardOf(p) === 'cbse') {
+    const term = p.session && p.session !== 'march' ? examLabels('cbse')[p.session] : null
+    return [p.year, term, p.set_no ? `Set ${p.set_no}` : null].filter(Boolean).join(' · ')
+  }
   return [p.year, GSEB_EXAM_LABELS[p.session]].filter(Boolean).join(' · ')
 }
 
@@ -65,8 +100,13 @@ export function chapterName(subject, chapterNo) {
   return GSEB_XII_SYLLABUS[subject]?.[Number(chapterNo) - 1] || ''
 }
 
-// "Physics · 2025 · Main Paper · English · Set 15 (054)"
+// "Physics · 2025 · Main Paper · English · Set 15 (054)";
+// CBSE: "CBSE Physics · 2026 · Set 55/1/1 · English (042)".
 export function paperTitle(p) {
+  if (boardOf(p) === 'cbse') {
+    return [`CBSE ${GSEB_SUBJECT_LABELS[p.subject]}`, paperExam(p), GSEB_MEDIUM_LABELS[p.medium]].filter(Boolean).join(' · ') +
+      (p.paper_code ? ` (${p.paper_code})` : '')
+  }
   return [
     GSEB_SUBJECT_LABELS[p.subject],
     paperExam(p),
@@ -235,7 +275,11 @@ export function publishProblems(paper, questions) {
   const problems = []
   const nums = new Set(questions.map(q => q.q_no))
   const missing = []
-  for (let n = 1; n <= paper.mcq_count; n++) if (!nums.has(n)) missing.push(n)
+  // CBSE MCQs keep their printed numbers, which can skip (2020: Q1-20 mixed
+  // MCQs and one-word answers), so there only the count is checked.
+  if (boardOf(paper) === 'cbse') {
+    if (questions.length < paper.mcq_count) problems.push(`Only ${questions.length} of ${paper.mcq_count} MCQs uploaded`)
+  } else for (let n = 1; n <= paper.mcq_count; n++) if (!nums.has(n)) missing.push(n)
   if (missing.length) problems.push(`Missing questions: ${missing.slice(0, 10).join(', ')}${missing.length > 10 ? '…' : ''}`)
   const noKey = questions.filter(q => !q.correct_option).map(q => q.q_no)
   if (noKey.length) problems.push(`No answer key: Q${noKey.slice(0, 10).join(', Q')}${noKey.length > 10 ? '…' : ''}`)
@@ -290,7 +334,7 @@ export function chapterBreakdown(subject, questions, statusOf) {
 // of the same exam never share an ID.
 // What the shared review and Mistake Copy screens read off a question: its ID and
 // tag. `q.paper` is the row's joined gseb_papers.
-export const GSEB_QUESTION_SELECT = '*, paper:gseb_papers(year, session, subject, medium, set_no)'
+export const GSEB_QUESTION_SELECT = '*, paper:gseb_papers(year, session, subject, medium, set_no, board)'
 export function gsebReviewQuestion(q) {
   return { ...q, qid: gsebQid(q.paper, 'A', q.q_no), question_tag: paperTag(q.paper) }
 }
@@ -298,15 +342,24 @@ export function gsebReviewQuestion(q) {
 export function gsebQid(paper, part, qNo) {
   if (!paper?.subject || !paper.year) return `${part}${String(qNo).padStart(2, '0')}`
   const subj = { physics: 'P', chemistry: 'C', biology: 'B', maths: 'M' }[paper.subject] || '?'
+  // CBSE: C + subject + YY (+ T1/T2 for the 2022 terms) + part + printed Q no
+  // + regional set (the middle number of 56/1/1), e.g. "CC26A02-S1".
+  if (boardOf(paper) === 'cbse') {
+    const term = { term1: 'T1', term2: 'T2' }[paper.session] || ''
+    const set = String(paper.set_no || '').split('/')
+    const region = set.length === 3 ? set[1] : set.join('')
+    return `C${subj}${String(paper.year).slice(-2)}${term}${part}${String(qNo).padStart(2, '0')}${region ? `-S${region}` : ''}`
+  }
   const sess = paper.session === 'july' ? 'S' : 'M'
   const extra = (paper.medium && paper.medium !== 'en' ? `-${paper.medium.toUpperCase()}` : '') + (paper.set_no ? `-SET${paper.set_no}` : '')
   return `G${subj}${String(paper.year).slice(-2)}${sess}${part}${String(qNo).padStart(2, '0')}${extra}`
 }
 
-// "2026 · Main Paper" tag shown next to a question pulled out of its paper.
+// "GSEB 2026 · Main Paper" / "CBSE 2026 · Set 56/1/1": the tag shown next to
+// a question pulled out of its paper.
 export function paperTag(p) {
   if (!p) return ''
-  return paperExam(p)
+  return `${boardLabel(boardOf(p))} ${paperExam(p)}`
 }
 
 // Fisher–Yates on a copy; `n` caps the length.

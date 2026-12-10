@@ -318,7 +318,7 @@ export default function StudentProfile({ student, progress, attempts: allAttempt
       {shownGseb.length > 0 && (
         <>
           <div className="section-head">
-            <h2 style={{ fontSize: '1.125rem', margin: 0 }}>GSEB Board Papers</h2>
+            <h2 style={{ fontSize: '1.125rem', margin: 0 }}>Board Papers</h2>
           </div>
           <div className="table-wrap card" style={{ marginBottom: '1.5rem' }}>
             <table>
@@ -338,7 +338,7 @@ export default function StudentProfile({ student, progress, attempts: allAttempt
                 {shownGseb.map(a => {
                   const total = totalQuestions(a)
                   const when = fmtWhen(a.submitted_at)
-                  const title = a.paper ? paperTitle(a.paper) : a.title || 'GSEB test'
+                  const title = a.paper ? paperTitle(a.paper) : a.title || 'Board paper test'
                   const open = () => onOpenReview({ ...a, kind: 'gseb', review_title: title })
                   return (
                     <tr key={a.id} style={{ cursor: 'pointer' }} onClick={open}>

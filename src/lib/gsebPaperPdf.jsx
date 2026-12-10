@@ -16,7 +16,7 @@ import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import MathText, { ensureKatex } from '../components/shared/MathText'
 import { supabase } from './supabase'
-import { GSEB_SUBJECT_LABELS, paperExam, partBRules, ruleLabel, chapterName, minutesFor } from './gseb'
+import { GSEB_SUBJECT_LABELS, paperExam, paperTag, partBRules, ruleLabel, chapterName, minutesFor, boardOf, boardLabel } from './gseb'
 import { byYearThenNumber } from './gsebBank'
 import { optionEntries, correctOptionKey } from './questionOptions'
 import { hasStructuredMtc } from './mtc'
@@ -180,7 +180,7 @@ function sheetBlocks({ parts, keySub }, withKey) {
 }
 
 const subjectTitle = subject => GSEB_SUBJECT_LABELS[subject]?.toUpperCase() || ''
-const sourceTag = q => q.paper ? `GSEB ${paperExam(q.paper)}` : null
+const sourceTag = q => q.paper ? paperTag(q.paper) : null
 const totalOf = rules => rules.reduce((t, r) => t + (r.attempt ?? r.to - r.from + 1) * (r.marks || 0), 0)
 
 // One board paper, as printed: Part A, then Part B section by section.
@@ -188,15 +188,16 @@ function paperSheet(paper, mcq, subjective, { partA = true, partB = true }) {
   const a = partA ? mcq : []
   const b = partB ? subjective : []
   const rules = paper.part_b_rules?.length ? paper.part_b_rules : partBRules(b)
-  const title = `${subjectTitle(paper.subject)}${paper.paper_code ? ` (${paper.paper_code})` : ''}`
+  const cbse = boardOf(paper) === 'cbse'
+  const title = `${cbse ? 'CBSE ' : ''}${subjectTitle(paper.subject)}${paper.paper_code ? ` (${paper.paper_code})` : ''}`
   return {
     footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[paper.subject]} · ${paperExam(paper)}`,
     keySub: `${GSEB_SUBJECT_LABELS[paper.subject]} · ${paperExam(paper)} · Part A`,
     parts: [
-      { head: { title, sub: `${paperExam(paper)} · Part A (MCQ)`, time: hours(paper.duration_min || 60), marks: a.length,
-          note: `Part A has ${a.length} multiple choice questions (Q. 1 to ${a.length}), 1 mark each. Choose the correct option.` },
+      { head: { ...(cbse && { board: 'CBSE · Class 12 Science · Board Paper' }), title, sub: `${paperExam(paper)} · ${cbse ? 'Section A' : 'Part A'} (MCQ)`, time: hours(paper.duration_min || 60), marks: a.length,
+          note: `${cbse ? 'Section A' : 'Part A'} has ${a.length} multiple choice questions (Q. ${a[0]?.q_no ?? 1} to ${a[a.length - 1]?.q_no ?? a.length}), 1 mark each. Choose the correct option.` },
         groups: [{ mcq: true, items: a.map(q => ({ q, no: q.q_no })) }] },
-      { head: { title, sub: `${paperExam(paper)} · Part B (Written)`, time: '2 Hours', marks: totalOf(rules) || '–',
+      { head: { ...(cbse && { board: 'CBSE · Class 12 Science · Board Paper' }), title, sub: `${paperExam(paper)} · ${cbse ? 'Written questions' : 'Part B (Written)'}`, time: cbse ? '3 Hours (whole paper)' : '2 Hours', marks: totalOf(rules) || '–',
           note: 'Write the answers in your answer book. Each section says how many of its questions to answer.' },
         groups: b.length ? rules.map(r => ({
           title: r.section ? `SECTION ${r.section}` : null, rule: r.section ? ruleLabel(r) : null,
@@ -213,16 +214,17 @@ const MARKS = [2, 3, 4]
  * then its written questions grouped by marks. Each question names its paper.
  * Questions must carry `paper` (see fetchGsebBank).
  */
-function chapterSheet({ subject, chapter, mcq, subjective, partA = true, partB = true }) {
+function chapterSheet({ subject, chapter, board: boardId = 'gseb', mcq, subjective, partA = true, partB = true }) {
   const name = `Ch ${chapter}. ${chapterName(subject, chapter)}`
   const a = partA ? [...mcq].sort(byYearThenNumber) : []
   const b = partB ? [...subjective].sort(byYearThenNumber) : []
   const years = [...new Set([...a, ...b].map(q => q.paper?.year).filter(Boolean))].sort()
-  const span = years.length ? `GSEB ${years[0]}${years.length > 1 ? `–${years[years.length - 1]}` : ''}` : 'GSEB'
+  const bl = boardLabel(boardId)
+  const span = years.length ? `${bl} ${years[0]}${years.length > 1 ? `–${years[years.length - 1]}` : ''}` : bl
   const groups = MARKS.map(m => b.filter(q => q.marks === m)).concat([b.filter(q => !MARKS.includes(q.marks))])
   const bMarks = b.reduce((t, q) => t + (q.marks || 0), 0)
   let n = 0
-  const board = 'GSEB · Std 12 Science · Chapter-wise Board Questions'
+  const board = `${bl} · ${boardId === 'cbse' ? 'Class 12' : 'Std 12'} Science · Chapter-wise Board Questions`
   return {
     footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[subject]} · ${name}`,
     keySub: `${GSEB_SUBJECT_LABELS[subject]} · ${name} · MCQs`,
@@ -245,7 +247,7 @@ function chapterSheet({ subject, chapter, mcq, subjective, partA = true, partB =
  * A paper built in the generator: one head, Section A MCQs, then a section
  * per mark value, numbered straight through like GsebPrintSheet.
  */
-function customSheet({ subject, title, minutes, mcq, subjective, showYear }) {
+function customSheet({ subject, board: boardId = 'gseb', title, minutes, mcq, subjective, showYear }) {
   const marks = MARKS.filter(m => subjective[m]?.length)
   const total = mcq.length + marks.reduce((t, m) => t + m * subjective[m].length, 0)
   const tag = q => showYear ? sourceTag(q) : null
@@ -254,7 +256,7 @@ function customSheet({ subject, title, minutes, mcq, subjective, showYear }) {
     footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[subject]} · ${title}`,
     keySub: `${GSEB_SUBJECT_LABELS[subject]} · ${title}`,
     parts: [{
-      head: { board: `GSEB · Std 12 Science · ${GSEB_SUBJECT_LABELS[subject]}`, title: String(title || 'Test').toUpperCase(),
+      head: { board: `${boardLabel(boardId)} · ${boardId === 'cbse' ? 'Class 12' : 'Std 12'} Science · ${GSEB_SUBJECT_LABELS[subject]}`, title: String(title || 'Test').toUpperCase(),
         time: hours(minutes || 60), marks: total, note: 'Answer every question. Marks for each section are shown at its head.' },
       groups: [
         { mcq: true, title: mcq.length && marks.length ? 'SECTION A' : null, rule: `Choose the correct option (${mcq.length} × 1 = ${mcq.length} marks)`,
@@ -415,7 +417,7 @@ const clean = x => String(x || '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$
 
 export function gsebPdfFileName(paper, { partA = true, partB = true, withKey = false } = {}) {
   const part = partA && partB ? '' : partA ? 'Part-A' : 'Part-B'
-  return [`GSEB-${GSEB_SUBJECT_LABELS[paper.subject]}`, paper.year, clean(paperExam(paper).split(' · ')[1]), part, withKey && 'with-Key']
+  return [`${boardLabel(boardOf(paper))}-${GSEB_SUBJECT_LABELS[paper.subject]}`, paper.year, clean(paperExam(paper).split(' · ').slice(1).join('-')), part, withKey && 'with-Key']
     .filter(Boolean).join('-') + '.pdf'
 }
 
@@ -441,8 +443,8 @@ export async function downloadGsebPaperPdf(paper, opts = {}) {
  * The questions of one chapter, from every paper of the subject. Published
  * papers only, unless includeDrafts (the admin sees drafts in their counts).
  */
-export async function fetchGsebChapter(subject, chapter, { includeDrafts = false } = {}) {
-  let req = supabase.from('gseb_papers').select('id, subject, year, session, set_no, medium, paper_code').eq('subject', subject)
+export async function fetchGsebChapter(subject, chapter, { includeDrafts = false, board = 'gseb' } = {}) {
+  let req = supabase.from('gseb_papers').select('id, subject, year, session, set_no, medium, paper_code, board').eq('subject', subject).eq('board', board)
   if (!includeDrafts) req = req.eq('is_published', true)
   const { data: papers, error } = await req
   if (error) throw error
@@ -460,17 +462,17 @@ export async function fetchGsebChapter(subject, chapter, { includeDrafts = false
 }
 
 /** Chapter-wise PDF: fetches the chapter's questions when not given, then saves. */
-export async function downloadGsebChapterPdf({ subject, chapter, includeDrafts, mcq, subjective, partA = true, partB = true, withKey = false, onProgress }) {
-  if (!mcq || !subjective) ({ mcq, subjective } = await fetchGsebChapter(subject, chapter, { includeDrafts }))
-  const doc = await sheetPdf(chapterSheet({ subject, chapter, mcq, subjective, partA, partB }), { withKey, onProgress })
+export async function downloadGsebChapterPdf({ subject, chapter, board = 'gseb', includeDrafts, mcq, subjective, partA = true, partB = true, withKey = false, onProgress }) {
+  if (!mcq || !subjective) ({ mcq, subjective } = await fetchGsebChapter(subject, chapter, { includeDrafts, board }))
+  const doc = await sheetPdf(chapterSheet({ subject, chapter, board, mcq, subjective, partA, partB }), { withKey, onProgress })
   const part = partA && partB ? '' : partA ? 'MCQ' : 'Written'
-  doc.save([`GSEB-${GSEB_SUBJECT_LABELS[subject]}`, `Ch${chapter}`, clean(chapterName(subject, chapter)), part, withKey && 'with-Key'].filter(Boolean).join('-') + '.pdf')
+  doc.save([`${boardLabel(board)}-${GSEB_SUBJECT_LABELS[subject]}`, `Ch${chapter}`, clean(chapterName(subject, chapter)), part, withKey && 'with-Key'].filter(Boolean).join('-') + '.pdf')
 }
 
 /** The generator's paper ({ mcq, subjective: { 2: [], 3: [], 4: [] } }) as a PDF. */
-export async function downloadGsebCustomPdf({ subject, title, minutes, paper, showYear = true, withKey = false, onProgress }) {
-  const doc = await sheetPdf(customSheet({ subject, title, minutes, mcq: paper.mcq, subjective: paper.subjective, showYear }), { withKey, onProgress })
-  doc.save([`GSEB-${GSEB_SUBJECT_LABELS[subject]}`, clean(title) || 'Test', withKey && 'with-Key'].filter(Boolean).join('-') + '.pdf')
+export async function downloadGsebCustomPdf({ subject, board = 'gseb', title, minutes, paper, showYear = true, withKey = false, onProgress }) {
+  const doc = await sheetPdf(customSheet({ subject, board, title, minutes, mcq: paper.mcq, subjective: paper.subjective, showYear }), { withKey, onProgress })
+  doc.save([`${boardLabel(board)}-${GSEB_SUBJECT_LABELS[subject]}`, clean(title) || 'Test', withKey && 'with-Key'].filter(Boolean).join('-') + '.pdf')
 }
 
 /**
