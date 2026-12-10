@@ -7,7 +7,6 @@ import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
 import { FACULTY_NAV } from '../../lib/faculty'
 import { GSEB_SUBJECTS, GSEB_MEDIUM_LABELS, BOARD_IDS, savedBoard, saveBoard, boardSubjects, boardOf, paperExam } from '../../lib/gseb'
-import { BoardSwitch } from '../../components/shared/GsebHub'
 
 // Published board papers (GSEB and CBSE), each downloadable as a two-column PDF with or
 // without the answer key, for printing or sharing in class.
@@ -51,7 +50,6 @@ export default function FacultyGsebPapers() {
           </div>
         </div>
 
-        <BoardSwitch board={board} onChange={setBoard} counts={Object.fromEntries(BOARD_IDS.map(b => [b, papers.filter(p => boardOf(p) === b).length]))} />
 
         <div className="tabs">
           {SUBJECTS.map(s => (
