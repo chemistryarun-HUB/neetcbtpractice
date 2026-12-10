@@ -99,16 +99,16 @@ export function SkeletonGrid() {
  */
 export function BoardSwitch({ board, onChange, counts }) {
   return (
-    <div className="gx-boards" role="tablist" aria-label="Board">
-      {BOARDS.map(b => (
-        <button key={b.id} role="tab" aria-selected={board === b.id} className={`gx-board${board === b.id ? ' on' : ''}`} onClick={() => onChange(b.id)}>
-          <Landmark size={18} />
-          <span>
-            <b>{b.label}</b>
-            <small>{b.name === b.label ? b.classLabel : b.name}{counts ? ` · ${counts[b.id] || 0} papers` : ''}</small>
-          </span>
-        </button>
-      ))}
-    </div>
+    <label className="gx-boards">
+      <Landmark size={18} />
+      <span className="gx-boards-label">Board</span>
+      <select value={board} onChange={e => onChange(e.target.value)} aria-label="Board">
+        {BOARDS.map(b => (
+          <option key={b.id} value={b.id}>
+            {b.label} ({b.name === b.label ? b.classLabel : b.name}){counts ? ` · ${counts[b.id] || 0} papers` : ''}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
