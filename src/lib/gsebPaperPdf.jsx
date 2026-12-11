@@ -191,7 +191,7 @@ function paperSheet(paper, mcq, subjective, { partA = true, partB = true }) {
   const cbse = boardOf(paper) === 'cbse'
   const title = `${cbse ? 'CBSE ' : ''}${subjectTitle(paper.subject)}${paper.paper_code ? ` (${paper.paper_code})` : ''}`
   return {
-    footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[paper.subject]} · ${paperExam(paper)}`,
+    footer: `${GSEB_SUBJECT_LABELS[paper.subject]} · ${paperExam(paper)}`,
     keySub: `${GSEB_SUBJECT_LABELS[paper.subject]} · ${paperExam(paper)} · Part A`,
     parts: [
       { head: { ...(cbse && { board: 'CBSE · Class 12 Science · Board Paper' }), title, sub: `${paperExam(paper)} · ${cbse ? 'Section A' : 'Part A'} (MCQ)`, time: hours(paper.duration_min || 60), marks: a.length,
@@ -226,7 +226,7 @@ function chapterSheet({ subject, chapter, board: boardId = 'gseb', mcq, subjecti
   let n = 0
   const board = `${bl} · ${boardId === 'cbse' ? 'Class 12' : 'Std 12'} Science · Chapter-wise Board Questions`
   return {
-    footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[subject]} · ${name}`,
+    footer: `${GSEB_SUBJECT_LABELS[subject]} · ${name}`,
     keySub: `${GSEB_SUBJECT_LABELS[subject]} · ${name} · MCQs`,
     parts: [
       { head: { board, title: subjectTitle(subject), sub: `${name} · MCQs`, time: hours(minutesFor(a.length)), marks: a.length,
@@ -253,7 +253,7 @@ function customSheet({ subject, board: boardId = 'gseb', title, minutes, mcq, su
   const tag = q => showYear ? sourceTag(q) : null
   let n = 0
   return {
-    footer: `NEETCBT · ${GSEB_SUBJECT_LABELS[subject]} · ${title}`,
+    footer: `${GSEB_SUBJECT_LABELS[subject]} · ${title}`,
     keySub: `${GSEB_SUBJECT_LABELS[subject]} · ${title}`,
     parts: [{
       head: { board: `${boardLabel(boardId)} · ${boardId === 'cbse' ? 'Class 12' : 'Std 12'} Science · ${GSEB_SUBJECT_LABELS[subject]}`, title: String(title || 'Test').toUpperCase(),
@@ -483,10 +483,10 @@ export async function downloadPracticePaperPdf({ title, sub, minutes, questions,
   const subjects = [...new Set(questions.map(q => q.subject))]
   let n = 0
   const sheet = {
-    footer: `NEETCBT · ${title}`,
+    footer: `${title}`,
     keySub: title,
     parts: [{
-      head: { board: 'NEETCBT · Practice Paper', title: String(title || 'Practice Paper').toUpperCase(), sub,
+      head: { board: 'Practice Paper', title: String(title || 'Practice Paper').toUpperCase(), sub,
         time: hours(minutes || 60), marks: questions.length * 4,
         note: `${questions.length} questions. +4 for a correct answer, −1 for a wrong one, 0 if left blank.` },
       groups: subjects.map(subject => ({

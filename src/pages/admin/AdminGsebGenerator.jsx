@@ -22,8 +22,8 @@ const NAV = [
   { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
-const SUB_MARKS = [2, 3, 4]
-const SECTION_NAMES = ['B', 'C', 'D', 'E']
+const DEFAULT_MARKS = [2, 3, 4]
+const SECTION_NAMES = ['B', 'C', 'D', 'E', 'F', 'G']
 const HOT_CHAPTERS = 5
 
 // One "how many" tile: − / number / +, and how many the pool can give.
@@ -37,7 +37,7 @@ function Count({ label, value, onChange, max }) {
         <input type="number" min={0} max={max} value={value} onChange={e => set(e.target.value)} aria-label={label} />
         <button type="button" onClick={() => set(value + 1)} disabled={value >= max} aria-label={`More ${label}`}><Plus size={15} /></button>
       </div>
-      <div className="gg-count-max">{max} available</div>
+      <div className="gg-count-max">{max ? `${max} available` : 'None in the chosen chapters and years'}</div>
     </div>
   )
 }
@@ -157,10 +157,12 @@ export default function AdminGsebGenerator() {
   const allYears = bank ? [...new Set(bank.papers.map(p => p.year))].sort((a, b) => b - a) : []
   const papersIn = y => bank.papers.filter(p => p.year === y).length
   const subjectiveAvail = m => pool.subjective.filter(q => q.marks === m).length
+  // Mark types the board actually uses (GSEB 2/3/4, CBSE 1–5), from the bank.
+  const SUB_MARKS = bank && bank.subjective.length ? [...new Set(bank.subjective.map(q => q.marks))].filter(Boolean).sort((a, b) => a - b) : DEFAULT_MARKS
   const sections = paper ? SUB_MARKS.filter(m => paper.subjective[m]?.length) : []
   const totalMarks = paper ? paper.mcq.length + sections.reduce((t, m) => t + m * paper.subjective[m].length, 0) : 0
-  const planned = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + m * Math.min(subCounts[m], subjectiveAvail(m)), 0)
-  const plannedQs = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + Math.min(subCounts[m], subjectiveAvail(m)), 0)
+  const planned = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + m * Math.min(subCounts[m] || 0, subjectiveAvail(m)), 0)
+  const plannedQs = Math.min(mcqCount, pool.mcq.length) + SUB_MARKS.reduce((t, m) => t + Math.min(subCounts[m] || 0, subjectiveAvail(m)), 0)
   const tag = q => showYear && q.paper ? <span className="gp-tag">[{paperTag(q.paper)}]</span> : null
   const SubjectIcon = lookOf(subject).icon
 
@@ -244,7 +246,7 @@ export default function AdminGsebGenerator() {
                   <div className="gg-counts">
                     <Count label="MCQs · 1 mark" value={mcqCount} onChange={setMcqCount} max={pool.mcq.length} />
                     {SUB_MARKS.map(m => (
-                      <Count key={m} label={`${m}-mark written`} value={subCounts[m]} max={subjectiveAvail(m)}
+                      <Count key={m} label={`${m}-mark written`} value={subCounts[m] || 0} max={subjectiveAvail(m)}
                         onChange={v => setSubCounts(c => ({ ...c, [m]: v }))} />
                     ))}
                   </div>
@@ -283,7 +285,7 @@ export default function AdminGsebGenerator() {
                 <ul className="gg-summary-list">
                   <li><span>MCQs</span><b>{paper ? paper.mcq.length : Math.min(mcqCount, pool.mcq.length)} × 1</b></li>
                   {SUB_MARKS.map(m => (
-                    <li key={m}><span>{m}-mark</span><b>{paper ? paper.subjective[m]?.length || 0 : Math.min(subCounts[m], subjectiveAvail(m))} × {m}</b></li>
+                    <li key={m}><span>{m}-mark</span><b>{paper ? paper.subjective[m]?.length || 0 : Math.min(subCounts[m] || 0, subjectiveAvail(m))} × {m}</b></li>
                   ))}
                   <li><span>Chapters</span><b>{chapters.size}</b></li>
                   <li><span>Years</span><b>{years.size ? [...years].sort().join(', ') : '–'}</b></li>
