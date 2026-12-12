@@ -1,0 +1,19 @@
+name: Board check dump (read-only)
+on:
+  push:
+    branches: [claude/project-thread-d485tz]
+permissions:
+  contents: read
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node scripts/board-check/dump.mjs
+        env:
+          SB_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SB_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: board-dump, path: out, retention-days: 3 }
