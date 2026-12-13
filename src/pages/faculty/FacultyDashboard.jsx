@@ -38,7 +38,7 @@ export default function FacultyDashboard() {
     { to: '/faculty/students', icon: Users, title: 'Students', sub: 'All students and their last practice' },
     { to: '/faculty/questions', icon: FileQuestion, title: 'Questions', sub: 'Browse, suggest corrections, add drafts' },
     { to: '/faculty/practice-papers', icon: ClipboardList, title: 'Practice Papers', sub: 'Make papers and see submissions' },
-    { to: '/faculty/gseb', icon: FileDown, title: 'GSEB Board Papers', sub: 'Download papers as PDF, with answer key' },
+    { to: '/faculty/gseb', icon: FileDown, title: 'Board Papers', sub: 'GSEB and CBSE papers as PDF, with answer key' },
     { to: '/faculty/profile', icon: User, title: 'My Profile', sub: 'Details and password' },
   ]
 

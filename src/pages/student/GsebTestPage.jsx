@@ -198,7 +198,7 @@ export default function GsebTestPage() {
               <span style={{ fontSize: '0.8rem', color: 'var(--gray-400)' }}>of {questions.length}</span>
               {meta.practice && current.paper && (
                 <span style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--gray-500)', background: 'var(--gray-100)', borderRadius: 999, padding: '0.1rem 0.5rem' }}>
-                  GSEB {paperTag(current.paper)} · Q{current.q_no}
+                  {paperTag(current.paper)} · Q{current.q_no}
                 </span>
               )}
               <button className="btn btn-ghost btn-sm" onClick={toggleMark}

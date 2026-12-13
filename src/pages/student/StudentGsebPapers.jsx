@@ -2,14 +2,17 @@ import { useState, useEffect } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import {
-  LogOut, ArrowLeft, Play, CalendarDays, BookOpen, ListChecks, Sparkles, Users, Flame, Target, TrendingUp, Trophy,
+  LogOut, ArrowLeft, Play, CalendarDays, BookOpen, ListChecks, Sparkles, Users, Flame, Target, TrendingUp, Trophy, FileText,
 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
-import { GSEB_SUBJECTS, GSEB_SUBJECT_LABELS, GSEB_MEDIUM_LABELS, GSEB_EXAM_LABELS, chaptersOf, minutesFor } from '../../lib/gseb'
+import {
+  GSEB_SUBJECT_LABELS, GSEB_MEDIUM_LABELS, chaptersOf, minutesFor, BOARDS, BOARD_IDS, savedBoard, saveBoard, boardSubjects,
+  boardInfo, boardOf, examLabels,
+} from '../../lib/gseb'
 import { fetchGsebBank, byYearThenNumber, startGsebPractice } from '../../lib/gsebBank'
 import GsebPdfButton from '../../components/shared/GsebPdfButton'
-import { lookOf, lookVars, PracticeCard, SkeletonGrid, chapterOfAttempt, answeredOf, pctOf } from '../../components/shared/GsebHub'
+import { lookOf, lookVars, PracticeCard, SkeletonGrid, chapterOfAttempt, answeredOf, pctOf, BoardSwitch, boardOfAttempt } from '../../components/shared/GsebHub'
 
 const VIEWS = [
   { id: 'years', label: 'Year-wise papers', icon: CalendarDays },
@@ -62,7 +65,7 @@ export default function StudentGsebPapers() {
   const view = VIEWS.some(v => v.id === params.get('view')) ? params.get('view') : 'years'
   const filter = FILTERS.some(f => f.id === params.get('show')) ? params.get('show') : 'all'
   const sort = SORTS.some(s => s.id === params.get('sort')) ? params.get('sort') : 'syllabus'
-  const subject = GSEB_SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : null
+  const askedBoard = BOARD_IDS.includes(params.get('board')) ? params.get('board') : null
   // View, subject, filter and sort live in the URL so "back" from a test lands on the same place.
   function setParam(key, value) {
     setParams(p => { const n = new URLSearchParams(p); n.set(key, value); return n }, { replace: true })
@@ -88,17 +91,33 @@ export default function StudentGsebPapers() {
     load()
   }, [])
 
+  // Boards with at least one published paper; the switch shows only when there are two.
+  const liveBoards = BOARDS.filter(b => papers.some(p => boardOf(p) === b.id)).map(b => b.id)
+  const board = askedBoard || (liveBoards.includes(savedBoard()) ? savedBoard() : liveBoards[0] || 'gseb')
+  const SUBJECTS = boardSubjects(board)
+  const boardPapers = papers.filter(p => boardOf(p) === board)
+  const subject = SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : null
   // Open on the first subject that actually has a paper.
-  const shownSubject = subject || GSEB_SUBJECTS.find(s => papers.some(p => p.subject === s.id))?.id || GSEB_SUBJECTS[0].id
+  const shownSubject = subject || SUBJECTS.find(s => boardPapers.some(p => p.subject === s.id))?.id || SUBJECTS[0].id
+  const bankKey = `${board}:${shownSubject}`
+  function setBoard(b) {
+    saveBoard(b)
+    setParams(p => {
+      const n = new URLSearchParams(p)
+      n.set('board', b)
+      if (!boardSubjects(b).some(x => x.id === n.get('subject'))) n.delete('subject')
+      return n
+    }, { replace: true })
+  }
 
   useEffect(() => {
-    if (loading || banks[shownSubject]) return
+    if (loading || banks[bankKey]) return
     let live = true
-    fetchGsebBank(shownSubject, LIGHT)
-      .then(b => { if (live) setBanks(prev => ({ ...prev, [shownSubject]: b })) })
-      .catch(err => { toast.error(err.message); if (live) setBanks(prev => ({ ...prev, [shownSubject]: { papers: [], mcq: [], subjective: [] } })) })
+    fetchGsebBank(shownSubject, { ...LIGHT, board })
+      .then(b => { if (live) setBanks(prev => ({ ...prev, [bankKey]: b })) })
+      .catch(err => { toast.error(err.message); if (live) setBanks(prev => ({ ...prev, [bankKey]: { papers: [], mcq: [], subjective: [] } })) })
     return () => { live = false }
-  }, [loading, shownSubject, banks])
+  }, [loading, shownSubject, board, bankKey, banks])
 
   async function handleLogout() {
     await logout()
@@ -115,33 +134,38 @@ export default function StudentGsebPapers() {
   for (const a of allAttempts) {
     if (a.paper_id) (byPaper[a.paper_id] ||= []).push(a)
     const ch = a.mode === 'chapter' && chapterOfAttempt(a)
-    if (ch) (byChapter[`${a.subject}:${ch}`] ||= []).push(a)
+    if (ch) (byChapter[`${boardOfAttempt(a)}:${a.subject}:${ch}`] ||= []).push(a)
   }
   const mineOf = list => (list || []).filter(a => a.student_id === user.id)
   const bestOf = (list, pct) => list.length ? Math.max(...list.map(pct)) : null
 
   const statsOf = s => {
-    const ps = papers.filter(p => p.subject === s)
+    const ps = boardPapers.filter(p => p.subject === s)
     const bests = ps.map(p => bestOf(mineOf(byPaper[p.id]), paperPct)).filter(x => x != null)
     return {
       papers: ps.length,
       mcq: ps.reduce((t, p) => t + (p.mcq_count || 0), 0),
       papersDone: bests.length,
       chapters: chaptersOf(s).length,
-      chaptersDone: chaptersOf(s).filter(c => mineOf(byChapter[`${s}:${c.id}`]).length).length,
+      chaptersDone: chaptersOf(s).filter(c => mineOf(byChapter[`${board}:${s}:${c.id}`]).length).length,
       avgBest: bests.length ? Math.round(bests.reduce((t, x) => t + x, 0) / bests.length) : null,
     }
   }
   const st = statsOf(shownSubject)
   const SubjectIcon = lookOf(shownSubject).icon
-  const bank = banks[shownSubject]
+  const bank = banks[bankKey]
+  const info = boardInfo(board)
+  const exams = examLabels(board)
+  const cbse = board === 'cbse'
+  // "2026 · Set 56/1/1" (CBSE) / "2025 · Main Paper" (GSEB)
+  const paperName = p => cbse ? [p.year, p.session !== 'march' && exams[p.session], p.set_no && `Set ${p.set_no}`].filter(Boolean).join(' · ') : `${p.year} · ${exams[p.session]}`
 
   async function practiseChapter(c, ids) {
     setStarting(c.id)
     try {
       const attemptId = await startGsebPractice({
         studentId: user.id, subject: shownSubject, mode: 'chapter', questionIds: ids,
-        title: `${GSEB_SUBJECT_LABELS[shownSubject]} · Ch ${c.id} ${c.name}`,
+        title: `${cbse ? 'CBSE ' : ''}${GSEB_SUBJECT_LABELS[shownSubject]} · Ch ${c.id} ${c.name}`,
       })
       navigate(`/student/gseb/practice/${attemptId}`)
     } catch (err) {
@@ -155,11 +179,11 @@ export default function StudentGsebPapers() {
     const mcq = bank.mcq.filter(q => q.chapter_no === c.id)
     const sub = bank.subjective.filter(q => q.chapter_no === c.id)
     const n = bank.papers.length || 1
-    const mine = mineOf(byChapter[`${shownSubject}:${c.id}`])
+    const mine = mineOf(byChapter[`${board}:${shownSubject}:${c.id}`])
     return {
       c, mcq, ids: [...mcq].sort(byYearThenNumber).map(q => q.id),
       partB: sub.length, perPaper: mcq.length / n, partBMarks: sub.reduce((t, q) => t + (q.marks || 0), 0) / n,
-      mine, best: bestOf(mine, chapterPct), cls: classAverage(byChapter[`${shownSubject}:${c.id}`] || [], chapterPct),
+      mine, best: bestOf(mine, chapterPct), cls: classAverage(byChapter[`${board}:${shownSubject}:${c.id}`] || [], chapterPct),
     }
   })
   const hot = new Set(chapterInfo ? [...chapterInfo].sort((a, b) => b.mcq.length - a.mcq.length).slice(0, HOT_CHAPTERS).filter(x => x.mcq.length).map(x => x.c.id) : [])
@@ -168,7 +192,8 @@ export default function StudentGsebPapers() {
   const askedText = x => x < 1 ? 'The board asks it less than once a paper.' : `The board asks about ${mcqs(Math.round(x))} per paper from it.`
 
   // "Your next step": the weakest or most-asked untouched chapter, and a paper.
-  const shownPapers = papers.filter(p => p.subject === shownSubject)
+  const shownPapers = boardPapers.filter(p => p.subject === shownSubject)
+  const testable = shownPapers.filter(p => p.mcq_count > 0)
   const next = []
   if (chapterInfo) {
     const weak = chapterInfo.filter(x => x.best != null && x.best < WEAK_BELOW && x.mcq.length).sort((a, b) => a.best - b.best)[0]
@@ -183,14 +208,14 @@ export default function StudentGsebPapers() {
       onClick: () => practiseChapter(pick.c, pick.ids),
     })
   }
-  const nextPaper = shownPapers.find(p => !mineOf(byPaper[p.id]).length)
-  const lowPaper = !nextPaper && [...shownPapers].sort((a, b) => bestOf(mineOf(byPaper[a.id]), paperPct) - bestOf(mineOf(byPaper[b.id]), paperPct))[0]
+  const nextPaper = testable.find(p => !mineOf(byPaper[p.id]).length)
+  const lowPaper = !nextPaper && [...testable].sort((a, b) => bestOf(mineOf(byPaper[a.id]), paperPct) - bestOf(mineOf(byPaper[b.id]), paperPct))[0]
   if (nextPaper || lowPaper) {
     const p = nextPaper || lowPaper
     next.push({
       icon: nextPaper ? Target : Trophy,
       label: nextPaper ? 'Next full paper' : 'Beat your best',
-      title: `${p.year} · ${GSEB_EXAM_LABELS[p.session]}`,
+      title: paperName(p),
       why: nextPaper ? `${p.mcq_count} MCQs in ${p.duration_min} min, just like the board exam.` : `Your best here is ${bestOf(mineOf(byPaper[p.id]), paperPct)}%. Try to push it up.`,
       cta: nextPaper ? 'Start test' : 'Attempt again',
       onClick: () => navigate(`/student/gseb/test/${p.id}`),
@@ -207,23 +232,26 @@ export default function StudentGsebPapers() {
       const bestPct = best == null ? null : pctOf(best, p.mcq_count)
       const cls = classAverage(byPaper[p.id] || [], paperPct)
       const partBCount = p.gseb_subjective?.[0]?.count || 0
+      const writtenOnly = !p.mcq_count
       return {
         key: p.id, attempted: mine.length > 0, order: 0,
-        badgeTop: p.session === 'july' ? 'Supp.' : 'Main', badgeMain: p.year,
-        title: GSEB_EXAM_LABELS[p.session] || p.session,
-        sub: [GSEB_MEDIUM_LABELS[p.medium], p.set_no && `Set ${p.set_no}`, p.paper_code && `Code ${p.paper_code}`].filter(Boolean).join(' · '),
+        badgeTop: cbse ? (p.session === 'march' ? 'CBSE' : exams[p.session]) : p.session === 'july' ? 'Supp.' : 'Main', badgeMain: p.year,
+        title: cbse ? (p.set_no ? `Set ${p.set_no}` : exams[p.session] || 'Board Exam') : exams[p.session] || p.session,
+        sub: [GSEB_MEDIUM_LABELS[p.medium], !cbse && p.set_no && `Set ${p.set_no}`, p.paper_code && `Code ${p.paper_code}`].filter(Boolean).join(' · '),
         chips: [
           p.year === newest && { icon: Sparkles, text: 'Latest', tone: 'hot' },
-          { icon: ListChecks, text: `${mcqs(p.mcq_count)} · ${p.duration_min} min` },
+          writtenOnly ? { icon: FileText, text: 'Written questions only' } : { icon: ListChecks, text: `${mcqs(p.mcq_count)} · ${p.duration_min} min` },
           cls != null && { icon: Users, text: `Class avg ${cls}%` },
           p.key_status === 'provisional' && { icon: Sparkles, text: 'Provisional key' },
         ],
         best: bestPct,
-        status: best == null ? 'Not attempted yet' : `Best ${best}/${p.mcq_count} · ${mine.length} attempt${mine.length === 1 ? '' : 's'}`,
+        status: writtenOnly ? 'This year had no MCQs. Practise the written questions.' : best == null ? 'Not attempted yet' : `Best ${best}/${p.mcq_count} · ${mine.length} attempt${mine.length === 1 ? '' : 's'}`,
         versus: bestPct != null && cls != null ? bestPct - cls : null,
         lastResult: mine[0] && `/student/gseb/result/${mine[0].id}`,
-        primary: { label: mine.length ? 'Attempt again' : 'Start test', again: mine.length > 0, onClick: () => navigate(`/student/gseb/test/${p.id}`) },
-        partB: partBCount > 0 && { to: `/student/gseb/paper/${p.id}/part-b`, count: partBCount },
+        primary: writtenOnly
+          ? { label: 'Written questions', icon: FileText, onClick: () => navigate(`/student/gseb/paper/${p.id}/part-b`) }
+          : { label: mine.length ? 'Attempt again' : 'Start test', again: mine.length > 0, onClick: () => navigate(`/student/gseb/test/${p.id}`) },
+        partB: !writtenOnly && partBCount > 0 && { to: `/student/gseb/paper/${p.id}/part-b`, count: partBCount, label: board === 'cbse' ? 'Written' : undefined },
         extra: <GsebPdfButton paper={p} className="gx-ghost" />,
       }
     })
@@ -249,9 +277,9 @@ export default function StudentGsebPapers() {
         label: starting === x.c.id ? 'Starting…' : x.mine.length ? 'Practise again' : 'Practise MCQs', again: x.mine.length > 0,
         onClick: () => practiseChapter(x.c, x.ids), disabled: !x.mcq.length || starting !== null,
       },
-      partB: x.partB > 0 && { to: `/student/gseb/chapter/${shownSubject}/${x.c.id}`, count: x.partB },
+      partB: x.partB > 0 && { to: `/student/gseb/chapter/${shownSubject}/${x.c.id}${cbse ? '?board=cbse' : ''}`, count: x.partB, label: board === 'cbse' ? 'Written' : undefined },
       extra: (x.mcq.length > 0 || x.partB > 0) && (
-        <GsebPdfButton chapter={{ subject: shownSubject, chapter: x.c.id, mcqCount: x.mcq.length, writtenCount: x.partB }} className="gx-ghost" />
+        <GsebPdfButton chapter={{ subject: shownSubject, board, chapter: x.c.id, mcqCount: x.mcq.length, writtenCount: x.partB }} className="gx-ghost" />
       ),
     }))
     if (sort === 'asked') cards.sort((a, b) => a.order - b.order)
@@ -275,12 +303,16 @@ export default function StudentGsebPapers() {
           <ArrowLeft size={15} /> Back to Dashboard
         </Link>
 
+        {liveBoards.length > 1 && <BoardSwitch board={board} onChange={setBoard} />}
+
         <section className="gx-hero">
           <SubjectIcon className="gx-hero-art" size={220} strokeWidth={1} aria-hidden />
           <div>
-            <div className="gx-eyebrow">GSEB · Std 12 Science · Group B</div>
-            <h1>{GSEB_SUBJECT_LABELS[shownSubject]} Board Papers</h1>
-            <p>Real Gujarat board questions, timed like the exam. 1 mark each, no negative marking.</p>
+            <div className="gx-eyebrow">{cbse ? `CBSE · ${info.classLabel}` : 'GSEB · Std 12 Science · Group B'}</div>
+            <h1>{cbse ? 'CBSE ' : ''}{GSEB_SUBJECT_LABELS[shownSubject]} Board Papers</h1>
+            <p>{cbse
+              ? 'Real CBSE board questions. Section A MCQs timed like the exam, 1 mark each, no negative marking. Written questions with answers.'
+              : 'Real Gujarat board questions, timed like the exam. 1 mark each, no negative marking.'}</p>
           </div>
           <div className="gx-stats">
             <div className="gx-stat"><b>{st.papersDone}<small>/{st.papers}</small></b><span>Papers done</span></div>
@@ -289,8 +321,8 @@ export default function StudentGsebPapers() {
           </div>
         </section>
 
-        <div className="gx-subjects">
-          {GSEB_SUBJECTS.map(s => {
+        <div className="gx-subjects" style={{ gridTemplateColumns: `repeat(${SUBJECTS.length}, 1fr)` }}>
+          {SUBJECTS.map(s => {
             const Icon = lookOf(s.id).icon
             const sst = statsOf(s.id)
             return (

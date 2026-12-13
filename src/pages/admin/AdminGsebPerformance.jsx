@@ -17,7 +17,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const PAGE = 1000 // PostgREST's default row cap per request
@@ -158,7 +158,7 @@ export default function AdminGsebPerformance() {
       <Topbar links={NAV} />
       <div className="page-content">
         <Link to="/admin/gseb" className="back-btn" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
-          <ArrowLeft size={16} /> All GSEB papers
+          <ArrowLeft size={16} /> All board papers
         </Link>
         <div className="page-header" style={{ flexWrap: 'wrap', gap: '0.75rem' }}>
           <h2 style={{ margin: 0 }}>Board Papers · Student Performance</h2>

@@ -19,7 +19,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const DRAFT_FILTERS = [['pending', 'Waiting for review'], ['rejected', 'Returned'], ['approved', 'Approved']]

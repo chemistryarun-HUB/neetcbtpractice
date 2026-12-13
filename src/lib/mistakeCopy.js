@@ -151,19 +151,19 @@ function placementOf(q, attempt) {
 
 // The chapter's name alone, for a heading with its number shown beside it.
 export function groupName(group, medium) {
-  return group.source === 'gseb' ? `GSEB · ${group.groupName}` : unitName({ name: group.groupName }, group.unitId, medium)
+  return group.source === 'gseb' ? `Board papers · ${group.groupName}` : unitName({ name: group.groupName }, group.unitId, medium)
 }
 
-// "Unit 2: Atomic Structure" / "GSEB · Ch 5: Molecular Basis of Inheritance"
+// "Unit 2: Atomic Structure" / "Board papers · Ch 5: Molecular Basis of Inheritance"
 export function groupLabel(group, medium, t) {
-  if (group.source === 'gseb') return `GSEB · ${group.groupNumber ? `Ch ${group.groupNumber}: ` : ''}${group.groupName}`
+  if (group.source === 'gseb') return `Board papers · ${group.groupNumber ? `Ch ${group.groupNumber}: ` : ''}${group.groupName}`
   return `${t.unit(group.groupNumber)}: ${groupName(group, medium)}`
 }
 
 // A test group's full name, for the PDF's header.
 export function testName(group, medium, t) {
   const { attempt } = group.test
-  if (group.source === 'gseb') return group.paper ? paperTitle(group.paper) : attempt.title || 'GSEB test'
+  if (group.source === 'gseb') return group.paper ? paperTitle(group.paper) : attempt.title || 'Board paper test'
   if (attempt.kind === 'paper') return `${attempt.title} · ${t.mcPracticePaper}`
   return `${t.unit(group.groupNumber)} · ${groupName(group, medium)} · ${levelBadgeT(group.unitId, attempt.level, medium)} · ${t.mcAttempt(group.test.position)}`
 }

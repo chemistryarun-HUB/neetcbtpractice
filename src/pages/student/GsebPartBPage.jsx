@@ -33,7 +33,7 @@ export default function GsebPartBPage() {
     <div className="dashboard">
       <header className="topbar"><div className="topbar-brand">NEETCBT</div></header>
       <div className="page-content" style={{ maxWidth: 900, margin: '0 auto' }}>
-        <Link to="/student/gseb" className="back-btn"><ArrowLeft size={15} /> All GSEB papers</Link>
+        <Link to="/student/gseb" className="back-btn"><ArrowLeft size={15} /> All board papers</Link>
         {!paper ? <div className="empty-state">This paper is not available.</div> : (
           <>
             <h2 style={{ marginBottom: '0.25rem' }}>{paperTitle(paper)}</h2>

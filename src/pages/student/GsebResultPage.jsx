@@ -63,7 +63,7 @@ export default function GsebResultPage() {
   const subject = paper?.subject || attempt.subject
   const grading = attemptGrading(attempt)
   const chapters = subject ? chapterBreakdown(subject, questions, q => grading.statusOf(q)) : []
-  const title = paper ? paperTitle(paper) : attempt.title || 'GSEB test'
+  const title = paper ? paperTitle(paper) : attempt.title || 'Board paper test'
 
   return (
     <div className="dashboard">
@@ -71,7 +71,7 @@ export default function GsebResultPage() {
         <div className="topbar-brand" style={{ cursor: 'pointer' }} onClick={() => navigate('/student/dashboard')}>NEETCBT</div>
       </header>
       <div className="page-content" style={{ maxWidth: 900, margin: '0 auto' }}>
-        <Link to="/student/gseb" className="back-btn"><ArrowLeft size={15} /> All GSEB papers</Link>
+        <Link to="/student/gseb" className="back-btn"><ArrowLeft size={15} /> All board papers</Link>
 
         <div className="rp-hero">
           <div className="rp-hero-label">{title}</div>

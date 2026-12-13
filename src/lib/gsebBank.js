@@ -1,8 +1,8 @@
 import { supabase } from './supabase'
 import { minutesFor } from './gseb'
 
-// The GSEB question bank = every question of every published paper of one
-// subject. Chapter-wise practice, student-built tests and the teacher's paper
+// A board's question bank = every question of every published paper of one
+// subject and board (GSEB or CBSE). Chapter-wise practice, student-built tests and the teacher's paper
 // generator all draw from it.
 
 const PAGE = 1000 // PostgREST's default row cap per request
@@ -22,10 +22,10 @@ async function fetchAll(build) {
  * paper as `paper` (year, session, set_no) so it can be tagged "2026 · Main Paper".
  * Pass narrower selects when only counts are needed.
  */
-export async function fetchGsebBank(subject, { mcqSelect = '*', subjectiveSelect = '*' } = {}) {
+export async function fetchGsebBank(subject, { mcqSelect = '*', subjectiveSelect = '*', board = 'gseb' } = {}) {
   const { data: papers, error } = await supabase.from('gseb_papers')
-    .select('id, subject, year, session, set_no, medium, paper_code')
-    .eq('subject', subject).eq('is_published', true)
+    .select('id, subject, year, session, set_no, medium, paper_code, board')
+    .eq('subject', subject).eq('board', board).eq('is_published', true)
     .order('year', { ascending: false })
   if (error) throw error
   if (!papers.length) return { papers: [], mcq: [], subjective: [] }

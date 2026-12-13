@@ -9,7 +9,7 @@ import QuestionReviewer from '../../components/shared/QuestionReviewer'
 import { GsebMcqEditPanel, GsebSubjectiveEditPanel } from '../../components/shared/GsebEditPanels'
 import { supabase } from '../../lib/supabase'
 import { correctOptionKey } from '../../lib/questionOptions'
-import { GSEB_SUBJECTS, chaptersOf, gsebQid, paperExam } from '../../lib/gseb'
+import { chaptersOf, gsebQid, paperExam, BOARD_IDS, savedBoard, boardSubjects, boardLabel } from '../../lib/gseb'
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', end: true },
@@ -21,7 +21,7 @@ const NAV = [
   { to: '/admin/doubts', label: 'Doubts' },
   { to: '/admin/performance', label: 'Performance' },
   { to: '/admin/practice-papers', label: 'Practice Papers' },
-  { to: '/admin/gseb', label: 'GSEB Papers' },
+  { to: '/admin/gseb', label: 'Board Papers' },
 ]
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -38,14 +38,17 @@ async function fetchAll(build) {
 }
 
 // Newest paper first, then printed order.
-const byPaper = (a, b) => b.paper.year - a.paper.year || a.paper.session.localeCompare(b.paper.session) || a.q_no - b.q_no
+const byPaper = (a, b) => b.paper.year - a.paper.year || a.paper.session.localeCompare(b.paper.session) ||
+  (a.paper.set_no || '').localeCompare(b.paper.set_no || '', undefined, { numeric: true }) || a.q_no - b.q_no
 
 // Every board question of one subject, all papers and years together, sorted
 // by chapter: the table counts each chapter, and opening a chapter lists its
 // questions with the same full-screen review and edit as a paper page.
 export default function AdminGsebChapters() {
   const [params, setParams] = useSearchParams()
-  const subject = GSEB_SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : GSEB_SUBJECTS[0].id
+  const board = BOARD_IDS.includes(params.get('board')) ? params.get('board') : savedBoard()
+  const SUBJECTS = boardSubjects(board)
+  const subject = SUBJECTS.some(s => s.id === params.get('subject')) ? params.get('subject') : SUBJECTS[0].id
   const chapterNo = Number(params.get('ch')) || null
   const part = params.get('part') === 'B' ? 'B' : 'A'
   const marks = Number(params.get('marks')) || null // Part B: only questions of this many marks
@@ -68,7 +71,7 @@ export default function AdminGsebChapters() {
     setBank(null)
     async function load() {
       try {
-        const papers = await fetchAll(() => supabase.from('gseb_papers').select('*').eq('subject', subject).order('id'))
+        const papers = await fetchAll(() => supabase.from('gseb_papers').select('*').eq('subject', subject).eq('board', board).order('id'))
         const ids = papers.map(p => p.id)
         const byId = Object.fromEntries(papers.map(p => [p.id, p]))
         const [mcq, subjective] = ids.length ? await Promise.all([
@@ -84,10 +87,10 @@ export default function AdminGsebChapters() {
     }
     load()
     return () => { live = false }
-  }, [subject])
+  }, [subject, board])
 
-  // The chapter list itself lives on the GSEB papers page (Chapter-wise view).
-  if (!chapterNo) return <Navigate to={`/admin/gseb?view=chapters&subject=${subject}`} replace />
+  // The chapter list itself lives on the Board Papers page (Chapter-wise view).
+  if (!chapterNo) return <Navigate to={`/admin/gseb?view=chapters&board=${board}&subject=${subject}`} replace />
   const chapters = chaptersOf(subject)
   const chapter = chapters.find(c => c.id === chapterNo)
 
@@ -98,7 +101,7 @@ export default function AdminGsebChapters() {
 
   const subjectTabs = (
     <div className="tabs" style={{ marginBottom: '1rem' }}>
-      {GSEB_SUBJECTS.map(s => (
+      {SUBJECTS.map(s => (
         <button key={s.id} className={`tab-btn${subject === s.id ? ' active' : ''}`} onClick={() => go({ subject: s.id, ch: null, part: null })}>
           {s.label}
         </button>
@@ -285,11 +288,11 @@ export default function AdminGsebChapters() {
     <div className="dashboard">
       <Topbar links={NAV} />
       <div className="page-content">
-        <Link to={`/admin/gseb?view=chapters&subject=${subject}`} className="back-btn" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
+        <Link to={`/admin/gseb?view=chapters&board=${board}&subject=${subject}`} className="back-btn" style={{ marginBottom: '0.75rem', display: 'inline-flex' }}>
           <ArrowLeft size={16} /> All chapters
         </Link>
         <div className="page-header" style={{ marginBottom: '0.75rem' }}>
-          <h2 style={{ margin: 0 }}>Chapter-wise · All papers</h2>
+          <h2 style={{ margin: 0 }}>{boardLabel(board)} Chapter-wise · All papers</h2>
         </div>
         {subjectTabs}
         {body}

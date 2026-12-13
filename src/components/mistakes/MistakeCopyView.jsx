@@ -208,7 +208,7 @@ export default function MistakeCopyView({ student, medium = 'en', teacher = null
       <div className="mc-title">
         <div>
           <h2>{t.mistakeCopy}{teacher ? ` · ${student.name}` : ''}</h2>
-          <p>{teacher ? 'Wrong and skipped questions from level tests and GSEB papers. Students re-attempt from their own login.' : t.mistakeIntro}</p>
+          <p>{teacher ? 'Wrong and skipped questions from level tests and board papers. Students re-attempt from their own login.' : t.mistakeIntro}</p>
         </div>
         {visible.length > 0 && visible.length <= MAX_PDF_QUESTIONS && (
           <button className="btn btn-ghost btn-sm mc-icon-btn" onClick={() => downloadPdf(visible)} disabled={!!pdfProgress}>
@@ -348,7 +348,7 @@ export default function MistakeCopyView({ student, medium = 'en', teacher = null
                     <span className="unit-num">{group.groupNumber ?? '–'}</span>
                     <span className="mc-unit-title">
                       {view === 'test' && group.source === 'gseb'
-                        ? <strong>GSEB · {testName(group, medium, t)}</strong>
+                        ? <strong>{testName(group, medium, t)}</strong>
                         : view === 'test' && attempt?.kind === 'paper'
                         ? <strong>{attempt.title}</strong>
                         : <strong>{groupName(group, medium)}</strong>}

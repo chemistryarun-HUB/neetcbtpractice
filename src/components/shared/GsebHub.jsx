@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { Play, RotateCcw, FileText, Atom, FlaskConical, Dna, Sigma, CheckCircle2, Sparkles } from 'lucide-react'
+import { Play, RotateCcw, FileText, Atom, FlaskConical, Dna, Sigma, CheckCircle2, Sparkles, Landmark } from 'lucide-react'
+import { BOARDS } from '../../lib/gseb'
 
 // The GSEB hub look, shared by the student page and the admin papers page:
 // subject colours, the score ring and one card shape for papers and chapters.
@@ -15,7 +16,9 @@ const LOOK = {
 export const lookOf = s => LOOK[s] || LOOK.maths
 export const lookVars = s => { const l = lookOf(s); return { '--c': l.c, '--c-deep': l.deep, '--c-soft': l.soft } }
 
-// Chapter practice attempts are titled "Physics · Ch 4 Moving Charges…".
+// Chapter practice attempts are titled "Physics · Ch 4 Moving Charges…";
+// CBSE ones "CBSE Physics · Ch 4 …".
+export const boardOfAttempt = a => (/^CBSE /.test(a.title || '') ? 'cbse' : 'gseb')
 export const chapterOfAttempt = a => Number(a.title?.match(/· Ch (\d+)\b/)?.[1]) || null
 export const answeredOf = a => (a.correct_count || 0) + (a.wrong_count || 0) + (a.skipped_count || 0)
 export const pctOf = (score, total) => total ? Math.min(100, Math.round((score / total) * 100)) : 0
@@ -69,7 +72,7 @@ export function PracticeCard({ badgeTop, badgeMain, title, sub, chips, best, rin
         <button className="gx-go" onClick={primary.onClick} disabled={primary.disabled}>
           <Icon size={15} /> {primary.label}
         </button>
-        {partB && <Link to={partB.to} className="gx-ghost"><FileText size={14} /> Part B{partB.count ? ` · ${partB.count}` : ''}</Link>}
+        {partB && <Link to={partB.to} className="gx-ghost"><FileText size={14} /> {partB.label || 'Part B'}{partB.count ? ` · ${partB.count}` : ''}</Link>}
         {extra}
       </div>
     </div>
@@ -87,5 +90,25 @@ export function SkeletonGrid() {
         </div>
       ))}
     </div>
+  )
+}
+
+/**
+ * GSEB / CBSE switch at the top of every Board Papers screen. counts (optional)
+ * shows how many papers each board has.
+ */
+export function BoardSwitch({ board, onChange, counts }) {
+  return (
+    <label className="gx-boards">
+      <Landmark size={18} />
+      <span className="gx-boards-label">Board</span>
+      <select value={board} onChange={e => onChange(e.target.value)} aria-label="Board">
+        {BOARDS.map(b => (
+          <option key={b.id} value={b.id}>
+            {b.label} ({b.name === b.label ? b.classLabel : b.name}){counts ? ` · ${counts[b.id] || 0} papers` : ''}
+          </option>
+        ))}
+      </select>
+    </label>
   )
 }
