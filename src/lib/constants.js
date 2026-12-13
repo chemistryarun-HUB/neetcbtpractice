@@ -215,6 +215,8 @@ export const UNIT_LEVELS = {
   16: [{ id: 1, name: 'Complete Chapter Test', topic: 'Complete Chapter Test' }],
   17: [{ id: 1, name: 'Complete Chapter Test', topic: 'Complete Chapter Test' }],
   18: [{ id: 1, name: 'Complete Chapter Test', topic: 'Complete Chapter Test' }],
+  // Unit 20 (Principles Related to Practical Chemistry): CCT only, same as 13-18.
+  20: [{ id: 1, name: 'Complete Chapter Test', topic: 'Complete Chapter Test' }],
   19: [
     { id: 1, name: 'Biomolecules', topic: 'Biomolecules — carbohydrates, proteins, vitamins, nucleic acids and hormones.' },
   ],
