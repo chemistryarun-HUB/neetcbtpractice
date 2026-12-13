@@ -1,0 +1,656 @@
+{
+ "1": {
+  "attempts": 664,
+  "submitted": 228,
+  "students": 87,
+  "levels": {
+   "1": {
+    "attempts": 338,
+    "students": 85
+   },
+   "2": {
+    "attempts": 179,
+    "students": 39
+   },
+   "3": {
+    "attempts": 72,
+    "students": 22
+   },
+   "4": {
+    "attempts": 24,
+    "students": 8
+   },
+   "5": {
+    "attempts": 15,
+    "students": 6
+   },
+   "6": {
+    "attempts": 10,
+    "students": 4
+   },
+   "7": {
+    "attempts": 26,
+    "students": 15
+   }
+  }
+ },
+ "2": {
+  "attempts": 1319,
+  "submitted": 540,
+  "students": 85,
+  "levels": {
+   "1": {
+    "attempts": 339,
+    "students": 82
+   },
+   "2": {
+    "attempts": 281,
+    "students": 62
+   },
+   "3": {
+    "attempts": 181,
+    "students": 49
+   },
+   "4": {
+    "attempts": 152,
+    "students": 40
+   },
+   "5": {
+    "attempts": 108,
+    "students": 35
+   },
+   "6": {
+    "attempts": 103,
+    "students": 33
+   },
+   "7": {
+    "attempts": 45,
+    "students": 19
+   },
+   "8": {
+    "attempts": 110,
+    "students": 27
+   }
+  }
+ },
+ "3": {
+  "attempts": 1313,
+  "submitted": 567,
+  "students": 95,
+  "levels": {
+   "1": {
+    "attempts": 273,
+    "students": 95
+   },
+   "2": {
+    "attempts": 230,
+    "students": 71
+   },
+   "3": {
+    "attempts": 173,
+    "students": 43
+   },
+   "4": {
+    "attempts": 131,
+    "students": 37
+   },
+   "5": {
+    "attempts": 134,
+    "students": 35
+   },
+   "6": {
+    "attempts": 83,
+    "students": 30
+   },
+   "7": {
+    "attempts": 89,
+    "students": 29
+   },
+   "8": {
+    "attempts": 62,
+    "students": 24
+   },
+   "9": {
+    "attempts": 47,
+    "students": 21
+   },
+   "10": {
+    "attempts": 16,
+    "students": 9
+   },
+   "11": {
+    "attempts": 75,
+    "students": 18
+   }
+  }
+ },
+ "4": {
+  "attempts": 145,
+  "submitted": 50,
+  "students": 22,
+  "levels": {
+   "1": {
+    "attempts": 58,
+    "students": 22
+   },
+   "2": {
+    "attempts": 32,
+    "students": 11
+   },
+   "3": {
+    "attempts": 20,
+    "students": 8
+   },
+   "4": {
+    "attempts": 11,
+    "students": 5
+   },
+   "5": {
+    "attempts": 14,
+    "students": 4
+   },
+   "7": {
+    "attempts": 10,
+    "students": 4
+   }
+  }
+ },
+ "5": {
+  "attempts": 95,
+  "submitted": 29,
+  "students": 27,
+  "levels": {
+   "1": {
+    "attempts": 62,
+    "students": 25
+   },
+   "2": {
+    "attempts": 15,
+    "students": 9
+   },
+   "3": {
+    "attempts": 4,
+    "students": 4
+   },
+   "5": {
+    "attempts": 14,
+    "students": 7
+   }
+  }
+ },
+ "6": {
+  "attempts": 9,
+  "submitted": 4,
+  "students": 4,
+  "levels": {
+   "1": {
+    "attempts": 6,
+    "students": 4
+   },
+   "2": {
+    "attempts": 2,
+    "students": 1
+   },
+   "8": {
+    "attempts": 1,
+    "students": 1
+   }
+  }
+ },
+ "7": {
+  "attempts": 117,
+  "submitted": 40,
+  "students": 23,
+  "levels": {
+   "1": {
+    "attempts": 74,
+    "students": 21
+   },
+   "2": {
+    "attempts": 8,
+    "students": 4
+   },
+   "3": {
+    "attempts": 4,
+    "students": 2
+   },
+   "8": {
+    "attempts": 31,
+    "students": 8
+   }
+  }
+ },
+ "8": {
+  "attempts": 93,
+  "submitted": 54,
+  "students": 24,
+  "levels": {
+   "1": {
+    "attempts": 50,
+    "students": 22
+   },
+   "2": {
+    "attempts": 27,
+    "students": 11
+   },
+   "3": {
+    "attempts": 6,
+    "students": 4
+   },
+   "4": {
+    "attempts": 6,
+    "students": 2
+   },
+   "5": {
+    "attempts": 4,
+    "students": 3
+   }
+  }
+ },
+ "9": {
+  "attempts": 780,
+  "submitted": 329,
+  "students": 74,
+  "levels": {
+   "1": {
+    "attempts": 270,
+    "students": 72
+   },
+   "2": {
+    "attempts": 213,
+    "students": 55
+   },
+   "3": {
+    "attempts": 105,
+    "students": 40
+   },
+   "4": {
+    "attempts": 64,
+    "students": 27
+   },
+   "5": {
+    "attempts": 128,
+    "students": 25
+   }
+  }
+ },
+ "10": {
+  "attempts": 4,
+  "submitted": 2,
+  "students": 1,
+  "levels": {
+   "9": {
+    "attempts": 4,
+    "students": 1
+   }
+  }
+ },
+ "11": {
+  "attempts": 150,
+  "submitted": 63,
+  "students": 24,
+  "levels": {
+   "1": {
+    "attempts": 70,
+    "students": 24
+   },
+   "2": {
+    "attempts": 31,
+    "students": 10
+   },
+   "3": {
+    "attempts": 27,
+    "students": 5
+   },
+   "4": {
+    "attempts": 8,
+    "students": 3
+   },
+   "5": {
+    "attempts": 1,
+    "students": 1
+   },
+   "6": {
+    "attempts": 1,
+    "students": 1
+   },
+   "7": {
+    "attempts": 1,
+    "students": 1
+   },
+   "8": {
+    "attempts": 2,
+    "students": 1
+   },
+   "9": {
+    "attempts": 9,
+    "students": 4
+   }
+  }
+ },
+ "12": {
+  "attempts": 87,
+  "submitted": 40,
+  "students": 25,
+  "levels": {
+   "1": {
+    "attempts": 46,
+    "students": 20
+   },
+   "2": {
+    "attempts": 13,
+    "students": 7
+   },
+   "3": {
+    "attempts": 9,
+    "students": 5
+   },
+   "4": {
+    "attempts": 2,
+    "students": 1
+   },
+   "5": {
+    "attempts": 1,
+    "students": 1
+   },
+   "6": {
+    "attempts": 1,
+    "students": 1
+   },
+   "8": {
+    "attempts": 15,
+    "students": 8
+   }
+  }
+ },
+ "13": {
+  "attempts": 2,
+  "submitted": 0,
+  "students": 2,
+  "levels": {
+   "1": {
+    "attempts": 2,
+    "students": 2
+   }
+  }
+ },
+ "15": {
+  "attempts": 15,
+  "submitted": 7,
+  "students": 7,
+  "levels": {
+   "1": {
+    "attempts": 15,
+    "students": 7
+   }
+  }
+ },
+ "16": {
+  "attempts": 11,
+  "submitted": 7,
+  "students": 4,
+  "levels": {
+   "1": {
+    "attempts": 11,
+    "students": 4
+   }
+  }
+ },
+ "17": {
+  "attempts": 7,
+  "submitted": 5,
+  "students": 2,
+  "levels": {
+   "1": {
+    "attempts": 7,
+    "students": 2
+   }
+  }
+ },
+ "18": {
+  "attempts": 4,
+  "submitted": 4,
+  "students": 3,
+  "levels": {
+   "1": {
+    "attempts": 4,
+    "students": 3
+   }
+  }
+ },
+ "19": {
+  "attempts": 7,
+  "submitted": 3,
+  "students": 4,
+  "levels": {
+   "1": {
+    "attempts": 7,
+    "students": 4
+   }
+  }
+ },
+ "21": {
+  "attempts": 1,
+  "submitted": 0,
+  "students": 1,
+  "levels": {
+   "1": {
+    "attempts": 1,
+    "students": 1
+   }
+  }
+ },
+ "22": {
+  "attempts": 301,
+  "submitted": 122,
+  "students": 41,
+  "levels": {
+   "1": {
+    "attempts": 146,
+    "students": 41
+   },
+   "2": {
+    "attempts": 69,
+    "students": 24
+   },
+   "3": {
+    "attempts": 49,
+    "students": 16
+   },
+   "4": {
+    "attempts": 24,
+    "students": 8
+   },
+   "5": {
+    "attempts": 5,
+    "students": 2
+   },
+   "6": {
+    "attempts": 8,
+    "students": 4
+   }
+  }
+ },
+ "23": {
+  "attempts": 322,
+  "submitted": 128,
+  "students": 37,
+  "levels": {
+   "1": {
+    "attempts": 125,
+    "students": 36
+   },
+   "2": {
+    "attempts": 62,
+    "students": 19
+   },
+   "3": {
+    "attempts": 47,
+    "students": 14
+   },
+   "4": {
+    "attempts": 41,
+    "students": 12
+   },
+   "5": {
+    "attempts": 34,
+    "students": 9
+   },
+   "6": {
+    "attempts": 8,
+    "students": 3
+   },
+   "7": {
+    "attempts": 2,
+    "students": 1
+   },
+   "8": {
+    "attempts": 3,
+    "students": 2
+   }
+  }
+ },
+ "24": {
+  "attempts": 15,
+  "submitted": 5,
+  "students": 10,
+  "levels": {
+   "1": {
+    "attempts": 15,
+    "students": 10
+   }
+  }
+ },
+ "25": {
+  "attempts": 107,
+  "submitted": 30,
+  "students": 24,
+  "levels": {
+   "1": {
+    "attempts": 107,
+    "students": 24
+   }
+  }
+ },
+ "26": {
+  "attempts": 35,
+  "submitted": 12,
+  "students": 16,
+  "levels": {
+   "1": {
+    "attempts": 35,
+    "students": 16
+   }
+  }
+ },
+ "27": {
+  "attempts": 50,
+  "submitted": 22,
+  "students": 16,
+  "levels": {
+   "1": {
+    "attempts": 50,
+    "students": 16
+   }
+  }
+ },
+ "28": {
+  "attempts": 30,
+  "submitted": 14,
+  "students": 12,
+  "levels": {
+   "1": {
+    "attempts": 30,
+    "students": 12
+   }
+  }
+ },
+ "29": {
+  "attempts": 16,
+  "submitted": 6,
+  "students": 8,
+  "levels": {
+   "1": {
+    "attempts": 16,
+    "students": 8
+   }
+  }
+ },
+ "30": {
+  "attempts": 15,
+  "submitted": 8,
+  "students": 10,
+  "levels": {
+   "1": {
+    "attempts": 15,
+    "students": 10
+   }
+  }
+ },
+ "31": {
+  "attempts": 20,
+  "submitted": 8,
+  "students": 9,
+  "levels": {
+   "1": {
+    "attempts": 20,
+    "students": 9
+   }
+  }
+ },
+ "32": {
+  "attempts": 4,
+  "submitted": 2,
+  "students": 3,
+  "levels": {
+   "1": {
+    "attempts": 4,
+    "students": 3
+   }
+  }
+ },
+ "33": {
+  "attempts": 7,
+  "submitted": 1,
+  "students": 6,
+  "levels": {
+   "1": {
+    "attempts": 7,
+    "students": 6
+   }
+  }
+ },
+ "34": {
+  "attempts": 22,
+  "submitted": 9,
+  "students": 9,
+  "levels": {
+   "1": {
+    "attempts": 22,
+    "students": 9
+   }
+  }
+ },
+ "35": {
+  "attempts": 11,
+  "submitted": 5,
+  "students": 3,
+  "levels": {
+   "1": {
+    "attempts": 11,
+    "students": 3
+   }
+  }
+ },
+ "36": {
+  "attempts": 2,
+  "submitted": 0,
+  "students": 2,
+  "levels": {
+   "1": {
+    "attempts": 2,
+    "students": 2
+   }
+  }
+ }
+}
