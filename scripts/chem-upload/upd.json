@@ -1,0 +1,99 @@
+{
+ "NCU23020": {
+  "question": "Which is the decreasing order of stability?\n(a) $\\ce{CH3-\\overset{+}{C}H-CH3}$   (b) $\\ce{CH3-\\overset{+}{C}H-O-CH3}$   (c) $\\ce{CH3-\\overset{+}{C}H-CO-CH3}$"
+ },
+ "NCU23022": {
+  "question": "Polarization of electrons in acrolein may be written as:",
+  "option1": "$\\ce{\\overset{\\delta+}{C}H2=CH-CH=\\overset{\\delta-}{O}}$",
+  "option2": "$\\ce{\\overset{\\delta+}{C}H2=CH-\\overset{\\delta-}{C}H=O}$",
+  "option3": "$\\ce{\\overset{\\delta-}{C}H2=\\overset{\\delta+}{C}H-CH=O}$",
+  "option4": "$\\ce{\\overset{\\delta-}{C}H2=CH-CH=\\overset{\\delta+}{O}}$",
+  "correct_option": "$\\ce{\\overset{\\delta+}{C}H2=CH-CH=\\overset{\\delta-}{O}}$"
+ },
+ "NCU23025": {
+  "question": "Consider the compound $\\ce{CH2=CH-CH=CH2}$. The carbon–carbon bond length between $\\ce{C2}$ and $\\ce{C3}$ will be:",
+  "option4": "Less than 1.54 Å and greater than 1.33 Å",
+  "correct_option": "Less than 1.54 Å and greater than 1.33 Å"
+ },
+ "NCU23027": {
+  "question": "Which is the less stable canonical structure in the following pair?\n(I) $\\ce{\\overset{+}{C}H2-O-CH3}$   (II) $\\ce{CH2=\\overset{+}{O}-CH3}$"
+ },
+ "NCU23030": {
+  "question": "Which of the following shows conjugation of a π-bond with another π-bond (alternate π-bonds)?",
+  "option2": "$\\ce{CH2=CH-\\overset{+}{C}H2}$",
+  "option3": "$\\ce{CH2=CH-\\overset{-}{C}H2}$",
+  "option4": "$\\ce{CH2=CH-\\overset{\\bullet}{C}H2}$"
+ },
+ "NCU23054": {
+  "question": "Consider the following carbocations:\n(a) $\\ce{CH3-\\overset{+}{C}H2}$   (b) $\\ce{CH2=\\overset{+}{C}H}$   (c) $\\ce{CH2=CH-\\overset{+}{C}H2}$   (d) $\\ce{C6H5-\\overset{+}{C}H2}$\nThe stability of these carbocations in decreasing order is:"
+ },
+ "NCU23057": {
+  "question": "Which free radical is the most stable?",
+  "option1": "$\\ce{C6H5-\\overset{\\bullet}{C}H2}$ (benzylic)",
+  "option2": "$\\ce{CH2=CH-\\overset{\\bullet}{C}H2}$ (allylic)",
+  "option3": "$\\ce{CH3-\\overset{\\bullet}{C}H-CH3}$ (2°)",
+  "option4": "$\\ce{(CH3)3\\overset{\\bullet}{C}}$ (3°)",
+  "correct_option": "$\\ce{CH2=CH-\\overset{\\bullet}{C}H2}$ (allylic)"
+ },
+ "NCU23058": {
+  "question": "Which carbocation is the most stable?",
+  "option1": "$p$-$\\ce{CH3-C6H4-\\overset{+}{C}H2}$",
+  "option2": "$p$-$\\ce{HO-C6H4-\\overset{+}{C}H2}$",
+  "option3": "$p$-$\\ce{Cl-C6H4-\\overset{+}{C}H2}$",
+  "option4": "$p$-$\\ce{O2N-C6H4-\\overset{+}{C}H2}$",
+  "correct_option": "$p$-$\\ce{HO-C6H4-\\overset{+}{C}H2}$"
+ },
+ "NCU23077": {
+  "question": "Which order of stability of the following intermediates is correct?\n(I) $\\ce{CH2=CH-\\overset{+}{C}H2}$   (II) $\\ce{CH2=\\overset{+}{C}H}$   (III) $\\ce{HC#\\overset{+}{C}}$"
+ },
+ "NCU23087": {
+  "question": "Compare the rotational energy barrier about the C=C bond in the following:\n(x) $\\ce{CH2=CH2}$   (y) $\\ce{CH2=CH-NH2}$   (z) $\\ce{CH2=CH-CH3}$   (w) $\\ce{O2N-CH=CH-NH2}$"
+ },
+ "NCU23102": {
+  "question": "Choose the correct sequence of T (true) and F (false) for the following statements:\nStatement-I: $p$-Chlorophenol is more acidic than $p$-fluorophenol.\nStatement-II: The half-life ($t_{1/2}$) of $\\ce{(C6H5)3C+}$ is less than that of $\\ce{C6H5CH2+}$.\nStatement-III: The solubility of the bromides of alkali metals in water increases down the group."
+ },
+ "NCU23108": {
+  "question": "Identify the electron-donating groups (by resonance) among the following:\n(A) $\\ce{-CONH2}$   (B) $\\ce{-NO2}$   (C) $\\ce{-OCOCH3}$   (D) $\\ce{-NHCOCH3}$"
+ },
+ "NCU23130": {
+  "question": "Match the compounds in List-I with the main electronic effect operating in them in List-II.",
+  "col_a1": "$\\ce{CH3-COOH}$",
+  "col_a2": "$\\ce{CH3-CH=CH-OCH3}$",
+  "col_b4": "Reverse hyperconjugation"
+ },
+ "NCU23145": {
+  "question": "In the following pair of ions, which ion is more stable?\n(I) $\\ce{C6H5-\\overset{+}{C}H2}$   (II) $\\ce{CH2=CH-\\overset{+}{C}H2}$"
+ },
+ "NCU23149": {
+  "question": "In the following resonance forms of the same anion, which contributes more?\n(I) $\\ce{\\overset{-}{C}H2-CH=NH}$ $\\longleftrightarrow$ (II) $\\ce{CH2=CH-\\overset{-}{N}H}$"
+ },
+ "NCU23185": {
+  "question": "Compare the stability of the following intermediates:\n(a) $\\ce{\\overset{-}{C}H2-CH=O}$   (b) $\\ce{\\overset{-}{C}H2-CH3}$"
+ },
+ "NCU23193": {
+  "question": "Polarisation of electrons in acrolein ($\\ce{CH2=CH-CH=O}$) may be written as:",
+  "option1": "$\\ce{\\overset{\\delta-}{C}H2=CH-CH=\\overset{\\delta+}{O}}$",
+  "option2": "$\\ce{\\overset{\\delta+}{C}H2=CH-CH=\\overset{\\delta-}{O}}$",
+  "option3": "$\\ce{\\overset{\\delta-}{C}H2=\\overset{\\delta+}{C}H-CH=O}$",
+  "option4": "$\\ce{\\overset{\\delta+}{C}H2-CH=CH-\\overset{\\delta-}{O}}$",
+  "correct_option": "$\\ce{\\overset{\\delta+}{C}H2=CH-CH=\\overset{\\delta-}{O}}$"
+ },
+ "NCU23198": {
+  "question": "The most stable carbonium ion is:",
+  "option1": "$p$-$\\ce{O2N-C6H4-\\overset{+}{C}H2}$",
+  "option2": "$\\ce{C6H5-\\overset{+}{C}H2}$",
+  "option3": "$p$-$\\ce{Cl-C6H4-\\overset{+}{C}H2}$",
+  "option4": "$p$-$\\ce{CH3O-C6H4-\\overset{+}{C}H2}$",
+  "correct_option": "$p$-$\\ce{CH3O-C6H4-\\overset{+}{C}H2}$"
+ },
+ "NCU23229": {
+  "question": "Statement-1: The acetate ion is more basic than the methoxide ion.\nStatement-2: The acetate ion is resonance stabilised."
+ },
+ "NCU23397": {
+  "question": "Most stable carbonium ion is",
+  "option1": "$p$-$\\ce{O2N-C6H4-\\overset{+}{C}H2}$",
+  "option2": "$\\ce{C6H5-\\overset{+}{C}H2}$",
+  "option3": "$p$-$\\ce{Cl-C6H4-\\overset{+}{C}H2}$",
+  "option4": "$p$-$\\ce{CH3O-C6H4-\\overset{+}{C}H2}$"
+ }
+}
