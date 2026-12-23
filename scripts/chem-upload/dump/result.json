@@ -1,0 +1,197 @@
+{
+ "existingBefore": 2,
+ "papers": [
+  {
+   "id": "15f15908-0731-4f3d-8238-bb7bfb91a07f",
+   "title": "Unit 14 · 9.2 Alkanes: Mixed",
+   "n": 2,
+   "min": 5,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "4b9989de-022a-4440-b0b3-6ac677abd08d",
+   "title": "Unit 14 · 9.2.1 Alkanes: Nomenclature and Isomerism",
+   "n": 21,
+   "min": 21,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "b2409e68-cf82-4ac9-9cc4-1f61a297e10d",
+   "title": "Unit 14 · 9.2.2 Alkanes: Preparation",
+   "n": 14,
+   "min": 14,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "3f56819f-524b-4b34-a63f-50ea4e6355df",
+   "title": "Unit 14 · 9.2.3 Alkanes: Properties",
+   "n": 39,
+   "min": 39,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "0ecf2107-e7cc-4c1f-88f8-c8322c955c3f",
+   "title": "Unit 14 · 9.2.4 Alkanes: Conformations",
+   "n": 11,
+   "min": 11,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "6c5e5b3a-4988-438b-a6f9-e7f3fe036e77",
+   "title": "Unit 14 · 9.3 Alkenes: Mixed",
+   "n": 9,
+   "min": 9,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "46db4fb8-29a7-4d2e-97fd-8958b8b34dcb",
+   "title": "Unit 14 · 9.3.1 Alkenes: Structure of Double Bond",
+   "n": 6,
+   "min": 6,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "af653524-7935-431c-9e68-e703f12fa9b6",
+   "title": "Unit 14 · 9.3.2 Alkenes: Nomenclature",
+   "n": 11,
+   "min": 11,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "037b0b9d-1710-4417-a9ba-2cbb1cb8f77d",
+   "title": "Unit 14 · 9.3.3 Alkenes: Isomerism",
+   "n": 16,
+   "min": 16,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "80efa27a-c9c3-4cfe-a225-4622612026ff",
+   "title": "Unit 14 · 9.3.4 Alkenes: Preparation",
+   "n": 28,
+   "min": 28,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "d604f9b5-27cd-4af9-a114-eb699b159f04",
+   "title": "Unit 14 · 9.3.5 Alkenes: Properties",
+   "n": 123,
+   "min": 123,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "a1b3d715-17fe-45ab-8e47-11374f3a56a6",
+   "title": "Unit 14 · 9.4.1 Alkynes: Nomenclature and Isomerism",
+   "n": 5,
+   "min": 5,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "75f41a15-0e63-45ca-aff2-dccf45b4cfde",
+   "title": "Unit 14 · 9.4.2 Alkynes: Structure of Triple Bond",
+   "n": 1,
+   "min": 5,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "55e808ac-04fd-4cb2-ad10-c13225cac890",
+   "title": "Unit 14 · 9.4.3 Alkynes: Preparation",
+   "n": 9,
+   "min": 9,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "2220a443-4083-4cd7-99c5-539df26fa079",
+   "title": "Unit 14 · 9.4.4 Alkynes: Properties",
+   "n": 39,
+   "min": 39,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "08e5bce5-362e-49c5-82c4-bf542e3df2a3",
+   "title": "Unit 14 · 9.5 Aromatic Hydrocarbon: Mixed",
+   "n": 5,
+   "min": 5,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "0b2b051d-f3ba-41f4-9c50-53d36b58b914",
+   "title": "Unit 14 · 9.5.1 Aromatic Hydrocarbon: Nomenclature and Isomerism",
+   "n": 1,
+   "min": 5,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "86dfb0cd-f91e-4ef1-83cd-d1b481f797e1",
+   "title": "Unit 14 · 9.5.2 Aromatic Hydrocarbon: Structure of Benzene",
+   "n": 7,
+   "min": 7,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "01ac4440-0d4e-483f-b827-55aa4755f9cc",
+   "title": "Unit 14 · 9.5.3 Aromaticity",
+   "n": 30,
+   "min": 30,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "a5aad1fc-792d-4ba2-91b9-e7f91cb0f7f4",
+   "title": "Unit 14 · 9.5.4 Preparation of Benzene",
+   "n": 6,
+   "min": 6,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "f52886b8-c207-44fb-8417-f8da33117298",
+   "title": "Unit 14 · 9.5.5 Benzene: Properties",
+   "n": 34,
+   "min": 34,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "0819d262-1e0a-4fe5-9e6f-123fbe864044",
+   "title": "Unit 14 · 9.5.6 Directive Influence of a Functional Group",
+   "n": 29,
+   "min": 29,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "8d7ae67b-5dc8-4c1a-b866-a88884b0f950",
+   "title": "Unit 14 · Hydrocarbon (Unit-14): Full Chapter Mixed",
+   "n": 26,
+   "min": 26,
+   "published": false,
+   "dropped": []
+  },
+  {
+   "id": "7b3e43ce-4f13-4b5d-8103-367472c72833",
+   "title": "Unit 14 · Miscellaneous",
+   "n": 29,
+   "min": 29,
+   "published": false,
+   "dropped": []
+  }
+ ]
+}
