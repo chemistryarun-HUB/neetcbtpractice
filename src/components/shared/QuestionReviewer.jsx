@@ -33,6 +33,9 @@ function isTyping(target) {
  * chip, the printed Q No for a board paper), renderMeta (what sits
  * after it), renderBody (the question card) and renderEdit (the edit form).
  * Leaving onToggleActive out hides the Active toggle and its A key.
+ *
+ * An online practice paper adds a toolbar (a row under the header) and its own
+ * per-question button through renderActions (in the Active toggle's place).
  */
 export default function QuestionReviewer({
   questions,
@@ -48,6 +51,8 @@ export default function QuestionReviewer({
   renderMeta,
   renderBody,
   renderEdit,
+  toolbar,
+  renderActions,
 }) {
   const [mode, setMode] = useState('student')   // 'student' | 'admin'
   const [editing, setEditing] = useState(startInEdit)
@@ -183,7 +188,7 @@ export default function QuestionReviewer({
         </div>
         )}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginLeft: 'auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', flexWrap: 'wrap', gap: '0.5rem', marginLeft: 'auto' }}>
           {q.question_type && <span style={{ fontSize: '0.75rem', opacity: 0.85 }}>{q.question_type}</span>}
           {q.difficulty_level && <span className={`badge badge-${q.difficulty_level.toLowerCase()}`}>{q.difficulty_level}</span>}
           {mode === 'admin' && q.question_tag && (
@@ -223,6 +228,8 @@ export default function QuestionReviewer({
             {isInactive ? 'Inactive' : 'Active'}
           </button>}
 
+          {renderActions?.(q)}
+
           {/* Publish (P). This screen is where a question actually gets checked,
               so it is where releasing it belongs — the level-wide button in the
               list is the bulk version of this one. Only rendered while the
@@ -251,6 +258,8 @@ export default function QuestionReviewer({
           </button>
         </div>
       </div>
+
+      {toolbar}
 
       {/* ── The question itself: everything above and below this is ~110px, so
              the question owns the rest of the screen ── */}
