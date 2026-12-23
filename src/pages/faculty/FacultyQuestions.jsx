@@ -284,7 +284,7 @@ export default function FacultyQuestions() {
     setTab('drafts')
   }
 
-  const draftStatus = q => q.is_published ? 'approved' : (q.review_status === 'rejected' ? 'rejected' : 'pending')
+  const draftStatus = q => q.is_published || q.review_status === 'approved' ? 'approved' : (q.review_status === 'rejected' ? 'rejected' : 'pending')
   const pendingCount = drafts.filter(q => draftStatus(q) === 'pending').length
 
   return (
