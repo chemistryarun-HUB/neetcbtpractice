@@ -15,14 +15,14 @@ export function splitSource(src) {
   return m && m[1] ? { book: m[1].trim(), no: m[2] } : { book: s, no: '' }
 }
 
-// The admin's own list. NCERT, Exemplar and AHM are known by
+// The admin's own list. NCERT, Exemplar and AHM (with Aakash, Bansal) are known by
 // their source. The rest are exams: the tag ("IIT-2005", "AIEEE 2007") says which
 // one a question was asked in, also for a book that mixes exams (MTG); without a
 // tag that names an exam, the source text decides.
 const BOOKS = [
   ['EXEMPLAR', /exemplar/i],
   ['NCERT', /^ncert\b/i],
-  ['AHM', /\b(ahm|aakash)\b/i],
+  ['AHM', /\b(ahm|aakash|bansal)\b/i],
 ]
 const EXAMS = [
   ['NEET', /\b(neet|aipmt)\b/i],
@@ -30,7 +30,7 @@ const EXAMS = [
   ['JEE(Main)', /\b(jee\s*\(?\s*main|aieee)\b/i],
   ['IIT', /\b(iit|jee\s*\(?\s*adv)/i],
 ]
-const OTHER = 'Other'
+const OTHER = 'Others'
 const find = (list, text) => list.find(([, re]) => re.test(text || ''))?.[0]
 
 /** The group of a question, from its `source` and `question_tag`. */
