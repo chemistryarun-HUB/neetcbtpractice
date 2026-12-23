@@ -1,8 +1,8 @@
 // Question sources. The `source` column is free text ("NEET EG Unit-15 Q.12",
 // "JEE MTG Halo Q.129", "NCERT Unit-14 Problem 9.3(b)"), a few hundred spellings
 // in all. splitSource() reads one as a book plus a question number;
-// sourceGroup() puts a question under one of the six names the admin chooses
-// questions by (NCERT, EXEMPLAR, NEET, AIIMS, JEE(Main), IIT).
+// sourceGroup() puts a question under one of the seven names the admin chooses
+// questions by (NCERT, EXEMPLAR, NEET, AIIMS, JEE(Main), IIT, AHM).
 
 export const NO_SOURCE = '(No source)'
 export const DIFFICULTIES = ['Easy', 'Medium', 'Hard']
@@ -15,13 +15,14 @@ export function splitSource(src) {
   return m && m[1] ? { book: m[1].trim(), no: m[2] } : { book: s, no: '' }
 }
 
-// The admin's own list, in this order. NCERT and Exemplar are books, known by
+// The admin's own list. NCERT, Exemplar and AHM are known by
 // their source. The rest are exams: the tag ("IIT-2005", "AIEEE 2007") says which
-// one a question was asked in, also for a book that mixes exams (MTG, Bansal);
-// without a tag that names an exam, the source text decides.
+// one a question was asked in, also for a book that mixes exams (MTG); without a
+// tag that names an exam, the source text decides.
 const BOOKS = [
   ['EXEMPLAR', /exemplar/i],
   ['NCERT', /^ncert\b/i],
+  ['AHM', /\b(ahm|aakash)\b/i],
 ]
 const EXAMS = [
   ['NEET', /\b(neet|aipmt)\b/i],
@@ -39,5 +40,5 @@ export const sourceGroup = q =>
 /** What each group takes in, for hints on screen. */
 export const GROUP_NOTES = { NEET: 'includes AIPMT', AIIMS: 'includes JIPMER', 'JEE(Main)': 'includes AIEEE', IIT: 'IIT-JEE and JEE Advanced' }
 
-const RANK = new Map(['NCERT', 'EXEMPLAR', ...EXAMS.map(g => g[0]), OTHER].map((g, i) => [g, i]))
+const RANK = new Map(['NCERT', 'EXEMPLAR', ...EXAMS.map(g => g[0]), 'AHM', OTHER].map((g, i) => [g, i]))
 export const byGroupOrder = (a, b) => (RANK.get(a) ?? 99) - (RANK.get(b) ?? 99)
