@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { levelBadge } from '../../lib/constants'
 import { ACTIVE_SUBJECTS, courseUnitId, levelsFor, unitsFor } from '../../lib/subjects'
 import { MEDIUMS } from '../../lib/neetI18n'
-import { DIFFICULTIES, byGroupOrder, sourceGroup } from '../../lib/sources'
+import { DIFFICULTIES, GROUP_NOTES, byGroupOrder, sourceGroup } from '../../lib/sources'
 
 // What a question's row says about it:
 //   live    students get it in tests
@@ -29,13 +29,13 @@ async function fetchRows(subject, medium) {
   const { count, error } = await query('id', { count: 'exact', head: true })
   if (error) throw error
   const pages = await Promise.all(Array.from({ length: Math.ceil((count || 0) / 1000) }, (_, i) =>
-    query('id, unit, level, source, difficulty_level, is_published, review_status').order('id').range(i * 1000, i * 1000 + 999)))
+    query('id, unit, level, source, question_tag, difficulty_level, is_published, review_status').order('id').range(i * 1000, i * 1000 + 999)))
   const failed = pages.find(p => p.error)
   if (failed) throw failed.error
   return pages.flatMap(p => p.data || []).map(r => ({
     id: r.id, level: r.level, state: stateOf(r),
     unit: Number(/^Unit\s+(\d+)/i.exec(r.unit || '')?.[1]) || 0,
-    group: sourceGroup(r.source), diff: r.difficulty_level || 'Medium',
+    group: sourceGroup(r), diff: r.difficulty_level || 'Medium',
   }))
 }
 
@@ -239,7 +239,7 @@ export default function GoLive({ initialSubject, initialMedium, initialUnit, onC
               {groups.map(g => (
                 <tr key={g}>
                   <th scope="row">
-                    <button type="button" className={`gl-src${allOn(rowKeys(g)) ? ' on' : ''}`} onClick={() => toggle(rowKeys(g))} title={`Select all ${g} questions`}>{g}</button>
+                    <button type="button" className={`gl-src${allOn(rowKeys(g)) ? ' on' : ''}`} onClick={() => toggle(rowKeys(g))} title={`Select all ${g} questions`}>{g}{GROUP_NOTES[g] && <small>{GROUP_NOTES[g]}</small>}</button>
                   </th>
                   {DIFFICULTIES.map(d => box([cellKey(g, d)].filter(k => cells.has(k)), `${g}, ${d}`))}
                   {box(rowKeys(g), `${g}, total`)}

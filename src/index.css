@@ -1125,6 +1125,7 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
 .gl-head.easy { background: #dcfce7; color: #15803d; } .gl-head.medium { background: #fef9c3; color: #a16207; } .gl-head.hard { background: #fee2e2; color: #b91c1c; }
 .gl-head:disabled { opacity: 0.45; cursor: default; }
 .gl-src { text-align: left; background: none; font-size: 0.9rem; color: var(--gray-800); }
+.gl-src small { display: block; font-size: 0.7rem; font-weight: 500; color: var(--gray-500); }
 .gl-src:hover, .gl-head:hover:not(:disabled) { border-color: var(--primary); }
 .gl-src.on, .gl-head.on { border-color: var(--primary); }
 .gl-src.on { background: var(--primary-light); color: var(--primary-dark); }

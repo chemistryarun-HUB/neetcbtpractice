@@ -1,8 +1,8 @@
 // Question sources. The `source` column is free text ("NEET EG Unit-15 Q.12",
 // "JEE MTG Halo Q.129", "NCERT Unit-14 Problem 9.3(b)"), a few hundred spellings
 // in all. splitSource() reads one as a book plus a question number;
-// sourceGroup() puts it under one of a handful of names an admin would use to
-// choose questions by ("NEET / AIPMT", "AIIMS", "MTG", ...).
+// sourceGroup() puts a question under one of the six names the admin chooses
+// questions by (NCERT, EXEMPLAR, NEET, AIIMS, JEE(Main), IIT).
 
 export const NO_SOURCE = '(No source)'
 export const DIFFICULTIES = ['Easy', 'Medium', 'Hard']
@@ -15,27 +15,29 @@ export function splitSource(src) {
   return m && m[1] ? { book: m[1].trim(), no: m[2] } : { book: s, no: '' }
 }
 
-// First match wins, so "NCERT Exemplar" is tried before "NCERT", and an exam
-// name at the start ("AIIMS MTG Halo") before the book it was printed in.
-const GROUPS = [
-  ['NCERT Exemplar', /exemplar/i],
+// The admin's own list, in this order. NCERT and Exemplar are books, known by
+// their source. The rest are exams: the tag ("IIT-2005", "AIEEE 2007") says which
+// one a question was asked in, also for a book that mixes exams (MTG, Bansal);
+// without a tag that names an exam, the source text decides.
+const BOOKS = [
+  ['EXEMPLAR', /exemplar/i],
   ['NCERT', /^ncert\b/i],
-  ['NEET / AIPMT', /^(re-?\s?)?(neet|aipmt)\b/i],
-  ['AIIMS', /^aiims\b/i],
-  ['JIPMER', /^jipmer\b/i],
-  ['MTG', /\bmtg\b/i],
-  ['JEE Main / AIEEE', /\b(jee|aieee|iit)\b/i],
-  ['NTA Abhyas', /abhyas/i],
-  ['Mathongo', /mathongo/i],
-  ['Bansal', /bansal/i],
+]
+const EXAMS = [
+  ['NEET', /\b(neet|aipmt)\b/i],
+  ['AIIMS', /\b(aiims|jipmer)\b/i],
+  ['JEE(Main)', /\b(jee\s*\(?\s*main|aieee)\b/i],
+  ['IIT', /\b(iit|jee\s*\(?\s*adv)/i],
 ]
 const OTHER = 'Other'
+const find = (list, text) => list.find(([, re]) => re.test(text || ''))?.[0]
 
-export function sourceGroup(src) {
-  const s = (src || '').trim()
-  if (!s) return NO_SOURCE
-  return GROUPS.find(([, re]) => re.test(s))?.[0] || OTHER
-}
+/** The group of a question, from its `source` and `question_tag`. */
+export const sourceGroup = q =>
+  find(BOOKS, q.source) || find(EXAMS, q.question_tag) || find(EXAMS, q.source) || find(BOOKS, q.question_tag) || OTHER
 
-const RANK = new Map([...GROUPS.map(g => g[0]), OTHER, NO_SOURCE].map((g, i) => [g, i]))
+/** What each group takes in, for hints on screen. */
+export const GROUP_NOTES = { NEET: 'includes AIPMT', AIIMS: 'includes JIPMER', 'JEE(Main)': 'includes AIEEE', IIT: 'IIT-JEE and JEE Advanced' }
+
+const RANK = new Map(['NCERT', 'EXEMPLAR', ...EXAMS.map(g => g[0]), OTHER].map((g, i) => [g, i]))
 export const byGroupOrder = (a, b) => (RANK.get(a) ?? 99) - (RANK.get(b) ?? 99)

@@ -41,7 +41,7 @@ export function sourceLabel(src) {
 }
 
 /** Does a question come from one of the source groups this source allows? */
-const inSources = (src, q) => !src.sources?.length || src.sources.includes(sourceGroup(q.source))
+const inSources = (src, q) => !src.sources?.length || src.sources.includes(sourceGroup(q))
 
 /** Could this source have supplied this question? */
 export function sourceFits(src, q) {
@@ -78,12 +78,12 @@ export async function fetchSourcePool(src, medium) {
 export async function fetchUnitStock(subject, unit, medium) {
   const out = []
   for (let from = 0; ; from += 1000) {
-    const { data, error } = await supabase.from('questions').select('id, level, source, difficulty_level')
+    const { data, error } = await supabase.from('questions').select('id, level, source, question_tag, difficulty_level')
       .eq('subject', subject).ilike('unit', `Unit ${unit} -%`)
       .eq('medium', medium || 'en').eq('is_active', true).eq('is_published', true)
       .order('id').range(from, from + 999)
     if (error) throw error
-    out.push(...(data || []).map(q => ({ level: q.level, group: sourceGroup(q.source), difficulty: q.difficulty_level })))
+    out.push(...(data || []).map(q => ({ level: q.level, group: sourceGroup(q), difficulty: q.difficulty_level })))
     if (!data || data.length < 1000) break
   }
   return out

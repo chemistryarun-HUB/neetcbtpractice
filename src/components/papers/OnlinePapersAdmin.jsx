@@ -10,7 +10,7 @@ import {
   PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, fetchUnitStock, sourceFits, drawQuestions, fetchQuestionsByIds,
   bySubject, shuffle, maxMarks, isSetupMissing,
 } from '../../lib/onlinePapers'
-import { DIFFICULTIES, byGroupOrder } from '../../lib/sources'
+import { DIFFICULTIES, GROUP_NOTES, byGroupOrder } from '../../lib/sources'
 import MathText from '../shared/MathText'
 import PaperReview from './PaperReview'
 
@@ -74,7 +74,7 @@ function SourceRow({ src, medium, onChange, onRemove }) {
           <div className="op-chips">
             <button type="button" className={`op-chip${src.groups.length ? '' : ' on'}`} aria-pressed={!src.groups.length} onClick={() => set({ groups: [] })}>All sources <small>{inLevel.length}</small></button>
             {groups.map(g => (
-              <button key={g} type="button" className={`op-chip${src.groups.includes(g) ? ' on' : ''}`} aria-pressed={src.groups.includes(g)} onClick={() => toggleGroup(g)}>
+              <button key={g} type="button" className={`op-chip${src.groups.includes(g) ? ' on' : ''}`} aria-pressed={src.groups.includes(g)} title={GROUP_NOTES[g]} onClick={() => toggleGroup(g)}>
                 {g} <small>{inLevel.filter(q => q.group === g).length}</small>
               </button>
             ))}
