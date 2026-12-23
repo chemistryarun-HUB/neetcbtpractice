@@ -10,7 +10,7 @@
 // id (Physics +100, Biology +200), level null means the whole unit (CCT).
 import { supabase } from './supabase'
 import { fromCourseUnitId, levelBadge, MARKS_CORRECT, MARKS_WRONG } from './constants'
-import { practiceUnitName } from './subjects'
+import { practiceUnitName, courseUnitId } from './subjects'
 import { correctOptionKey } from './questionOptions'
 
 export const PAPER_MODES = {
@@ -82,6 +82,56 @@ export async function fetchQuestionsByIds(ids) {
   }
   const byId = new Map(out.map(q => [q.id, q]))
   return ids.map(id => byId.get(id)).filter(Boolean)
+}
+
+/** Q IDs typed by the admin, split on commas, spaces or new lines, without repeats. */
+export const parseQids = text => [...new Set(String(text || '').toUpperCase().split(/[\s,;]+/).filter(Boolean))]
+
+/**
+ * Looks up typed Q IDs for a paper. Only questions a student could be given are
+ * accepted: live, in the paper's medium and not already in it.
+ * Returns { found: [question], problems: [{ qid, reason }] }, both in typed order.
+ */
+export async function findQuestionsForPaper(qids, { medium, inPaper }) {
+  const rows = []
+  for (let i = 0; i < qids.length; i += 200) {
+    const { data, error } = await supabase.from('questions').select('*').in('qid', qids.slice(i, i + 200))
+    if (error) throw error
+    rows.push(...(data || []))
+  }
+  const byQid = new Map(rows.map(q => [q.qid, q]))
+  const have = new Set(inPaper.map(q => q.id))
+  const found = [], problems = []
+  for (const qid of qids) {
+    const q = byQid.get(qid)
+    const reason = !q ? 'not found in the question bank'
+      : have.has(q.id) ? 'already in this paper'
+      : (q.medium || 'en') !== (medium || 'en') ? 'is in the other medium'
+      : !q.is_active ? 'is inactive in the question bank'
+      : !q.is_published ? 'is a draft. Publish it in the question bank first'
+      : null
+    if (reason) problems.push({ qid, reason })
+    else found.push(q)
+  }
+  return { found, problems }
+}
+
+/**
+ * After a fixed paper is edited by hand: the same sources with their counts
+ * matching the questions now in it. Questions from elsewhere add a whole-unit
+ * source; a source with nothing left is dropped.
+ */
+export function recountSources(sources, questions) {
+  const out = (sources || []).map(s => ({ ...s, count: 0 }))
+  for (const q of questions) {
+    const unit = Number(/^Unit (\d+)/.exec(q.unit || '')?.[1])
+    const unit_id = courseUnitId(q.subject, unit)
+    const inUnit = out.filter(s => Number(s.unit_id) === unit_id)
+    let src = inUnit.find(s => s.level != null && Number(s.level) === Number(q.level)) || inUnit.find(s => s.level == null)
+    if (!src) { src = { subject: q.subject, unit_id, level: null, count: 0 }; out.push(src) }
+    src.count++
+  }
+  return out.filter(s => s.count > 0)
 }
 
 // Subjects appear in the order the admin added them to the paper's sources
