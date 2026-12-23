@@ -1,0 +1,31 @@
+{
+ "inserted": [],
+ "failed": [],
+ "bad": [],
+ "renamed": [
+  [
+   {
+    "qid": "NBU26320",
+    "option1": "Primary lymphoid organ",
+    "option2": "Large bean-shaped organ",
+    "option3": "Spongy tissue that is also the site of production of thrombocytes",
+    "option4": "Alone constitutes about 50 per cent of the total lymphoid tissue",
+    "correct_option": "Large bean-shaped organ"
+   }
+  ],
+  [
+   {
+    "qid": "NBU26329",
+    "option1": "Nicotine directly reduces muscle ATP production",
+    "option2": "Carbon monoxide from smoking reduces concentration of haembound oxygen",
+    "option3": "Carbon monoxide from smoking exhibits lesser affinity with Hb than that of oxygen",
+    "option4": "Carbon monoxide binds with haemoglobin to form carbamino-hemoglobin irreversibly",
+    "correct_option": "Carbon monoxide from smoking reduces concentration of haembound oxygen"
+   }
+  ]
+ ],
+ "left": [
+  840,
+  0
+ ]
+}
