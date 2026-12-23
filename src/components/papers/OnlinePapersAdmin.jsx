@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle } from 'lucide-react'
+import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle, Eye } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { ACTIVE_SUBJECTS, unitsFor, levelsFor, courseUnitId, fromCourseUnitId } from '../../lib/subjects'
 import { levelBadge } from '../../lib/constants'
@@ -11,6 +11,7 @@ import {
   bySubject, shuffle, maxMarks, isSetupMissing,
 } from '../../lib/onlinePapers'
 import MathText from '../shared/MathText'
+import PaperReview from './PaperReview'
 
 const BLANK = { title: '', duration_min: 60, medium: 'en', class_filter: '', target_year: '', mode: 'same' }
 const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', count: 10 })
@@ -221,6 +222,7 @@ export default function OnlinePapersAdmin() {
   const [error, setError] = useState(null)
   const [adding, setAdding] = useState(false)
   const [openId, setOpenId] = useState(null)
+  const [reviewing, setReviewing] = useState(null)
   const [pdfBusy, setPdfBusy] = useState(null)
   const [students, setStudents] = useState({})
   const [counts, setCounts] = useState({})
@@ -279,6 +281,7 @@ export default function OnlinePapersAdmin() {
         {!adding && <button className="btn btn-primary btn-sm" onClick={() => setAdding(true)}><Plus size={15} /> New online paper</button>}
       </div>
       {adding && <PaperForm onCancel={() => setAdding(false)} onSaved={() => { setAdding(false); load() }} />}
+      {reviewing && <PaperReview paper={reviewing} onClose={() => setReviewing(null)} onSaved={() => { setReviewing(null); load() }} />}
 
       {!papers ? <div className="op-muted">Loading…</div> : papers.length === 0 && !adding ? (
         <div className="empty-state">No online papers yet. Click "New online paper" to make one.</div>
@@ -301,6 +304,8 @@ export default function OnlinePapersAdmin() {
                     <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)} × {s.count}</span>)}</div>
                   </div>
                   <div className="op-row-actions">
+                    <button className="btn btn-outline btn-sm" disabled={p.mode !== 'same'} onClick={() => setReviewing(p)}
+                      title={p.mode === 'same' ? 'See all questions, add by Q ID or delete' : 'Each student gets different questions, so there is no fixed list to review'}><Eye size={14} /> Review paper</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, false)}><FileDown size={14} /> {pdfBusy === `${p.id}false` ? 'Making…' : 'PDF'}</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, true)}><FileDown size={14} /> {pdfBusy === `${p.id}true` ? 'Making…' : 'PDF + Key'}</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => setOpenId(open ? null : p.id)}>

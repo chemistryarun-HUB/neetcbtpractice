@@ -1090,6 +1090,31 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
 .op-row-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
 .op-row-actions .btn { display: inline-flex; align-items: center; gap: 0.3rem; }
 .op-results { padding: 0.75rem 1.25rem 1rem; border-top: 1px solid var(--gray-100); background: var(--gray-50); }
+/* Review of an online paper: header, add-by-Q-ID bar, scrolling question list */
+.opr-header .ar-title > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.opr-count { font-size: 0.8125rem; white-space: nowrap; }
+.opr-save { background: #fff; color: var(--primary); }
+.opr-close { background: transparent; color: #fff; padding: 0.3rem; }
+.opr-tools { background: #fff; border-bottom: 1px solid var(--gray-200); padding: 0.6rem 1rem; display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; align-items: center; flex-shrink: 0; }
+.opr-add { display: flex; gap: 0.5rem; align-items: center; flex: 1 1 340px; max-width: 620px; }
+.opr-add label, .opr-time { font-size: 0.8125rem; font-weight: 600; white-space: nowrap; }
+.opr-add .form-control { flex: 1; min-width: 0; padding: 0.4rem 0.6rem; }
+.opr-add .btn { display: inline-flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
+.opr-time { display: inline-flex; align-items: center; gap: 0.5rem; }
+.opr-time .form-control { width: 76px; padding: 0.4rem 0.5rem; }
+.opr-problems { flex-basis: 100%; margin: 0; padding: 0; list-style: none; color: var(--red); font-size: 0.8125rem; max-height: 90px; overflow-y: auto; }
+.opr-jump { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 0.3rem; max-height: 76px; overflow-y: auto; }
+.opr-jump .ar-chip { background: #fff; border-color: var(--gray-300); color: var(--gray-600); }
+.opr-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.opr-card { padding: 0.9rem 1.25rem 1.1rem; }
+.opr-card header { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem 0.6rem; margin-bottom: 0.6rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--gray-100); }
+.opr-card header code { font-size: 0.75rem; color: var(--primary); }
+.opr-del { margin-left: auto; color: var(--red); display: inline-flex; align-items: center; gap: 0.3rem; }
+.opr-note { text-align: center; margin: 0.5rem 0 0; }
+@media (max-width: 640px) {
+  .opr-add label, .opr-count { display: none; }
+  .opr-tools { padding: 0.5rem; }
+}
 .op-student-list { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
 .op-student-card { text-align: left; padding: 1rem 1.25rem; border: 1px solid var(--gray-200); cursor: pointer; font: inherit; width: 100%; }
 .op-student-top { display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: baseline; margin-bottom: 0.6rem; }
