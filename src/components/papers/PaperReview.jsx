@@ -13,15 +13,13 @@ import QuestionReviewer from '../shared/QuestionReviewer'
  * full-screen reviewer (one question at a time, Admin / Student view, Edit)
  * with a bar to add questions by Q ID and a Delete button for each question.
  *
- * Which questions are in the paper, and its time, are written on "Save
- * paper". Delete only takes a question out of this paper. Edit is the
+ * Which questions are in the paper is written on "Save paper". Delete only takes a question out of this paper. Edit is the
  * question bank's edit form, so it saves to the question itself straight away.
  */
 export default function PaperReview({ paper, onClose, onSaved }) {
   const [saved, setSaved] = useState([])         // question ids as stored
   const [questions, setQuestions] = useState(null)
   const [index, setIndex] = useState(0)
-  const [minutes, setMinutes] = useState(paper.duration_min)
   const [qidText, setQidText] = useState('')
   const [problems, setProblems] = useState([])
   const [busy, setBusy] = useState(false)
@@ -37,9 +35,7 @@ export default function PaperReview({ paper, onClose, onSaved }) {
     return () => { cancelled = true }
   }, [paper.id])
 
-  const dirty = useMemo(() => !!questions && (
-    Number(minutes) !== paper.duration_min || questions.map(q => q.id).join() !== saved.join()
-  ), [questions, saved, minutes, paper.duration_min])
+  const dirty = useMemo(() => !!questions && questions.map(q => q.id).join() !== saved.join(), [questions, saved])
 
   async function add(e) {
     e.preventDefault()
@@ -67,12 +63,10 @@ export default function PaperReview({ paper, onClose, onSaved }) {
   }
 
   async function save() {
-    const mins = Number(minutes)
     if (!questions.length) { toast.error('A paper needs at least one question'); return }
-    if (!Number.isInteger(mins) || mins < 1) { toast.error('Enter the time in whole minutes'); return }
     setBusy(true)
     const { error } = await supabase.from('online_papers').update({
-      question_ids: questions.map(q => q.id), sources: recountSources(paper.sources, questions), duration_min: mins,
+      question_ids: questions.map(q => q.id), sources: recountSources(paper.sources, questions),
     }).eq('id', paper.id)
     setBusy(false)
     if (error) { toast.error(error.message); return }
@@ -94,9 +88,6 @@ export default function PaperReview({ paper, onClose, onSaved }) {
           onChange={e => { setQidText(e.target.value); setProblems([]) }} />
         <button className="btn btn-outline btn-sm" disabled={busy || !questions}><Plus size={14} /> Add</button>
       </form>
-      <label className="opr-time">Time (min)
-        <input className="form-control" type="number" min="1" value={minutes} onChange={e => setMinutes(e.target.value)} />
-      </label>
       <button className="btn btn-primary btn-sm" disabled={!dirty || busy} onClick={save}>{busy ? 'Working…' : 'Save paper'}</button>
       {problems.length > 0 && (
         <ul className="opr-problems" role="alert">{problems.map(p => <li key={p.qid}><strong>{p.qid}</strong>: {p.reason}</li>)}</ul>

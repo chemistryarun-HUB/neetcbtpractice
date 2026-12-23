@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { ChevronLeft, ChevronRight, Clock, FileText } from 'lucide-react'
+import { ChevronLeft, ChevronRight, FileText } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
 import { neetT } from '../../lib/neetI18n'
@@ -15,11 +15,13 @@ import TestLegend from '../../components/shared/TestLegend'
 import RetestResult from '../../components/mistakes/RetestResult'
 
 const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`
+const secondsSince = iso => Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000))
 
 /**
- * One online practice paper for a student: the start screen, the timed test
+ * One online practice paper for a student: the start screen, the test
  * (resumable on any device, answers saved as they go) and, once submitted,
- * the result with a full answer review.
+ * the result with a full answer review. As in a level test, the clock counts
+ * up from the start and there is no time limit.
  */
 export default function OnlinePaperPage() {
   const { paperId } = useParams()
@@ -33,7 +35,7 @@ export default function OnlinePaperPage() {
   const [questions, setQuestions] = useState([])   // with .shuffledOptions, in this student's order
   const [answers, setAnswers] = useState({})
   const [idx, setIdx] = useState(0)
-  const [left, setLeft] = useState(null)           // seconds remaining
+  const [elapsed, setElapsed] = useState(0)        // seconds since the paper was started
   const [phase, setPhase] = useState('loading')    // loading | intro | test | result
   const [busy, setBusy] = useState(false)
   const [showConfirm, setShowConfirm] = useState(false)
@@ -77,8 +79,6 @@ export default function OnlinePaperPage() {
     setAnswers(att.answers?.responses || {})
     setAttempt(att)
     if (att.submitted) { setPhase('result'); return }
-    const remaining = (p.duration_min || 60) * 60 - Math.floor((Date.now() - new Date(att.started_at).getTime()) / 1000)
-    setLeft(Math.max(0, remaining))
     setPhase('test')
   }
 
@@ -131,14 +131,14 @@ export default function OnlinePaperPage() {
     setShowConfirm(false)
     try {
       const g = gradePaper(questions, answers)
-      const timeTaken = Math.floor((Date.now() - new Date(attempt.started_at).getTime()) / 1000)
+      const timeTaken = secondsSince(attempt.started_at)
       const patch = {
         answers: {
           responses: answers, option_order: attempt.answers?.option_order || {},
           correct_ids: g.correct_ids, wrong_ids: g.wrong_ids, skipped_ids: g.skipped_ids,
         },
         score: g.score, correct_count: g.correct_count, wrong_count: g.wrong_count, skipped_count: g.skipped_count,
-        time_taken: Math.min(timeTaken, (paper.duration_min || 60) * 60),
+        time_taken: timeTaken,
         submitted: true, submitted_at: new Date().toISOString(),
       }
       const { error } = await supabase.from('online_paper_attempts').update(patch).eq('id', attempt.id)
@@ -153,13 +153,14 @@ export default function OnlinePaperPage() {
     }
   }, [attempt, questions, answers, paper])
 
-  // Countdown; at 0 the paper submits itself.
+  // Read off the clock, not counted, so a sleeping tab or a resumed paper stays right.
   useEffect(() => {
-    if (phase !== 'test' || left == null) return
-    if (left <= 0) { submit(); return }
-    const id = setTimeout(() => setLeft(s => s - 1), 1000)
-    return () => clearTimeout(id)
-  }, [phase, left, submit])
+    if (phase !== 'test' || !attempt) return
+    const tick = () => setElapsed(secondsSince(attempt.started_at))
+    tick()
+    const id = setInterval(tick, 1000)
+    return () => clearInterval(id)
+  }, [phase, attempt?.started_at])
 
   useEffect(() => {
     if (contentRef.current) contentRef.current.scrollTop = 0
@@ -196,11 +197,10 @@ export default function OnlinePaperPage() {
             <div className="op-intro-facts">
               <span><strong>{n}</strong> questions</span>
               <span><strong>{maxMarks(n)}</strong> marks</span>
-              <span><strong>{paper.duration_min}</strong> minutes</span>
             </div>
             <ul className="op-intro-rules">
               <li>{t.marking}</li>
-              <li>The timer starts when you press Start and keeps running even if you close the page. The paper submits itself when time is up.</li>
+              <li>The timer starts when you press Start and shows the time you have taken. There is no time limit.</li>
               <li>You can take this paper once.</li>
             </ul>
             <div className="op-intro-actions">
@@ -238,7 +238,7 @@ export default function OnlinePaperPage() {
       <div className="ar-header">
         <div className="ar-title"><span>{paper.title}</span></div>
         <div className="ar-stats tp-progress"><span><small>{t.answered}</small> {answered}<em>/{questions.length}</em></span></div>
-        <div className={`stopwatch tp-timer${left <= 300 ? ' op-low' : ''}`}><Clock size={14} /> {clock(Math.max(0, left || 0))}</div>
+        <div className="stopwatch tp-timer">⏱ {clock(elapsed)}</div>
       </div>
 
       {sections.length > 1 && (

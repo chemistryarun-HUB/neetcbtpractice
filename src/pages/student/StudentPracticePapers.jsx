@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { LogOut, ArrowLeft, CheckCircle2, PlayCircle, Clock } from 'lucide-react'
+import { LogOut, ArrowLeft, CheckCircle2, PlayCircle } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
 import AnswerGrid from '../../components/shared/AnswerGrid'
@@ -233,12 +233,12 @@ export default function StudentPracticePapers() {
                 <button key={p.id} className="card perf-clickable-card op-student-card" onClick={() => navigate(`/student/paper/${p.id}`)}>
                   <div className="op-student-top">
                     <strong>{p.title}</strong>
-                    <span className="op-student-meta"><Clock size={13} /> {p.duration_min} min · {n} Qs · {maxMarks(n)} marks</span>
+                    <span className="op-student-meta">{n} Qs · {maxMarks(n)} marks</span>
                   </div>
                   {a?.submitted ? (
                     <div className="op-status done"><CheckCircle2 size={16} /> Scored {a.score} / {maxMarks(n)}, tap to review answers</div>
                   ) : a ? (
-                    <div className="op-status going"><PlayCircle size={16} /> Started, tap to continue (the timer is running)</div>
+                    <div className="op-status going"><PlayCircle size={16} /> Started, tap to continue</div>
                   ) : (
                     <div className="op-status new"><PlayCircle size={16} /> New paper, tap to start</div>
                   )}

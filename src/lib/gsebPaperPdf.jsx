@@ -76,13 +76,13 @@ function shrinkMath(root) {
   })
 }
 
-function Head({ board = 'GSEB · Std 12 Science · Board Paper', title, sub, time, marks, note }) {
+function Head({ board = 'GSEB · Std 12 Science · Board Paper', title, sub, time, count, marks, note }) {
   return (
     <div className="pp-head">
       <div className="pp-board">{board}</div>
       <div className="pp-title">{title}</div>
       {sub && <div className="pp-sub">{sub}</div>}
-      <div className="pp-meta"><span>Time: {time}</span><span>Total Marks: {marks}</span></div>
+      <div className="pp-meta"><span>{time ? `Time: ${time}` : `Questions: ${count}`}</span><span>Total Marks: {marks}</span></div>
       {note && <div className="pp-note">{note}</div>}
     </div>
   )
@@ -479,7 +479,7 @@ export async function downloadGsebCustomPdf({ subject, board = 'gseb', title, mi
  * A NEET practice paper (online paper) as a PDF: one head, then a section per
  * subject (Physics, Chemistry, Biology), numbered straight through.
  */
-export async function downloadPracticePaperPdf({ title, sub, minutes, questions, withKey = false, onProgress }) {
+export async function downloadPracticePaperPdf({ title, sub, questions, withKey = false, onProgress }) {
   const subjects = [...new Set(questions.map(q => q.subject))]
   let n = 0
   const sheet = {
@@ -487,8 +487,8 @@ export async function downloadPracticePaperPdf({ title, sub, minutes, questions,
     keySub: title,
     parts: [{
       head: { board: 'Practice Paper', title: String(title || 'Practice Paper').toUpperCase(), sub,
-        time: hours(minutes || 60), marks: questions.length * 4,
-        note: `${questions.length} questions. +4 for a correct answer, −1 for a wrong one, 0 if left blank.` },
+        count: questions.length, marks: questions.length * 4,
+        note: '+4 for a correct answer, −1 for a wrong one, 0 if left blank.' },
       groups: subjects.map(subject => ({
         mcq: true, title: subjects.length > 1 ? subject.toUpperCase() : null,
         items: questions.filter(q => q.subject === subject).map(q => ({ q, no: ++n })),

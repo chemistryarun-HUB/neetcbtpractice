@@ -13,7 +13,7 @@ import {
 import MathText from '../shared/MathText'
 import PaperReview from './PaperReview'
 
-const BLANK = { title: '', duration_min: 60, medium: 'en', class_filter: '', target_year: '', mode: 'same' }
+const BLANK = { title: '', medium: 'en', class_filter: '', target_year: '', mode: 'same' }
 const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', count: 10 })
 const srcOf = s => ({ subject: s.subject, unit_id: courseUnitId(s.subject, s.unit), level: s.level === '' ? null : Number(s.level), count: Number(s.count) || 0 })
 
@@ -90,7 +90,7 @@ function PaperForm({ onSaved, onCancel }) {
     if (form.mode === 'same' && !picked?.length) { toast.error('Click "Pick questions" first'); return }
     setBusy(true)
     const row = {
-      title: form.title.trim(), mode: form.mode, duration_min: Number(form.duration_min) || 60, medium: form.medium,
+      title: form.title.trim(), mode: form.mode, medium: form.medium,
       class_filter: form.class_filter || null, target_year: form.target_year || null,
       sources: sources.map(srcOf), question_ids: form.mode === 'same' ? picked.map(q => q.id) : [],
       is_published: false,
@@ -108,10 +108,6 @@ function PaperForm({ onSaved, onCancel }) {
         <div className="form-group op-wide">
           <label>Paper name *</label>
           <input className="form-control" placeholder="e.g. Weekly Test 5 · Equilibrium" value={form.title} onChange={e => set({ title: e.target.value })} />
-        </div>
-        <div className="form-group">
-          <label>Time (minutes)</label>
-          <input className="form-control" type="number" min="5" value={form.duration_min} onChange={e => set({ duration_min: e.target.value })} />
         </div>
         <div className="form-group">
           <label>Medium</label>
@@ -263,7 +259,7 @@ export default function OnlinePapersAdmin() {
         ? await fetchQuestionsByIds(p.question_ids)
         : (await drawQuestions(p.sources, p.medium)).questions, p.sources)
       await downloadPracticePaperPdf({
-        title: p.title, minutes: p.duration_min, questions, withKey,
+        title: p.title, questions, withKey,
         sub: p.mode === 'random' ? 'Sample set (each student gets different questions)' : audience(p),
       })
     } catch (err) { toast.error(err.message) } finally { setPdfBusy(null) }
@@ -299,7 +295,7 @@ export default function OnlinePapersAdmin() {
                       <span className={`badge ${p.is_published ? 'badge-easy' : 'badge-locked'}`}>{p.is_published ? 'Published' : 'Draft'}</span>
                     </div>
                     <div className="op-muted">
-                      {n} Qs · {maxMarks(n)} marks · {p.duration_min} min · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
+                      {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
                     </div>
                     <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)} × {s.count}</span>)}</div>
                   </div>
