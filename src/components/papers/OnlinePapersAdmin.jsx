@@ -7,53 +7,99 @@ import { levelBadge } from '../../lib/constants'
 import { MEDIUMS, mediumLabel } from '../../lib/neetI18n'
 import { CLASSES, targetYears } from '../../lib/students'
 import {
-  PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, drawQuestions, fetchQuestionsByIds,
+  PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, fetchUnitStock, sourceFits, drawQuestions, fetchQuestionsByIds,
   bySubject, shuffle, maxMarks, isSetupMissing,
 } from '../../lib/onlinePapers'
+import { DIFFICULTIES, byGroupOrder } from '../../lib/sources'
 import MathText from '../shared/MathText'
 import PaperReview from './PaperReview'
 
 const BLANK = { title: '', medium: 'en', class_filter: '', target_year: '', mode: 'same' }
-const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', count: 10 })
-const srcOf = s => ({ subject: s.subject, unit_id: courseUnitId(s.subject, s.unit), level: s.level === '' ? null : Number(s.level), count: Number(s.count) || 0 })
+const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', groups: [], byDifficulty: false, count: 10, mix: { Easy: 3, Medium: 5, Hard: 2 } })
+const countOf = s => (s.byDifficulty ? DIFFICULTIES.reduce((t, d) => t + (Number(s.mix[d]) || 0), 0) : Number(s.count) || 0)
+const srcOf = s => ({
+  subject: s.subject, unit_id: courseUnitId(s.subject, s.unit), level: s.level === '' ? null : Number(s.level), count: countOf(s),
+  ...(s.groups.length && { sources: s.groups }),
+  ...(s.byDifficulty && { mix: Object.fromEntries(DIFFICULTIES.map(d => [d, Number(s.mix[d]) || 0])) }),
+})
 
 function audience(p) {
   return [mediumLabel(p.medium), p.class_filter, p.target_year && `Target ${p.target_year}`].filter(Boolean).join(' · ')
 }
 
-// One "where the questions come from" row: subject, unit, level (or CCT), how many.
+// One "where the questions come from" block: subject, unit, level (or CCT), then
+// which sources, then how many questions (in all, or of each difficulty).
 function SourceRow({ src, medium, onChange, onRemove }) {
-  const [available, setAvailable] = useState(null)
+  const [stock, setStock] = useState(null)
   const units = unitsFor(src.subject)
   const levels = levelsFor(src.subject, src.unit)
   // A unit's own CCT level is a pool of the whole unit, so it is offered once, as "whole unit".
   const cct = levels.length > 1 ? levels[levels.length - 1].id : null
   const choosable = levels.filter(l => l.id !== cct)
+  const set = patch => onChange({ ...src, ...patch })
 
   useEffect(() => {
     let cancelled = false
-    setAvailable(null)
-    fetchSourcePool(srcOf(src), medium).then(qs => { if (!cancelled) setAvailable(qs.length) }).catch(() => {})
+    setStock(null)
+    fetchUnitStock(src.subject, src.unit, medium).then(list => { if (!cancelled) setStock(list) }).catch(err => { if (!cancelled) toast.error(err.message) })
     return () => { cancelled = true }
-  }, [src.subject, src.unit, src.level, medium])
+  }, [src.subject, src.unit, medium])
+
+  const inLevel = (stock || []).filter(q => src.level === '' || q.level === Number(src.level))
+  const groups = [...new Set([...inLevel.map(q => q.group), ...src.groups])].sort(byGroupOrder)
+  const pool = inLevel.filter(q => !src.groups.length || src.groups.includes(q.group))
+  const has = d => pool.filter(q => q.difficulty === d).length
+  const toggleGroup = g => set({ groups: src.groups.includes(g) ? src.groups.filter(x => x !== g) : [...src.groups, g] })
+  const short = (n, available) => (stock && Number(n) > available ? ' short' : '')
 
   return (
     <div className="op-src">
-      <select className="form-control" value={src.subject} onChange={e => onChange({ ...src, subject: e.target.value, unit: 1, level: '' })}>
-        {ACTIVE_SUBJECTS.map(s => <option key={s}>{s}</option>)}
-      </select>
-      <select className="form-control op-src-unit" value={src.unit} onChange={e => onChange({ ...src, unit: Number(e.target.value), level: '' })}>
-        {units.map(u => <option key={u.id} value={u.id}>Unit {u.id} · {u.name}</option>)}
-      </select>
-      <select className="form-control" value={src.level} onChange={e => onChange({ ...src, level: e.target.value })}>
-        <option value="">CCT (whole unit)</option>
-        {choosable.map(l => <option key={l.id} value={l.id}>{levelBadge(courseUnitId(src.subject, src.unit), l.id, { subject: src.subject })}{l.name ? ` · ${l.name}` : ''}</option>)}
-      </select>
-      <input className="form-control op-src-count" type="number" min="1" value={src.count} onChange={e => onChange({ ...src, count: e.target.value })} aria-label="Number of questions" />
-      <span className={`op-src-avail${available != null && available < Number(src.count) ? ' short' : ''}`}>
-        {available == null ? '…' : `${available} in bank`}
-      </span>
-      <button type="button" className="btn btn-ghost btn-sm" onClick={onRemove} aria-label="Remove row"><X size={14} /></button>
+      <div className="op-src-where">
+        <select className="form-control" aria-label="Subject" value={src.subject} onChange={e => set({ subject: e.target.value, unit: 1, level: '', groups: [] })}>
+          {ACTIVE_SUBJECTS.map(s => <option key={s}>{s}</option>)}
+        </select>
+        <select className="form-control op-src-unit" aria-label="Unit" value={src.unit} onChange={e => set({ unit: Number(e.target.value), level: '', groups: [] })}>
+          {units.map(u => <option key={u.id} value={u.id}>Unit {u.id} · {u.name}</option>)}
+        </select>
+        <select className="form-control" aria-label="Level" value={src.level} onChange={e => set({ level: e.target.value })}>
+          <option value="">CCT (whole unit)</option>
+          {choosable.map(l => <option key={l.id} value={l.id}>{levelBadge(courseUnitId(src.subject, src.unit), l.id, { subject: src.subject })}{l.name ? ` · ${l.name}` : ''}</option>)}
+        </select>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onRemove} aria-label="Remove"><X size={14} /></button>
+      </div>
+
+      <div className="op-src-line">
+        <span className="op-src-name">Source</span>
+        {!stock ? <span className="op-muted">Loading…</span> : (
+          <div className="op-chips">
+            <button type="button" className={`op-chip${src.groups.length ? '' : ' on'}`} aria-pressed={!src.groups.length} onClick={() => set({ groups: [] })}>All sources <small>{inLevel.length}</small></button>
+            {groups.map(g => (
+              <button key={g} type="button" className={`op-chip${src.groups.includes(g) ? ' on' : ''}`} aria-pressed={src.groups.includes(g)} onClick={() => toggleGroup(g)}>
+                {g} <small>{inLevel.filter(q => q.group === g).length}</small>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="op-src-line">
+        <span className="op-src-name">Difficulty</span>
+        <div className="op-seg" role="group" aria-label="Difficulty">
+          <button type="button" className={src.byDifficulty ? '' : 'on'} aria-pressed={!src.byDifficulty} onClick={() => set({ byDifficulty: false })}>Any</button>
+          <button type="button" className={src.byDifficulty ? 'on' : ''} aria-pressed={src.byDifficulty} onClick={() => set({ byDifficulty: true })}>Choose</button>
+        </div>
+        {src.byDifficulty ? DIFFICULTIES.map(d => (
+          <label key={d} className={`op-count ${d.toLowerCase()}${short(src.mix[d], has(d))}`}>
+            {d} <input className="form-control" type="number" min="0" value={src.mix[d]} onChange={e => set({ mix: { ...src.mix, [d]: e.target.value } })} />
+            <small>of {stock ? has(d) : '…'}</small>
+          </label>
+        )) : (
+          <label className={`op-count${short(src.count, pool.length)}`}>
+            Questions <input className="form-control" type="number" min="1" value={src.count} onChange={e => set({ count: e.target.value })} />
+            <small>of {stock ? pool.length : '…'}</small>
+          </label>
+        )}
+      </div>
     </div>
   )
 }
@@ -64,22 +110,23 @@ function PaperForm({ onSaved, onCancel }) {
   const [picked, setPicked] = useState(null)   // 'same' mode: the questions drawn so far
   const [busy, setBusy] = useState(false)
   const set = patch => setForm(f => ({ ...f, ...patch }))
-  const total = sources.reduce((t, s) => t + (Number(s.count) || 0), 0)
+  const total = sources.reduce((t, s) => t + countOf(s), 0)
 
   async function draw() {
     setBusy(true)
     try {
       const { questions, short } = await drawQuestions(sources.map(srcOf), form.medium)
-      short.forEach(s => toast.error(`${sourceLabel(s.src)}: only ${s.got} of ${s.wanted} questions in the bank`, { duration: 6000 }))
+      short.forEach(s => toast.error(`${sourceLabel(s.src)}: only ${s.got} of ${s.wanted} ${s.difficulty ? `${s.difficulty} ` : ''}questions in the bank`, { duration: 6000 }))
       setPicked(bySubject(questions, sources.map(srcOf)))
     } catch (err) { toast.error(err.message) } finally { setBusy(false) }
   }
 
-  // Swaps one question for another unused one from the same unit (and level).
+  // Swaps one question for another unused one from the same block (and, where
+  // difficulty was chosen, of the same difficulty).
   async function replace(q) {
-    const src = sources.map(srcOf).find(s => fromCourseUnitId(s.unit_id).subject === q.subject && q.unit?.startsWith(`Unit ${fromCourseUnitId(s.unit_id).unit} -`) && (s.level == null || s.level === q.level))
+    const src = sources.map(srcOf).find(s => sourceFits(s, q))
     if (!src) return
-    const pool = shuffle((await fetchSourcePool(src, form.medium)).filter(x => !picked.some(p => p.id === x.id)))
+    const pool = shuffle((await fetchSourcePool(src, form.medium)).filter(x => !picked.some(p => p.id === x.id) && (!src.mix || x.difficulty_level === q.difficulty_level)))
     if (!pool.length) { toast.error('No other question left in this pool'); return }
     setPicked(list => list.map(x => (x.id === q.id ? pool[0] : x)))
   }
@@ -149,7 +196,7 @@ function PaperForm({ onSaved, onCancel }) {
           onChange={next => { setSources(list => list.map((x, j) => (j === i ? next : x))); setPicked(null) }}
           onRemove={() => { setSources(list => list.filter((_, j) => j !== i)); setPicked(null) }} />
       ))}
-      <button type="button" className="btn btn-ghost btn-sm op-add" onClick={() => setSources(l => [...l, blankSource()])}><Plus size={14} /> Add row</button>
+      <button type="button" className="btn btn-ghost btn-sm op-add" onClick={() => setSources(l => [...l, blankSource()])}><Plus size={14} /> Add another chapter</button>
 
       {form.mode === 'same' && (
         <div className="op-picked">
@@ -161,7 +208,7 @@ function PaperForm({ onSaved, onCancel }) {
               {picked.map(q => (
                 <li key={q.id}>
                   <code>{q.qid}</code>
-                  <span className="op-q-meta">{q.subject} · {levelBadge(courseUnitId(q.subject, Number(/^Unit (\d+)/.exec(q.unit || '')?.[1])), q.level, { subject: q.subject })}</span>
+                  <span className="op-q-meta">{q.subject} · {levelBadge(courseUnitId(q.subject, Number(/^Unit (\d+)/.exec(q.unit || '')?.[1])), q.level, { subject: q.subject })} · {q.difficulty_level}</span>
                   <span className="op-q-stem"><MathText text={String(q.question || '').replace(/\s+/g, ' ').slice(0, 140)} /></span>
                   <button type="button" className="btn btn-ghost btn-sm" title="Replace with another question" onClick={() => replace(q)}><RefreshCw size={13} /></button>
                   <button type="button" className="btn btn-ghost btn-sm" title="Remove" onClick={() => setPicked(l => l.filter(x => x.id !== q.id))}><X size={13} /></button>
@@ -297,7 +344,7 @@ export default function OnlinePapersAdmin() {
                     <div className="op-muted">
                       {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
                     </div>
-                    <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)} × {s.count}</span>)}</div>
+                    <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)}{s.mix ? '' : ` × ${s.count}`}</span>)}</div>
                   </div>
                   <div className="op-row-actions">
                     <button className="btn btn-outline btn-sm" disabled={p.mode !== 'same'} onClick={() => setReviewing(p)}
