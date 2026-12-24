@@ -1,0 +1,26 @@
+[
+ {
+  "qid": "NBU03530",
+  "subject": "Biology",
+  "unit": "Unit 3 - Plant Kingdom",
+  "level": 1,
+  "topic": "Complete Chapter Test",
+  "difficulty_level": "Medium",
+  "question_tag": "",
+  "source": "Aakash Momentum A-R Q.14",
+  "question_type": "Assertion Reason",
+  "mtc_label_a": "num",
+  "mtc_label_b": "lower_pu",
+  "is_published": false,
+  "shuffle_options": true,
+  "medium": "en",
+  "is_active": true,
+  "question": "Assertion (A): Liverworts can spread to a new locality through fragmentation.\nReason (R): Gemmae are helpful in propagating liverworts in different localities.",
+  "option1": "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+  "option2": "Both (A) and (R) are true but (R) is not the correct explanation of (A).",
+  "option3": "(A) is true but (R) is false.",
+  "option4": "Both (A) and (R) are false.",
+  "correct_option": "Both (A) and (R) are true but (R) is not the correct explanation of (A).",
+  "_key": 2
+ }
+]
