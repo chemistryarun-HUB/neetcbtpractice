@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle, Eye } from 'lucide-react'
+import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle, Eye, Share2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { ACTIVE_SUBJECTS, unitsFor, levelsFor, courseUnitId, fromCourseUnitId } from '../../lib/subjects'
 import { levelBadge } from '../../lib/constants'
@@ -8,11 +8,12 @@ import { MEDIUMS, mediumLabel } from '../../lib/neetI18n'
 import { CLASSES, targetYears } from '../../lib/students'
 import {
   PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, fetchUnitStock, sourceFits, drawQuestions, fetchQuestionsByIds,
-  bySubject, shuffle, maxMarks, isSetupMissing,
+  bySubject, shuffle, maxMarks, isSetupMissing, LINK_ONLY,
 } from '../../lib/onlinePapers'
 import { DIFFICULTIES, GROUP_NOTES, byGroupOrder } from '../../lib/sources'
 import MathText from '../shared/MathText'
 import PaperReview from './PaperReview'
+import SharePaper from './SharePaper'
 
 const BLANK = { title: '', medium: 'en', class_filter: '', target_year: '', mode: 'same' }
 const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', groups: [], byDifficulty: false, count: 10, mix: { Easy: 3, Medium: 5, Hard: 2 } })
@@ -24,7 +25,7 @@ const srcOf = s => ({
 })
 
 function audience(p) {
-  return [mediumLabel(p.medium), p.class_filter, p.target_year && `Target ${p.target_year}`].filter(Boolean).join(' · ')
+  return [mediumLabel(p.medium), p.class_filter !== LINK_ONLY && p.class_filter, p.target_year && `Target ${p.target_year}`].filter(Boolean).join(' · ')
 }
 
 // One "where the questions come from" block: subject, unit, level (or CCT), then
@@ -167,6 +168,7 @@ function PaperForm({ onSaved, onCancel }) {
           <select className="form-control" value={form.class_filter} onChange={e => set({ class_filter: e.target.value })}>
             <option value="">All classes</option>
             {CLASSES.map(c => <option key={c}>{c}</option>)}
+            <option value={LINK_ONLY}>Only students with the link</option>
           </select>
         </div>
         <div className="form-group">
@@ -266,6 +268,7 @@ export default function OnlinePapersAdmin() {
   const [adding, setAdding] = useState(false)
   const [openId, setOpenId] = useState(null)
   const [reviewing, setReviewing] = useState(null)
+  const [sharing, setSharing] = useState(null)
   const [pdfBusy, setPdfBusy] = useState(null)
   const [students, setStudents] = useState({})
   const [counts, setCounts] = useState({})
@@ -287,7 +290,7 @@ export default function OnlinePapersAdmin() {
   async function togglePublish(p) {
     const { error: err } = await supabase.from('online_papers').update({ is_published: !p.is_published }).eq('id', p.id)
     if (err) { toast.error(err.message); return }
-    toast.success(p.is_published ? 'Hidden from students' : 'Published: students can see it now')
+    toast.success(p.is_published ? 'Hidden from students' : p.class_filter === LINK_ONLY ? 'Published: now share the link' : 'Published: students can see it now')
     load()
   }
 
@@ -325,6 +328,7 @@ export default function OnlinePapersAdmin() {
       </div>
       {adding && <PaperForm onCancel={() => setAdding(false)} onSaved={() => { setAdding(false); load() }} />}
       {reviewing && <PaperReview paper={reviewing} onClose={() => setReviewing(null)} onSaved={() => { setReviewing(null); load() }} />}
+      {sharing && <SharePaper paper={sharing} onClose={() => setSharing(null)} onChanged={load} />}
 
       {!papers ? <div className="op-muted">Loading…</div> : papers.length === 0 && !adding ? (
         <div className="empty-state">No online papers yet. Click "New online paper" to make one.</div>
@@ -340,6 +344,7 @@ export default function OnlinePapersAdmin() {
                     <div className="op-row-title">
                       <strong>{p.title}</strong>
                       <span className={`badge ${p.is_published ? 'badge-easy' : 'badge-locked'}`}>{p.is_published ? 'Published' : 'Draft'}</span>
+                      {p.class_filter === LINK_ONLY && <span className="badge badge-link">Link only</span>}
                     </div>
                     <div className="op-muted">
                       {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
@@ -349,6 +354,7 @@ export default function OnlinePapersAdmin() {
                   <div className="op-row-actions">
                     <button className="btn btn-outline btn-sm" disabled={p.mode !== 'same'} onClick={() => setReviewing(p)}
                       title={p.mode === 'same' ? 'See all questions, add by Q ID or delete' : 'Each student gets different questions, so there is no fixed list to review'}><Eye size={14} /> Review paper</button>
+                    <button className="btn btn-outline btn-sm" onClick={() => setSharing(p)}><Share2 size={14} /> Share link</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, false)}><FileDown size={14} /> {pdfBusy === `${p.id}false` ? 'Making…' : 'PDF'}</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, true)}><FileDown size={14} /> {pdfBusy === `${p.id}true` ? 'Making…' : 'PDF + Key'}</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => setOpenId(open ? null : p.id)}>

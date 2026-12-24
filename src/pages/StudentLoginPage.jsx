@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate, Navigate } from 'react-router-dom'
+import { useLocation, useNavigate, Navigate } from 'react-router-dom'
 import { startDoubtSession } from '../lib/doubtDesk'
 import { useAuth } from '../hooks/useAuth'
 import { supabase } from '../lib/supabase'
@@ -28,6 +28,7 @@ const TYPE_HINT = {
 export default function StudentLoginPage() {
   const { adminLogin, studentLogin, facultySignIn, role, user } = useAuth()
   const navigate = useNavigate()
+  const testLink = useLocation().state?.testLink
 
   const [form, setForm] = useState({ identifier: '', password: '' })
   const [remember, setRemember] = useState(true)
@@ -36,7 +37,7 @@ export default function StudentLoginPage() {
 
   // A signed-in visitor goes straight on, so Back from a dashboard can never
   // strand anyone on a login form that looks like they were logged out.
-  if (role === 'student') return <Navigate to="/student/dashboard" replace />
+  if (role === 'student') return <Navigate to={testLink || '/student/dashboard'} replace />
   if (role === 'admin') return <Navigate to="/admin" replace />
   if (role === 'faculty') return <Navigate to={user?.must_change_password ? '/faculty/change-password' : '/faculty/dashboard'} replace />
 
@@ -66,7 +67,7 @@ export default function StudentLoginPage() {
         studentLogin(data, remember)
         // Doubt Desk test accounts also get a server-side token (lib/doubtDesk.js).
         if (data.doubt_desk) await startDoubtSession(data.roll_number, form.password, remember)
-        navigate(data.is_first_login ? '/student/change-password' : '/student/dashboard', { replace: true })
+        navigate(data.is_first_login ? '/student/change-password' : testLink || '/student/dashboard', { replace: true, state: { testLink } })
       }
     } catch (err) {
       toast.error(err.message)
@@ -82,6 +83,8 @@ export default function StudentLoginPage() {
           <h1>NEETCBT</h1>
           <p>A Practice Platform for NEET &amp; Board Exam</p>
         </div>
+
+        {testLink && <div className="auth-note">Sign in with your roll number to open your test.</div>}
 
         <form onSubmit={handleSubmit}>
           <div className="form-group">

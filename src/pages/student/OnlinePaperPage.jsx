@@ -7,7 +7,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { neetT } from '../../lib/neetI18n'
 import { orderOptionsForAttempt, orderOptionsForReview } from '../../lib/optionShuffle'
 import {
-  drawQuestions, fetchQuestionsByIds, gradePaper, maxMarks, paperIsFor, paperQuestionCount,
+  drawQuestions, fetchQuestionsByIds, gradePaper, maxMarks, canOpenPaper, paperQuestionCount,
   bySubject, shuffleWithinSubjects, subjectSections,
 } from '../../lib/onlinePapers'
 import QuestionView from '../../components/shared/QuestionView'
@@ -55,8 +55,8 @@ export default function OnlinePaperPage() {
       if (error) throw error
       const student = { ...user, ...(me || {}) }
       setMedium(student.medium || 'en')
-      if (!p || (!att && (!p.is_published || !paperIsFor(p, student)))) {
-        toast.error('This paper is not available.')
+      if (!p || (!att && (!p.is_published || !canOpenPaper(p, student)))) {
+        toast.error(!p ? 'This paper is not available.' : !p.is_published ? 'This test is not open yet. Please ask your teacher.' : 'This test is for another class or medium.')
         navigate('/student/practice-papers')
         return
       }
