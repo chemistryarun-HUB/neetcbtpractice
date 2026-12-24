@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
-import { sourceGroup, splitSource } from '../../src/lib/sources.js'
+import { sourceGroup, splitSource } from './sources.mjs'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
 const dir = 'scripts/chem-upload/dump/'; fs.mkdirSync(dir, { recursive: true }); const o = []; let last = null, n = 0
 for (;;) {
