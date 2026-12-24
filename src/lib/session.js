@@ -23,6 +23,10 @@ const FACULTY_KEY = 'neetcbt_faculty'
 // already ends when the tab does.
 const REMEMBER_DAYS = 30
 
+// Links to one online paper, as sent on WhatsApp (SharePaper.jsx). Login and
+// the first password change carry the path along in the router's state.
+export const isTestLink = path => /^\/student\/paper\/[\w-]+$/.test(path || '')
+
 // `password_hash` is the student's password in plain text despite the column
 // name — login compares it with !== , and the admin types it in directly. It is
 // never read after login (ChangePassword only ever writes a new one), so it is

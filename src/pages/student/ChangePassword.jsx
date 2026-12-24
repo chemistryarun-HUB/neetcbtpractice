@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
 import toast from 'react-hot-toast'
@@ -12,6 +12,7 @@ export default function ChangePassword() {
   const isFaculty = role === 'faculty'
   const firstLogin = isFaculty ? user?.must_change_password : user?.is_first_login
   const navigate = useNavigate()
+  const testLink = useLocation().state?.testLink
   const [form, setForm] = useState({ newPassword: '', confirm: '' })
   const [loading, setLoading] = useState(false)
   const [showPwd, setShowPwd] = useState(false)
@@ -41,7 +42,7 @@ export default function ChangePassword() {
       // Ensure progress row exists
       await supabase.from('student_progress').upsert({ student_id: user.id }, { onConflict: 'student_id' })
 
-      navigate('/student/dashboard')
+      navigate(testLink || '/student/dashboard')
     } catch (err) {
       toast.error(err.message)
     } finally {

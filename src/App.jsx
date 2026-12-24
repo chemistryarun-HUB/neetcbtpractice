@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider, useAuth } from './hooks/useAuth'
+import { isTestLink } from './lib/session'
 
 import LoginPage from './pages/LoginPage'
 import StudentLoginPage from './pages/StudentLoginPage'
@@ -59,7 +60,8 @@ function ProtectedRoute({ children, allowedRoles }) {
   const { role, user, loading } = useAuth()
   const location = useLocation()
   if (loading) return <div className="loading-screen"><div className="spinner" /></div>
-  if (!role || !allowedRoles.includes(role)) return <Navigate to="/" replace />
+  // A test link opened before signing in is remembered, so login leads to that test.
+  if (!role || !allowedRoles.includes(role)) return <Navigate to="/" replace state={isTestLink(location.pathname) ? { testLink: location.pathname } : null} />
   // A faculty member still on the admin-issued password goes nowhere else first.
   if (role === 'faculty' && user?.must_change_password && location.pathname !== '/faculty/change-password') {
     return <Navigate to="/faculty/change-password" replace />

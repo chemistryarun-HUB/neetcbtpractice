@@ -1106,6 +1106,38 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
 .op-row-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
 .op-row-actions .btn { display: inline-flex; align-items: center; gap: 0.3rem; }
 .op-results { padding: 0.75rem 1.25rem 1rem; border-top: 1px solid var(--gray-100); background: var(--gray-50); }
+/* Share an online paper: link, WhatsApp group, student list */
+.badge-link { background: #ede9fe; color: #6d28d9; }
+.auth-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600; }
+.sp-modal { max-width: 640px; }
+.sp-modal .modal-header span { min-width: 0; overflow-wrap: anywhere; }
+.sp-modal .modal-body { display: flex; flex-direction: column; gap: 0.875rem; padding: 1.25rem; }
+.sp-draft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.875rem; }
+.sp-who { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8125rem; font-weight: 600; }
+.sp-who small { font-weight: 500; color: var(--gray-500); }
+.sp-link { display: flex; gap: 0.5rem; }
+.sp-link .form-control { flex: 1; min-width: 0; font-size: 0.8125rem; color: var(--gray-600); }
+.sp-link .btn { flex-shrink: 0; }
+.sp-group { justify-content: center; }
+.sp-group.disabled { opacity: 0.5; pointer-events: none; }
+.sp-title { font-weight: 700; font-size: 0.9375rem; border-top: 1px solid var(--gray-200); padding-top: 0.875rem; }
+.sp-filters { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 0.5rem; }
+.sp-search { position: relative; }
+.sp-search svg { position: absolute; left: 0.7rem; top: 50%; transform: translateY(-50%); color: var(--gray-400); }
+.sp-search .form-control { padding-left: 2rem; }
+.sp-list { list-style: none; margin: 0; padding: 0; max-height: 300px; overflow-y: auto; border: 1px solid var(--gray-200); border-radius: 8px; }
+.sp-list li { display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.75rem; }
+.sp-list li + li { border-top: 1px solid var(--gray-100); }
+.sp-student { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 0.875rem; }
+.sp-student small { color: var(--gray-500); font-size: 0.75rem; }
+.sp-status { font-size: 0.75rem; font-weight: 600; color: var(--gray-500); white-space: nowrap; }
+.sp-status.going { color: #a16207; } .sp-status.done { color: #15803d; }
+.sp-note { margin: 0; }
+@media (max-width: 560px) {
+  .sp-filters { grid-template-columns: 1fr 1fr; }
+  .sp-search { grid-column: 1 / -1; }
+  .sp-list { max-height: none; }
+}
 /* Question Bank > Go Live: source x difficulty grid */
 .gl-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--gray-200); }
 .gl-filters .form-control { width: auto; flex: 0 1 150px; min-width: 110px; }

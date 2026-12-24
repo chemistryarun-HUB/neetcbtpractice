@@ -214,7 +214,17 @@ export function subjectSections(questions) {
   return out
 }
 
-/** Is this paper meant for this student? */
+// class_filter value of a paper that is on nobody's dashboard: students reach it
+// only through the link the admin sends them.
+export const LINK_ONLY = 'Link only'
+
+/** The address that takes a student straight to a paper. */
+export const paperLink = id => `${window.location.origin}${import.meta.env.BASE_URL}student/paper/${id}`
+
+/** May this student take the paper, when they open its link? */
+export const canOpenPaper = (paper, student) => paper.class_filter === LINK_ONLY || paperIsFor(paper, student)
+
+/** Is this paper shown on this student's dashboard? */
 export function paperIsFor(paper, student) {
   if ((paper.medium || 'en') !== (student.medium || 'en')) return false
   if (paper.class_filter && paper.class_filter !== student.class) return false
