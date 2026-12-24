@@ -1,0 +1,16 @@
+{
+ "inserted": [],
+ "failed": [
+  [
+   "NBU03530",
+   "exists"
+  ]
+ ],
+ "bad": [],
+ "renamed": [
+  [
+   "NBU03530",
+   1
+  ]
+ ]
+}
