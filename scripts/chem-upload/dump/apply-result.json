@@ -1,0 +1,272 @@
+{
+ "inserted": [
+  "NCU031279",
+  "NCU15929",
+  "NCU15936",
+  "NPU05908",
+  "NCU15938",
+  "NCU14845",
+  "NCU14850",
+  "NCU14854",
+  "NCU16934",
+  "NCU14860",
+  "NCU14872",
+  "NCU14879",
+  "NCU14881",
+  "NCU23694",
+  "NPU20369",
+  "NPU171093",
+  "NPU191022",
+  "NCU14889",
+  "NCU031306",
+  "NCU031329",
+  "NPU23612",
+  "NPU23613",
+  "NPU30693",
+  "NPU07499",
+  "NPU30707",
+  "NPU15686",
+  "NPU22592",
+  "NCU18923",
+  "NCU23717",
+  "NCU171411"
+ ],
+ "failed": [],
+ "bad": [],
+ "before": [
+  [
+   "NCU031279",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031279_option1_image_1798280255316.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031279_option2_image_1798280255316.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031279_option3_image_1798280255316.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031279_option4_image_1798280255316.png"
+   }
+  ],
+  [
+   "NCU15929",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15929_option1_image_1798282867986.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15929_option2_image_1798282867986.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15929_option3_image_1798282867986.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15929_option4_image_1798282867986.png"
+   }
+  ],
+  [
+   "NCU15936",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15936_question_image_1798282867986.png"
+   }
+  ],
+  [
+   "NPU05908",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu05/NPU05908_question_image_1798282867986.png"
+   }
+  ],
+  [
+   "NCU15938",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15938_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15938_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15938_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu15/NCU15938_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14845",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14845_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14845_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14845_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14845_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14850",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14850_question_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14854",
+   {
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14854_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU16934",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu16/NCU16934_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu16/NCU16934_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu16/NCU16934_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu16/NCU16934_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14860",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14860_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14860_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14860_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14860_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14872",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14872_option1_image_1798285592400.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14872_option2_image_1798285592400.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14872_option3_image_1798285592400.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14872_option4_image_1798285592400.png"
+   }
+  ],
+  [
+   "NCU14879",
+   {
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14879_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14879_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14881",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14881_question_image_1798285271423.png",
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14881_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14881_option2_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU23694",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23694_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23694_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23694_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23694_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NPU20369",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu20/NPU20369_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu20/NPU20369_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu20/NPU20369_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu20/NPU20369_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NPU171093",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu17/NPU171093_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu17/NPU171093_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu17/NPU171093_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu17/NPU171093_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NPU191022",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu19/NPU191022_option1_image_1798285271423.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu19/NPU191022_option2_image_1798285271423.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu19/NPU191022_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu19/NPU191022_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU14889",
+   {
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14889_option3_image_1798285271423.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu14/NCU14889_option4_image_1798285271423.png"
+   }
+  ],
+  [
+   "NCU031306",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031306_option1_image_1798286499416.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031306_option2_image_1798286499416.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031306_option3_image_1798286499416.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031306_option4_image_1798286499416.png"
+   }
+  ],
+  [
+   "NCU031329",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu03/NCU031329_question_image_1798286499416.png"
+   }
+  ],
+  [
+   "NPU23612",
+   {
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu23/NPU23612_option2_image_1798286499416.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu23/NPU23612_option4_image_1798286499416.png"
+   }
+  ],
+  [
+   "NPU23613",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu23/NPU23613_question_image_1798286499416.png"
+   }
+  ],
+  [
+   "NPU30693",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu30/NPU30693_option1_image_1798288810930.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu30/NPU30693_option2_image_1798288810930.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu30/NPU30693_option3_image_1798288810930.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu30/NPU30693_option4_image_1798288810930.png"
+   }
+  ],
+  [
+   "NPU07499",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu07/NPU07499_question_image_1798296978540.png"
+   }
+  ],
+  [
+   "NPU30707",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu30/NPU30707_question_image_1798296978540.png"
+   }
+  ],
+  [
+   "NPU15686",
+   {
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu15/NPU15686_option3_image_1798298451914.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu15/NPU15686_option4_image_1798298451914.png"
+   }
+  ],
+  [
+   "NPU22592",
+   {
+    "question_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/npu22/NPU22592_question_image_1798298451914.png"
+   }
+  ],
+  [
+   "NCU18923",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu18/NCU18923_option1_image_1798298451914.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu18/NCU18923_option2_image_1798298451914.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu18/NCU18923_option3_image_1798298451914.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu18/NCU18923_option4_image_1798298451914.png"
+   }
+  ],
+  [
+   "NCU23717",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23717_option1_image_1798298451914.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23717_option2_image_1798298451914.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23717_option3_image_1798298451914.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu23/NCU23717_option4_image_1798298451914.png"
+   }
+  ],
+  [
+   "NCU171411",
+   {
+    "option1_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu17/NCU171411_option1_image_1798298451914.png",
+    "option2_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu17/NCU171411_option2_image_1798298451914.png",
+    "option3_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu17/NCU171411_option3_image_1798298451914.png",
+    "option4_image": "https://vxoxaiekhxewvkpujuxu.supabase.co/storage/v1/object/public/question-images/ncu17/NCU171411_option4_image_1798298451914.png"
+   }
+  ]
+ ]
+}
