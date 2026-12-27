@@ -1,0 +1,50 @@
+{
+ "inserted": [
+  "NBU25601",
+  "NBU25602",
+  "NCU04908",
+  "NCU05798",
+  "NCU13769",
+  "NPU29355"
+ ],
+ "failed": [],
+ "bad": [],
+ "renamed": [
+  {
+   "qid": "NBU25601",
+   "status": "pending",
+   "old_correct_option": "Jurassic rocks",
+   "new_correct_option": "Cretaceous rocks"
+  },
+  {
+   "qid": "NBU25602",
+   "status": "pending",
+   "old_correct_option": "Holocene",
+   "new_correct_option": "Pleistocene"
+  },
+  {
+   "qid": "NCU04908",
+   "status": "pending",
+   "old_correct_option": "Bond energy of O – H",
+   "new_correct_option": "Zero at all temperatures"
+  },
+  {
+   "qid": "NCU05798",
+   "status": "pending",
+   "old_correct_option": "Critical temperature",
+   "new_correct_option": "Boiling point of the liquid"
+  },
+  {
+   "qid": "NCU13769",
+   "status": "pending",
+   "old_correct_option": "Partition",
+   "new_correct_option": "Adsorption"
+  },
+  {
+   "qid": "NPU29355",
+   "status": "pending",
+   "old_correct_option": "Microwave",
+   "new_correct_option": "Radio wave"
+  }
+ ]
+}
