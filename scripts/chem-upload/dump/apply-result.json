@@ -1,0 +1,9 @@
+{
+ "inserted": [],
+ "failed": [
+  "column questions.explanation does not exist",
+  "column questions.explanation does not exist"
+ ],
+ "bad": [],
+ "list": []
+}
