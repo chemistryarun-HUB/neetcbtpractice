@@ -38,6 +38,7 @@ export default function StudentPracticePapers() {
   const [resultFilter, setResultFilter] = useState(null) // null | 'correct' | 'wrong' | 'skipped'
 
   const navigate = useNavigate()
+  const [me, setMe] = useState({})                // this student's class, year and medium as saved now
   const [online, setOnline] = useState([])        // online papers meant for this student
   const [onlineAttempts, setOnlineAttempts] = useState({})
 
@@ -68,16 +69,17 @@ export default function StudentPracticePapers() {
     // 180-question key) and pointless to pull for every card up front.
     const columns = 'id, name, physics_count, chemistry_count, botany_count, zoology_count, syllabus_physics, syllabus_chemistry, syllabus_botany, syllabus_zoology, is_active, created_at'
     const list = cols => supabase.from('practice_papers').select(cols).eq('is_active', true).order('created_at', { ascending: false })
-    let [papersRes, attemptsRes, { data: me }] = await Promise.all([
+    let [papersRes, attemptsRes, { data: current }] = await Promise.all([
       list(`${columns}, class_filter, target_year, student_ids`),
       supabase.from('practice_paper_attempts').select('*').eq('student_id', user.id),
       supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
     ])
     // Before migration_paper_audience.sql every paper is for everyone.
     if (papersRes.error) papersRes = await list(columns)
+    setMe(current || {})
     if (papersRes.error) { toast.error(papersRes.error.message); setLoading(false); return }
     const byPaper = Object.fromEntries((attemptsRes.data || []).map(a => [a.paper_id, a]))
-    setPapers((papersRes.data || []).filter(p => paperIsFor(p, { ...user, ...(me || {}) }) || byPaper[p.id]))
+    setPapers((papersRes.data || []).filter(p => paperIsFor(p, { ...user, ...current }) || byPaper[p.id]))
     setAttempts(byPaper)
     setLoading(false)
   }
@@ -96,6 +98,13 @@ export default function StudentPracticePapers() {
     // answer_key was intentionally left out of the list query — fetch this
     // one paper's full row now that the student has actually opened it.
     const { data } = await supabase.from('practice_papers').select('*').eq('id', paper.id).single()
+    // The list may be old: the paper can have been hidden, or given to another class, since.
+    if (data && !existing && !(data.is_active && paperIsFor(data, { ...user, ...me }))) {
+      toast.error('This paper is not for you. Please ask your teacher.')
+      setSelected(null)
+      load()
+      return
+    }
     if (data) setSelected(data)
   }
 
