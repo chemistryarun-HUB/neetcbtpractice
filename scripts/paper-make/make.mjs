@@ -4,8 +4,8 @@ import crypto from 'crypto'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
 const dir = 'scripts/paper-make/'
 const cols = 'id,qid,subject,unit,level,medium,is_active,is_published,review_status,difficulty_level,source,question,option1,option2,option3,option4,correct_option,question_image'
-const all = async (pre) => { const o = []; for (let f = 0; ; f += 1000) { const { data, error } = await sb.from('questions').select(cols).like('qid', pre + '%').ilike('source', 'Aakash Module%').range(f, f + 999); if (error) throw error; o.push(...data); if (data.length < 1000) break } return o }
-const rows = [...await all('NCU10'), ...await all('NPU14')]
+const all = async (pre) => { const o = []; for (let f = 0; ; f += 500) { const { data, error } = await sb.from('questions').select(cols).gte('qid', pre[0]).lt('qid', pre[1]).order('qid').range(f, f + 499); if (error) throw error; o.push(...data.filter(r => /^Aakash Module/i.test(r.source || ''))); if (data.length < 500) break } return o }
+const rows = [...await all(['NCU10', 'NCU11']), ...await all(['NPU14', 'NPU15'])]
 const key = crypto.randomBytes(32), iv = crypto.randomBytes(12)
 const c = crypto.createCipheriv('aes-256-gcm', key, iv)
 const enc = Buffer.concat([c.update(JSON.stringify(rows)), c.final()])
