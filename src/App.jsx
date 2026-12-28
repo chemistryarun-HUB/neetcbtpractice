@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from '
 import { Toaster } from 'react-hot-toast'
 import { AuthProvider, useAuth } from './hooks/useAuth'
 import { isTestLink } from './lib/session'
+import { useAppUpdate } from './hooks/useAppUpdate'
 
 import LoginPage from './pages/LoginPage'
 import StudentLoginPage from './pages/StudentLoginPage'
@@ -71,6 +72,7 @@ function ProtectedRoute({ children, allowedRoles }) {
 
 function AppRoutes() {
   const { loading } = useAuth()
+  useAppUpdate()
   if (loading) return <div className="loading-screen"><div className="spinner" /></div>
 
   return (
