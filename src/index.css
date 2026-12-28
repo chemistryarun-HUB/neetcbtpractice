@@ -1107,14 +1107,16 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
 .op-row-actions .btn { display: inline-flex; align-items: center; gap: 0.3rem; }
 .op-results { padding: 0.75rem 1.25rem 1rem; border-top: 1px solid var(--gray-100); background: var(--gray-50); }
 /* Share an online paper: link, WhatsApp group, student list */
-.badge-link { background: #ede9fe; color: #6d28d9; }
+.badge-link { background: #ede9fe; color: #6d28d9; border: 0; font-family: inherit; }
+button.badge-link { cursor: pointer; }
+button.badge-link:hover { background: #ddd6fe; }
 .auth-note { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af; border-radius: 8px; padding: 0.7rem 0.9rem; margin-bottom: 1.25rem; font-size: 0.875rem; font-weight: 600; }
 .sp-modal { max-width: 640px; }
 .sp-modal .modal-header span { min-width: 0; overflow-wrap: anywhere; }
 .sp-modal .modal-body { display: flex; flex-direction: column; gap: 0.875rem; padding: 1.25rem; }
 .sp-draft { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 0.6rem 0.8rem; font-size: 0.875rem; }
-.sp-who { display: flex; flex-direction: column; gap: 0.3rem; font-size: 0.8125rem; font-weight: 600; }
-.sp-who small { font-weight: 500; color: var(--gray-500); }
+.sp-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.5rem; font-size: 0.9375rem; }
+.sp-who small { flex-basis: 100%; font-size: 0.8125rem; color: var(--gray-500); }
 .sp-link { display: flex; gap: 0.5rem; }
 .sp-link .form-control { flex: 1; min-width: 0; font-size: 0.8125rem; color: var(--gray-600); }
 .sp-link .btn { flex-shrink: 0; }
@@ -1138,6 +1140,28 @@ button.gx-ghost { font-family: inherit; cursor: pointer; }
   .sp-search { grid-column: 1 / -1; }
   .sp-list { max-height: none; }
 }
+/* Publish: who should see this paper */
+.pb-modal { max-width: 600px; display: flex; flex-direction: column; overflow: hidden; }
+.pb-modal .modal-header span { min-width: 0; overflow-wrap: anywhere; }
+.pb-modal .modal-body { padding: 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+.pb-ask { font-weight: 700; }
+.pb-choice { border: 1.5px solid var(--gray-200); border-radius: 10px; }
+.pb-choice.active { border-color: var(--primary); background: var(--primary-light); }
+.pb-choice > label:first-child { display: flex; gap: 0.6rem; align-items: flex-start; padding: 0.7rem 0.85rem; cursor: pointer; }
+.pb-choice > label.off { opacity: 0.6; cursor: not-allowed; }
+.pb-choice > label:first-child input { margin-top: 0.2rem; }
+.pb-choice > label:first-child span { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.9rem; }
+.pb-choice > label:first-child small { color: var(--gray-600); font-size: 0.8rem; }
+.pb-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0 0.85rem 0.75rem; }
+.pb-pad { padding: 0 0.85rem 0.75rem; }
+.pb-all { display: flex; align-items: center; gap: 0.6rem; padding: 0 1.6rem 0.5rem; font-size: 0.8125rem; font-weight: 600; cursor: pointer; }
+.pb-all span { margin-left: auto; color: var(--primary); }
+.pb-list { margin: 0 0.85rem 0.85rem; background: #fff; max-height: 260px; }
+.pb-list li { padding: 0; }
+.pb-list label { display: flex; align-items: center; gap: 0.6rem; flex: 1; padding: 0.5rem 0.75rem; cursor: pointer; }
+.pb-foot { align-items: center; }
+.pb-foot .op-muted { margin-right: auto; }
+@media (max-width: 480px) { .pb-foot { flex-wrap: wrap; } .pb-foot .op-muted { flex-basis: 100%; } }
 /* Question Bank > Go Live: source x difficulty grid */
 .gl-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; padding: 0.75rem 0.875rem; border-bottom: 1px solid var(--gray-200); }
 .gl-filters .form-control { width: auto; flex: 0 1 150px; min-width: 110px; }

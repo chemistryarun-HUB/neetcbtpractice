@@ -1,4 +1,5 @@
 // Student profile options shared by the admin and faculty screens.
+import { supabase } from './supabase'
 
 export const CLASSES = ['Class 11', 'Class 12', 'Class 13 (Repeater)']
 
@@ -25,4 +26,15 @@ export const examOf = s => (s?.exam === 'JEE' ? 'JEE' : 'NEET')
 // "NEET 2027", or just "NEET" when no year is set.
 export function examTarget(s) {
   return s?.neet_year ? `${examOf(s)} ${s.neet_year}` : examOf(s)
+}
+
+/** Every active student by name, all pages (the server returns at most 1000 rows at a time). */
+export async function fetchActiveStudents(columns) {
+  const out = []
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase.from('students').select(columns).order('name').order('id').range(from, from + 999)
+    if (error) throw error
+    out.push(...data)
+    if (data.length < 1000) return out.filter(s => s.is_active !== false)
+  }
 }

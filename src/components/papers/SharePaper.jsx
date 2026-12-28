@@ -2,9 +2,11 @@ import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { Copy, MessageCircle, Search, Users, X } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import { CLASSES } from '../../lib/students'
+import { CLASSES, fetchActiveStudents } from '../../lib/students'
 import { waLink } from '../../lib/performanceMetrics'
-import { LINK_ONLY, canOpenPaper, maxMarks, paperLink, paperQuestionCount } from '../../lib/onlinePapers'
+import { maxMarks, paperLink, paperQuestionCount } from '../../lib/onlinePapers'
+import { audienceMode, audienceText, canOpenPaper } from '../../lib/audience'
+import PublishPaper from './PublishPaper'
 
 const STATUSES = { new: 'Not started', going: 'In progress', done: 'Submitted' }
 
@@ -31,30 +33,19 @@ export default function SharePaper({ paper, onClose, onChanged }) {
   const [search, setSearch] = useState('')
   const [cls, setCls] = useState('')
   const [show, setShow] = useState('')
-  const [busy, setBusy] = useState(false)
+  const [asking, setAsking] = useState(false)   // the "who should see it" window
   const link = paperLink(p.id)
 
   useEffect(() => {
     Promise.all([
-      supabase.from('students').select('id, name, roll_number, class, medium, neet_year, is_active, phone_student, phone_mother, phone_father').order('name'),
+      fetchActiveStudents('id, name, roll_number, class, medium, neet_year, is_active, phone_student, phone_mother, phone_father'),
       supabase.from('online_paper_attempts').select('student_id, submitted').eq('paper_id', paper.id),
     ]).then(([list, atts]) => {
-      const err = list.error || atts.error
-      if (err) toast.error(err.message)
-      setStudents((list.data || []).filter(s => s.is_active !== false))
+      if (atts.error) throw atts.error
+      setStudents(list)
       setStatus(Object.fromEntries((atts.data || []).map(a => [a.student_id, a.submitted ? 'done' : 'going'])))
-    })
+    }).catch(err => { toast.error(err.message); setStudents(list => list || []) })
   }, [paper.id])
-
-  async function update(patch, message) {
-    setBusy(true)
-    const { error } = await supabase.from('online_papers').update(patch).eq('id', p.id)
-    setBusy(false)
-    if (error) { toast.error(error.message); return }
-    setP(x => ({ ...x, ...patch }))
-    toast.success(message)
-    onChanged()
-  }
 
   async function copy() {
     try {
@@ -71,7 +62,7 @@ export default function SharePaper({ paper, onClose, onChanged }) {
       && (!cls || s.class === cls) && (!show || statusOf(s) === show)
   })
 
-  return (
+  return (<>
     <div className="modal-overlay" role="dialog" aria-modal="true" aria-label="Share test" onClick={onClose}>
       <div className="modal sp-modal" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
@@ -82,21 +73,19 @@ export default function SharePaper({ paper, onClose, onChanged }) {
           {!p.is_published && (
             <div className="sp-draft">
               <span>This paper is a draft. The link will not open until you publish it.</span>
-              <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => update({ is_published: true }, 'Published')}>Publish now</button>
+              <button className="btn btn-primary btn-sm" onClick={() => setAsking(true)}>Publish now</button>
             </div>
           )}
 
-          <label className="sp-who">
-            <span>Who can take this test</span>
-            <select className="form-control" disabled={busy} value={p.class_filter || ''} onChange={e => update({ class_filter: e.target.value || null }, 'Saved')}>
-              <option value="">All classes</option>
-              {CLASSES.map(c => <option key={c}>{c}</option>)}
-              <option value={LINK_ONLY}>Only students with the link</option>
-            </select>
-            <small>{p.class_filter === LINK_ONLY
-              ? 'The test does not appear on the dashboard. Any of your students who opens the link can take it.'
-              : 'These students also see the test on their dashboard. The link takes them straight to it.'}</small>
-          </label>
+          {p.is_published && (
+            <div className="sp-who">
+              <span>For: <strong>{audienceText(p)}</strong></span>
+              <button className="btn btn-ghost btn-sm" onClick={() => setAsking(true)}>Change</button>
+              <small>{audienceMode(p) === 'link'
+                ? 'The test does not appear on the dashboard. Any of your students who opens the link can take it.'
+                : 'These students also see the test on their dashboard. The link takes them straight to it.'}</small>
+            </div>
+          )}
 
           <div className="sp-link">
             <input className="form-control" readOnly value={link} aria-label="Test link" onFocus={e => e.target.select()} />
@@ -146,5 +135,7 @@ export default function SharePaper({ paper, onClose, onChanged }) {
         </div>
       </div>
     </div>
-  )
+    {asking && <PublishPaper paper={p} table="online_papers" onClose={() => setAsking(false)}
+      onDone={patch => { setP(x => ({ ...x, ...patch })); setAsking(false); onChanged() }} />}
+  </>)
 }

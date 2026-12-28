@@ -5,17 +5,18 @@ import { supabase } from '../../lib/supabase'
 import { ACTIVE_SUBJECTS, unitsFor, levelsFor, courseUnitId, fromCourseUnitId } from '../../lib/subjects'
 import { levelBadge } from '../../lib/constants'
 import { MEDIUMS, mediumLabel } from '../../lib/neetI18n'
-import { CLASSES, targetYears } from '../../lib/students'
 import {
   PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, fetchUnitStock, sourceFits, drawQuestions, fetchQuestionsByIds,
-  bySubject, shuffle, maxMarks, isSetupMissing, LINK_ONLY,
+  bySubject, shuffle, maxMarks, isSetupMissing,
 } from '../../lib/onlinePapers'
 import { DIFFICULTIES, GROUP_NOTES, byGroupOrder } from '../../lib/sources'
 import MathText from '../shared/MathText'
 import PaperReview from './PaperReview'
 import SharePaper from './SharePaper'
+import PublishPaper from './PublishPaper'
+import { audienceMode, audienceText } from '../../lib/audience'
 
-const BLANK = { title: '', medium: 'en', class_filter: '', target_year: '', mode: 'same' }
+const BLANK = { title: '', medium: 'en', mode: 'same' }
 const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', groups: [], byDifficulty: false, count: 10, mix: { Easy: 3, Medium: 5, Hard: 2 } })
 const countOf = s => (s.byDifficulty ? DIFFICULTIES.reduce((t, d) => t + (Number(s.mix[d]) || 0), 0) : Number(s.count) || 0)
 const srcOf = s => ({
@@ -23,10 +24,6 @@ const srcOf = s => ({
   ...(s.groups.length && { sources: s.groups }),
   ...(s.byDifficulty && { mix: Object.fromEntries(DIFFICULTIES.map(d => [d, Number(s.mix[d]) || 0])) }),
 })
-
-function audience(p) {
-  return [mediumLabel(p.medium), p.class_filter !== LINK_ONLY && p.class_filter, p.target_year && `Target ${p.target_year}`].filter(Boolean).join(' · ')
-}
 
 // One "where the questions come from" block: subject, unit, level (or CCT), then
 // which sources, then how many questions (in all, or of each difficulty).
@@ -139,14 +136,13 @@ function PaperForm({ onSaved, onCancel }) {
     setBusy(true)
     const row = {
       title: form.title.trim(), mode: form.mode, medium: form.medium,
-      class_filter: form.class_filter || null, target_year: form.target_year || null,
       sources: sources.map(srcOf), question_ids: form.mode === 'same' ? picked.map(q => q.id) : [],
       is_published: false,
     }
     const { error } = await supabase.from('online_papers').insert(row)
     setBusy(false)
     if (error) { toast.error(isSetupMissing(error) ? 'Run 10_online_papers.sql in Supabase first' : error.message); return }
-    toast.success('Paper saved as a draft. Publish it to show it to students.')
+    toast.success('Paper saved as a draft. Publish it to choose who sees it.')
     onSaved()
   }
 
@@ -161,21 +157,6 @@ function PaperForm({ onSaved, onCancel }) {
           <label>Medium</label>
           <select className="form-control" value={form.medium} onChange={e => { set({ medium: e.target.value }); setPicked(null) }}>
             {MEDIUMS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
-          </select>
-        </div>
-        <div className="form-group">
-          <label>Class</label>
-          <select className="form-control" value={form.class_filter} onChange={e => set({ class_filter: e.target.value })}>
-            <option value="">All classes</option>
-            {CLASSES.map(c => <option key={c}>{c}</option>)}
-            <option value={LINK_ONLY}>Only students with the link</option>
-          </select>
-        </div>
-        <div className="form-group">
-          <label>Target year</label>
-          <select className="form-control" value={form.target_year} onChange={e => set({ target_year: e.target.value })}>
-            <option value="">All years</option>
-            {targetYears().map(y => <option key={y}>{y}</option>)}
           </select>
         </div>
       </div>
@@ -269,6 +250,7 @@ export default function OnlinePapersAdmin() {
   const [openId, setOpenId] = useState(null)
   const [reviewing, setReviewing] = useState(null)
   const [sharing, setSharing] = useState(null)
+  const [publishing, setPublishing] = useState(null)
   const [pdfBusy, setPdfBusy] = useState(null)
   const [students, setStudents] = useState({})
   const [counts, setCounts] = useState({})
@@ -287,10 +269,10 @@ export default function OnlinePapersAdmin() {
     supabase.from('students').select('id, name, roll_number').then(({ data }) => setStudents(Object.fromEntries((data || []).map(s => [s.id, s]))))
   }, [])
 
-  async function togglePublish(p) {
-    const { error: err } = await supabase.from('online_papers').update({ is_published: !p.is_published }).eq('id', p.id)
+  async function unpublish(p) {
+    const { error: err } = await supabase.from('online_papers').update({ is_published: false }).eq('id', p.id)
     if (err) { toast.error(err.message); return }
-    toast.success(p.is_published ? 'Hidden from students' : p.class_filter === LINK_ONLY ? 'Published: now share the link' : 'Published: students can see it now')
+    toast.success('Hidden from students')
     load()
   }
 
@@ -310,7 +292,7 @@ export default function OnlinePapersAdmin() {
         : (await drawQuestions(p.sources, p.medium)).questions, p.sources)
       await downloadPracticePaperPdf({
         title: p.title, questions, withKey,
-        sub: p.mode === 'random' ? 'Sample set (each student gets different questions)' : audience(p),
+        sub: p.mode === 'random' ? 'Sample set (each student gets different questions)' : [mediumLabel(p.medium), audienceMode(p) === 'class' && audienceText(p)].filter(Boolean).join(' · '),
       })
     } catch (err) { toast.error(err.message) } finally { setPdfBusy(null) }
   }
@@ -329,6 +311,7 @@ export default function OnlinePapersAdmin() {
       {adding && <PaperForm onCancel={() => setAdding(false)} onSaved={() => { setAdding(false); load() }} />}
       {reviewing && <PaperReview paper={reviewing} onClose={() => setReviewing(null)} onSaved={() => { setReviewing(null); load() }} />}
       {sharing && <SharePaper paper={sharing} onClose={() => setSharing(null)} onChanged={load} />}
+      {publishing && <PublishPaper paper={publishing} table="online_papers" onClose={() => setPublishing(null)} onDone={() => { setPublishing(null); load() }} />}
 
       {!papers ? <div className="op-muted">Loading…</div> : papers.length === 0 && !adding ? (
         <div className="empty-state">No online papers yet. Click "New online paper" to make one.</div>
@@ -344,10 +327,10 @@ export default function OnlinePapersAdmin() {
                     <div className="op-row-title">
                       <strong>{p.title}</strong>
                       <span className={`badge ${p.is_published ? 'badge-easy' : 'badge-locked'}`}>{p.is_published ? 'Published' : 'Draft'}</span>
-                      {p.class_filter === LINK_ONLY && <span className="badge badge-link">Link only</span>}
+                      {p.is_published && <button className="badge badge-link" title="Change who can see it" onClick={() => setPublishing(p)}>{audienceText(p)}</button>}
                     </div>
                     <div className="op-muted">
-                      {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
+                      {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {mediumLabel(p.medium)}
                     </div>
                     <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)}{s.mix ? '' : ` × ${s.count}`}</span>)}</div>
                   </div>
@@ -360,7 +343,7 @@ export default function OnlinePapersAdmin() {
                     <button className="btn btn-ghost btn-sm" onClick={() => setOpenId(open ? null : p.id)}>
                       {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />} Results ({counts[p.id] || 0})
                     </button>
-                    <button className={`btn btn-sm ${p.is_published ? 'btn-outline' : 'btn-primary'}`} onClick={() => togglePublish(p)}>{p.is_published ? 'Unpublish' : 'Publish'}</button>
+                    <button className={`btn btn-sm ${p.is_published ? 'btn-outline' : 'btn-primary'}`} onClick={() => (p.is_published ? unpublish(p) : setPublishing(p))}>{p.is_published ? 'Unpublish' : 'Publish'}</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => remove(p)} aria-label="Delete paper"><Trash2 size={14} /></button>
                   </div>
                 </div>
