@@ -1,15 +1,26 @@
 import { createClient } from '@supabase/supabase-js'
 import fs from 'fs'
-import crypto from 'crypto'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
 const dir = 'scripts/paper-make/'
-const cols = 'id,qid,subject,unit,level,medium,is_active,is_published,review_status,difficulty_level,source,question,option1,option2,option3,option4,correct_option,question_image'
-const all = async (pre) => { const o = []; for (let f = 0; ; f += 500) { const { data, error } = await sb.from('questions').select(cols).gte('qid', pre[0]).lt('qid', pre[1]).order('qid').range(f, f + 499); if (error) throw error; o.push(...data.filter(r => /^Aakash Module/i.test(r.source || ''))); if (data.length < 500) break } return o }
-const rows = [...await all(['NCU04', 'NCU05']), ...await all(['NPU06', 'NPU07'])]
-const key = crypto.randomBytes(32), iv = crypto.randomBytes(12)
-const c = crypto.createCipheriv('aes-256-gcm', key, iv)
-const enc = Buffer.concat([c.update(JSON.stringify(rows)), c.final()])
-const ek = crypto.publicEncrypt({ key: fs.readFileSync(dir + 'pub.pem'), padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, key)
+const { chem, phy } = JSON.parse(fs.readFileSync(dir + 'qids.json', 'utf8'))
+const qids = [...phy, ...chem]
+const TITLE = 'Work Power Energy + Thermodynamics for TR-02'
+const res = { title: TITLE, problems: [] }
+const { data, error } = await sb.from('questions').select('id,qid,medium,is_active').in('qid', qids)
+if (error) throw error
+const by = new Map(data.map(q => [q.qid, q]))
+const ids = []
+for (const qid of qids) { const q = by.get(qid); if (!q || !q.is_active || (q.medium || 'en') !== 'en') res.problems.push(qid); else ids.push(q.id) }
+const { data: old } = await sb.from('online_papers').select('id').eq('title', TITLE)
+res.existing = old
+if (!res.problems.length && !(old || []).length) {
+  const { data: p, error: e2 } = await sb.from('online_papers').insert({
+    title: TITLE, mode: 'same', medium: 'en', duration_min: ids.length, is_published: false,
+    sources: [{ subject: 'Physics', unit_id: 106, level: null, count: phy.length }, { subject: 'Chemistry', unit_id: 4, level: null, count: chem.length }],
+    question_ids: ids,
+  }).select('id,is_published,question_ids').single()
+  if (e2) res.insertError = e2.message
+  else res.paper = { id: p.id, published: p.is_published, n: p.question_ids.length }
+}
 fs.mkdirSync(dir + 'dump', { recursive: true })
-fs.writeFileSync(dir + 'dump/rows.enc', JSON.stringify({ ek: ek.toString('base64'), iv: iv.toString('base64'), tag: c.getAuthTag().toString('base64'), data: enc.toString('base64') }))
-fs.writeFileSync(dir + 'dump/result.json', JSON.stringify({ n: rows.length }))
+fs.writeFileSync(dir + 'dump/result.json', JSON.stringify(res))
