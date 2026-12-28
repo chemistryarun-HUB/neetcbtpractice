@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabase'
 import {
   bySubject, fetchQuestionsByIds, findQuestionsForPaper, maxMarks, parseQids, recountSources,
 } from '../../lib/onlinePapers'
+import SubjectTabs from './SubjectTabs'
 import QuestionReviewer from '../shared/QuestionReviewer'
 
 /**
@@ -13,8 +14,9 @@ import QuestionReviewer from '../shared/QuestionReviewer'
  * full-screen reviewer (one question at a time, Admin / Student view, Edit)
  * with a bar to add questions by Q ID and a Delete button for each question.
  *
- * Which questions are in the paper is written on "Save paper". Delete only takes a question out of this paper. Edit is the
- * question bank's edit form, so it saves to the question itself straight away.
+ * Which questions are in the paper is written on "Save paper". Delete only takes a
+ * question out of this paper. Edit is the question bank's edit form, so it
+ * saves to the question itself straight away.
  */
 export default function PaperReview({ paper, onClose, onSaved }) {
   const [saved, setSaved] = useState([])         // question ids as stored
@@ -80,7 +82,7 @@ export default function PaperReview({ paper, onClose, onSaved }) {
   }
 
   const n = questions?.length || 0
-  const toolbar = (
+  const toolbar = (<>
     <div className="opr-tools">
       <div className="opr-title"><strong title={paper.title}>{paper.title}</strong><span>{n} Qs · {maxMarks(n)} marks</span></div>
       <form className="opr-add" onSubmit={add}>
@@ -93,7 +95,8 @@ export default function PaperReview({ paper, onClose, onSaved }) {
         <ul className="opr-problems" role="alert">{problems.map(p => <li key={p.qid}><strong>{p.qid}</strong>: {p.reason}</li>)}</ul>
       )}
     </div>
-  )
+    <SubjectTabs questions={questions || []} index={index} onSelect={setIndex} />
+  </>)
 
   return createPortal(n ? (
     <QuestionReviewer

@@ -11,6 +11,7 @@ import {
   bySubject, shuffleWithinSubjects, subjectSections,
 } from '../../lib/onlinePapers'
 import { canOpenPaper } from '../../lib/audience'
+import SubjectTabs from '../../components/papers/SubjectTabs'
 import QuestionView from '../../components/shared/QuestionView'
 import TestLegend from '../../components/shared/TestLegend'
 import RetestResult from '../../components/mistakes/RetestResult'
@@ -242,22 +243,8 @@ export default function OnlinePaperPage() {
         <div className="stopwatch tp-timer">⏱ {clock(elapsed)}</div>
       </div>
 
-      {sections.length > 1 && (
-        <div className="op-subject-tabs" role="tablist" aria-label="Subjects">
-          {sections.map(sec => {
-            const qs = questions.slice(sec.start, sec.end + 1)
-            const done = qs.filter(q => answers[q.id]).length
-            const active = sec === section
-            return (
-              <button key={sec.subject} role="tab" aria-selected={active} className={`op-subject-tab${active ? ' active' : ''}`}
-                onClick={() => setIdx(sec.start)}>
-                <span>{sec.subject}</span>
-                <small>Q {sec.start + 1}–{sec.end + 1} · {done}/{qs.length}</small>
-              </button>
-            )
-          })}
-        </div>
-      )}
+      <SubjectTabs questions={questions} index={idx} onSelect={setIdx}
+        note={qs => `${qs.filter(q => answers[q.id]).length}/${qs.length}`} />
 
       <div ref={contentRef} className="ar-content">
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
