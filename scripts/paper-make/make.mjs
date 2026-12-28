@@ -3,7 +3,7 @@ import fs from 'fs'
 import crypto from 'crypto'
 const sb = createClient(process.env.VITE_SUPABASE_URL, process.env.VITE_SUPABASE_ANON_KEY)
 const dir = 'scripts/paper-make/'
-const cols = 'id,qid,subject,unit,level,medium,is_active,is_published,review_status,difficulty_level,source,question_text,option1,option2,option3,option4,correct_option,question_image'
+const cols = 'id,qid,subject,unit,level,medium,is_active,is_published,review_status,difficulty_level,source,question,option1,option2,option3,option4,correct_option,question_image'
 const all = async (pre) => { const o = []; for (let f = 0; ; f += 1000) { const { data, error } = await sb.from('questions').select(cols).like('qid', pre + '%').ilike('source', 'Aakash Module%').range(f, f + 999); if (error) throw error; o.push(...data); if (data.length < 1000) break } return o }
 const rows = [...await all('NCU10'), ...await all('NPU14')]
 const key = crypto.randomBytes(32), iv = crypto.randomBytes(12)
