@@ -7,7 +7,8 @@ import { useAuth } from '../../hooks/useAuth'
 import AnswerGrid from '../../components/shared/AnswerGrid'
 import InfoTooltip from '../../components/shared/InfoTooltip'
 import { SUBJECTS, SUBJECT_LABELS, SUBJECT_COLORS, subjectRanges, totalQuestions, scorePaper } from '../../lib/practicePapers'
-import { paperIsFor, paperQuestionCount, maxMarks } from '../../lib/onlinePapers'
+import { paperQuestionCount, maxMarks } from '../../lib/onlinePapers'
+import { paperIsFor } from '../../lib/audience'
 
 // The syllabus preview shown inside the "i" popover on a paper's card — all
 // four subjects at a glance, so a student can judge whether a paper is worth
@@ -65,15 +66,18 @@ export default function StudentPracticePapers() {
     // does, fetched fresh in openPaper below), so it's left out here —
     // it's the single largest field on a full paper (up to ~2KB for a
     // 180-question key) and pointless to pull for every card up front.
-    const [papersRes, attemptsRes] = await Promise.all([
-      supabase.from('practice_papers')
-        .select('id, name, physics_count, chemistry_count, botany_count, zoology_count, syllabus_physics, syllabus_chemistry, syllabus_botany, syllabus_zoology, is_active, created_at')
-        .eq('is_active', true).order('created_at', { ascending: false }),
+    const columns = 'id, name, physics_count, chemistry_count, botany_count, zoology_count, syllabus_physics, syllabus_chemistry, syllabus_botany, syllabus_zoology, is_active, created_at'
+    const list = cols => supabase.from('practice_papers').select(cols).eq('is_active', true).order('created_at', { ascending: false })
+    let [papersRes, attemptsRes, { data: me }] = await Promise.all([
+      list(`${columns}, class_filter, target_year, student_ids`),
       supabase.from('practice_paper_attempts').select('*').eq('student_id', user.id),
+      supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
     ])
+    // Before migration_paper_audience.sql every paper is for everyone.
+    if (papersRes.error) papersRes = await list(columns)
     if (papersRes.error) { toast.error(papersRes.error.message); setLoading(false); return }
-    setPapers(papersRes.data || [])
     const byPaper = Object.fromEntries((attemptsRes.data || []).map(a => [a.paper_id, a]))
+    setPapers((papersRes.data || []).filter(p => paperIsFor(p, { ...user, ...(me || {}) }) || byPaper[p.id]))
     setAttempts(byPaper)
     setLoading(false)
   }

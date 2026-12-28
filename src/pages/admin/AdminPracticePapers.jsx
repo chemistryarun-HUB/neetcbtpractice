@@ -6,6 +6,8 @@ import { Plus, ChevronDown, ChevronUp, Pencil, Upload, RefreshCw } from 'lucide-
 import Topbar from '../../components/shared/Topbar'
 import AnswerGrid from '../../components/shared/AnswerGrid'
 import OnlinePapersAdmin from '../../components/papers/OnlinePapersAdmin'
+import PublishPaper from '../../components/papers/PublishPaper'
+import { audienceText } from '../../lib/audience'
 import { SUBJECTS, SUBJECT_LABELS, subjectRanges, totalQuestions, scorePaper } from '../../lib/practicePapers'
 
 const Q_HEADER_KEYS = ['q no', 'q.no', 'qno', 'question no', 'question number', 'q']
@@ -149,6 +151,7 @@ export default function AdminPracticePapers({ nav = NAV, facultyId = null }) {
   const [submissions, setSubmissions] = useState({}) // paperId -> rows
   const [savingKey, setSavingKey] = useState(false)
   const [regradingId, setRegradingId] = useState(null) // paperId currently being re-graded
+  const [publishing, setPublishing] = useState(null) // paper whose "who should see it" window is open
   const [editingId, setEditingId] = useState(null)
   const [editForm, setEditForm] = useState(BLANK_FORM)
   const [editSaving, setEditSaving] = useState(false)
@@ -315,11 +318,17 @@ export default function AdminPracticePapers({ nav = NAV, facultyId = null }) {
     }
   }
 
-  async function toggleActive(paper) {
-    await flushSave(paper.id) // don't let a reload clobber an unsaved key edit
-    const { error } = await supabase.from('practice_papers').update({ is_active: !paper.is_active }).eq('id', paper.id)
+  // Publishing asks who the paper is for first (PublishPaper).
+  async function openPublish(paper) {
+    await flushSave(paper.id) // don't let the reload afterwards clobber an unsaved key edit
+    setPublishing(paper)
+  }
+
+  async function unpublish(paper) {
+    await flushSave(paper.id)
+    const { error } = await supabase.from('practice_papers').update({ is_active: false }).eq('id', paper.id)
     if (error) { toast.error(error.message); return }
-    toast.success(paper.is_active ? 'Paper deactivated' : 'Paper activated — visible to students now')
+    toast.success('Hidden from students')
     loadPapers()
   }
 
@@ -421,6 +430,8 @@ export default function AdminPracticePapers({ nav = NAV, facultyId = null }) {
           </div>
         )}
 
+        {publishing && <PublishPaper paper={publishing} table="practice_papers" onClose={() => setPublishing(null)} onDone={() => { setPublishing(null); loadPapers() }} />}
+
         {loading ? (
           <div style={{ padding: '2rem', textAlign: 'center' }}>Loading…</div>
         ) : papers.length === 0 ? (
@@ -446,9 +457,9 @@ export default function AdminPracticePapers({ nav = NAV, facultyId = null }) {
                       </div>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }} onClick={e => e.stopPropagation()}>
-                      <span className={`badge ${paper.is_active ? 'badge-easy' : 'badge-locked'}`} style={{ cursor: 'pointer' }} onClick={() => toggleActive(paper)}>
-                        {paper.is_active ? 'Active' : 'Inactive — click to activate'}
-                      </span>
+                      <span className={`badge ${paper.is_active ? 'badge-easy' : 'badge-locked'}`}>{paper.is_active ? 'Published' : 'Draft'}</span>
+                      {paper.is_active && <button className="badge badge-link" title="Change who can see it" onClick={() => openPublish(paper)}>{audienceText(paper)}</button>}
+                      <button className={`btn btn-sm ${paper.is_active ? 'btn-outline' : 'btn-primary'}`} onClick={() => (paper.is_active ? unpublish(paper) : openPublish(paper))}>{paper.is_active ? 'Unpublish' : 'Publish'}</button>
                       <button className="btn btn-outline btn-sm" title="Edit paper" onClick={() => openEdit(paper)}>
                         <Pencil size={14} />
                       </button>
