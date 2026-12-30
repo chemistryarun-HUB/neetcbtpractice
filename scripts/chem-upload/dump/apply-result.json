@@ -1,0 +1,66 @@
+{
+ "inserted": [],
+ "failed": [],
+ "bad": [
+  {
+   "qid": "NCU02595",
+   "question": "A metal surface in 2 experiments is irradiated by 2 radiations of frequencies $\nu_1$ and $\nu_2$. If $\nu_1=2\nu_2$ then what is the correct relationship between the work function of metal in both the experiments?",
+   "option1": "$h\\nu_{0_1}>h\\nu_{0_2}$",
+   "option2": "$h\\nu_{0_1}<h\\nu_{0_2}$",
+   "option3": "$h\\nu_{0_1}=h\\nu_{0_2}$",
+   "option4": "Both (1) and (2)",
+   "correct_option": "$h\\nu_{0_1}=h\\nu_{0_2}$",
+   "is_published": false
+  },
+  {
+   "qid": "NCU02647",
+   "question": "If $\nu$ and K.E. are the frequency of incident light and kinetic energy of photoelectrons in the given graph, the slope of the line will be",
+   "option1": "$\\dfrac1h$",
+   "option2": "$\\dfrac1\\lambda$",
+   "option3": "$h$",
+   "option4": "$\\nu_0$",
+   "correct_option": "$\\dfrac1h$",
+   "is_published": false
+  },
+  {
+   "qid": "NCU02670",
+   "question": "The value of wave number $\\bar\nu$ in terms of Rydberg's constant, when transition of electrons takes place between two levels of $\\ce{He+}$ ion whose sum is 4 and difference is 2, is",
+   "option1": "$\\dfrac{8R}9$",
+   "option2": "$\\dfrac{32R}9$",
+   "option3": "$\\dfrac{3R}4$",
+   "option4": "$\\dfrac{4R}3$",
+   "correct_option": "$\\dfrac{32R}9$",
+   "is_published": false
+  },
+  {
+   "qid": "NCU09476",
+   "question": "$\\sqrt\nu=a(Z-b)$ is the Moseley equation, where $\nu$ is the frequency of X-ray produced, Z = atomic number and a, b = constants. $\\sqrt\nu$ versus Z graph of Moseley equation is",
+   "option1": "",
+   "option2": "",
+   "option3": "",
+   "option4": "",
+   "correct_option": "option3",
+   "is_published": false
+  },
+  {
+   "qid": "NCU09519",
+   "question": "Moseley's law for characteristic X-rays is $\\sqrt\nu=a(Z-b)$. In this equation",
+   "option1": "Both a and b are independent of the material",
+   "option2": "a is independent but b depends on the material",
+   "option3": "b is independent but a depends on the material",
+   "option4": "Both a and b depend on the material",
+   "correct_option": "Both a and b are independent of the material",
+   "is_published": false
+  },
+  {
+   "qid": "NCU09530",
+   "question": "If a graph is plotted between $\\sqrt\nu$ versus atomic number (Z), then ($\nu$ is the frequency of X-rays emitted)",
+   "option1": "Straight line is obtained",
+   "option2": "Parabola is obtained",
+   "option3": "Hyperbola is obtained",
+   "option4": "Curve is obtained",
+   "correct_option": "Straight line is obtained",
+   "is_published": false
+  }
+ ]
+}
