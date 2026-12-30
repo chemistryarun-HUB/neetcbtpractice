@@ -1,58 +1,103 @@
 import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
-import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle } from 'lucide-react'
+import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle, Eye, Share2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { ACTIVE_SUBJECTS, unitsFor, levelsFor, courseUnitId, fromCourseUnitId } from '../../lib/subjects'
 import { levelBadge } from '../../lib/constants'
 import { MEDIUMS, mediumLabel } from '../../lib/neetI18n'
-import { CLASSES, targetYears } from '../../lib/students'
 import {
-  PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, drawQuestions, fetchQuestionsByIds,
+  PAPER_MODES, sourceLabel, paperQuestionCount, fetchSourcePool, fetchUnitStock, sourceFits, drawQuestions, fetchQuestionsByIds,
   bySubject, shuffle, maxMarks, isSetupMissing,
 } from '../../lib/onlinePapers'
+import { DIFFICULTIES, GROUP_NOTES, byGroupOrder } from '../../lib/sources'
 import MathText from '../shared/MathText'
+import PaperReview from './PaperReview'
+import SharePaper from './SharePaper'
+import PublishPaper from './PublishPaper'
+import { audienceMode, audienceText } from '../../lib/audience'
 
-const BLANK = { title: '', duration_min: 60, medium: 'en', class_filter: '', target_year: '', mode: 'same' }
-const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', count: 10 })
-const srcOf = s => ({ subject: s.subject, unit_id: courseUnitId(s.subject, s.unit), level: s.level === '' ? null : Number(s.level), count: Number(s.count) || 0 })
+const BLANK = { title: '', medium: 'en', mode: 'same' }
+const blankSource = () => ({ subject: 'Chemistry', unit: 1, level: '', groups: [], byDifficulty: false, count: 10, mix: { Easy: 3, Medium: 5, Hard: 2 } })
+const countOf = s => (s.byDifficulty ? DIFFICULTIES.reduce((t, d) => t + (Number(s.mix[d]) || 0), 0) : Number(s.count) || 0)
+const srcOf = s => ({
+  subject: s.subject, unit_id: courseUnitId(s.subject, s.unit), level: s.level === '' ? null : Number(s.level), count: countOf(s),
+  ...(s.groups.length && { sources: s.groups }),
+  ...(s.byDifficulty && { mix: Object.fromEntries(DIFFICULTIES.map(d => [d, Number(s.mix[d]) || 0])) }),
+})
 
-function audience(p) {
-  return [mediumLabel(p.medium), p.class_filter, p.target_year && `Target ${p.target_year}`].filter(Boolean).join(' · ')
-}
-
-// One "where the questions come from" row: subject, unit, level (or CCT), how many.
+// One "where the questions come from" block: subject, unit, level (or CCT), then
+// which sources, then how many questions (in all, or of each difficulty).
 function SourceRow({ src, medium, onChange, onRemove }) {
-  const [available, setAvailable] = useState(null)
+  const [stock, setStock] = useState(null)
   const units = unitsFor(src.subject)
   const levels = levelsFor(src.subject, src.unit)
   // A unit's own CCT level is a pool of the whole unit, so it is offered once, as "whole unit".
   const cct = levels.length > 1 ? levels[levels.length - 1].id : null
   const choosable = levels.filter(l => l.id !== cct)
+  const set = patch => onChange({ ...src, ...patch })
 
   useEffect(() => {
     let cancelled = false
-    setAvailable(null)
-    fetchSourcePool(srcOf(src), medium).then(qs => { if (!cancelled) setAvailable(qs.length) }).catch(() => {})
+    setStock(null)
+    fetchUnitStock(src.subject, src.unit, medium).then(list => { if (!cancelled) setStock(list) }).catch(err => { if (!cancelled) toast.error(err.message) })
     return () => { cancelled = true }
-  }, [src.subject, src.unit, src.level, medium])
+  }, [src.subject, src.unit, medium])
+
+  const inLevel = (stock || []).filter(q => src.level === '' || q.level === Number(src.level))
+  const groups = [...new Set([...inLevel.map(q => q.group), ...src.groups])].sort(byGroupOrder)
+  const pool = inLevel.filter(q => !src.groups.length || src.groups.includes(q.group))
+  const has = d => pool.filter(q => q.difficulty === d).length
+  const toggleGroup = g => set({ groups: src.groups.includes(g) ? src.groups.filter(x => x !== g) : [...src.groups, g] })
+  const short = (n, available) => (stock && Number(n) > available ? ' short' : '')
 
   return (
     <div className="op-src">
-      <select className="form-control" value={src.subject} onChange={e => onChange({ ...src, subject: e.target.value, unit: 1, level: '' })}>
-        {ACTIVE_SUBJECTS.map(s => <option key={s}>{s}</option>)}
-      </select>
-      <select className="form-control op-src-unit" value={src.unit} onChange={e => onChange({ ...src, unit: Number(e.target.value), level: '' })}>
-        {units.map(u => <option key={u.id} value={u.id}>Unit {u.id} · {u.name}</option>)}
-      </select>
-      <select className="form-control" value={src.level} onChange={e => onChange({ ...src, level: e.target.value })}>
-        <option value="">CCT (whole unit)</option>
-        {choosable.map(l => <option key={l.id} value={l.id}>{levelBadge(courseUnitId(src.subject, src.unit), l.id, { subject: src.subject })}{l.name ? ` · ${l.name}` : ''}</option>)}
-      </select>
-      <input className="form-control op-src-count" type="number" min="1" value={src.count} onChange={e => onChange({ ...src, count: e.target.value })} aria-label="Number of questions" />
-      <span className={`op-src-avail${available != null && available < Number(src.count) ? ' short' : ''}`}>
-        {available == null ? '…' : `${available} in bank`}
-      </span>
-      <button type="button" className="btn btn-ghost btn-sm" onClick={onRemove} aria-label="Remove row"><X size={14} /></button>
+      <div className="op-src-where">
+        <select className="form-control" aria-label="Subject" value={src.subject} onChange={e => set({ subject: e.target.value, unit: 1, level: '', groups: [] })}>
+          {ACTIVE_SUBJECTS.map(s => <option key={s}>{s}</option>)}
+        </select>
+        <select className="form-control op-src-unit" aria-label="Unit" value={src.unit} onChange={e => set({ unit: Number(e.target.value), level: '', groups: [] })}>
+          {units.map(u => <option key={u.id} value={u.id}>Unit {u.id} · {u.name}</option>)}
+        </select>
+        <select className="form-control" aria-label="Level" value={src.level} onChange={e => set({ level: e.target.value })}>
+          <option value="">CCT (whole unit)</option>
+          {choosable.map(l => <option key={l.id} value={l.id}>{levelBadge(courseUnitId(src.subject, src.unit), l.id, { subject: src.subject })}{l.name ? ` · ${l.name}` : ''}</option>)}
+        </select>
+        <button type="button" className="btn btn-ghost btn-sm" onClick={onRemove} aria-label="Remove"><X size={14} /></button>
+      </div>
+
+      <div className="op-src-line">
+        <span className="op-src-name">Source</span>
+        {!stock ? <span className="op-muted">Loading…</span> : (
+          <div className="op-chips">
+            <button type="button" className={`op-chip${src.groups.length ? '' : ' on'}`} aria-pressed={!src.groups.length} onClick={() => set({ groups: [] })}>All sources <small>{inLevel.length}</small></button>
+            {groups.map(g => (
+              <button key={g} type="button" className={`op-chip${src.groups.includes(g) ? ' on' : ''}`} aria-pressed={src.groups.includes(g)} title={GROUP_NOTES[g]} onClick={() => toggleGroup(g)}>
+                {g} <small>{inLevel.filter(q => q.group === g).length}</small>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="op-src-line">
+        <span className="op-src-name">Difficulty</span>
+        <div className="op-seg" role="group" aria-label="Difficulty">
+          <button type="button" className={src.byDifficulty ? '' : 'on'} aria-pressed={!src.byDifficulty} onClick={() => set({ byDifficulty: false })}>Any</button>
+          <button type="button" className={src.byDifficulty ? 'on' : ''} aria-pressed={src.byDifficulty} onClick={() => set({ byDifficulty: true })}>Choose</button>
+        </div>
+        {src.byDifficulty ? DIFFICULTIES.map(d => (
+          <label key={d} className={`op-count ${d.toLowerCase()}${short(src.mix[d], has(d))}`}>
+            {d} <input className="form-control" type="number" min="0" value={src.mix[d]} onChange={e => set({ mix: { ...src.mix, [d]: e.target.value } })} />
+            <small>of {stock ? has(d) : '…'}</small>
+          </label>
+        )) : (
+          <label className={`op-count${short(src.count, pool.length)}`}>
+            Questions <input className="form-control" type="number" min="1" value={src.count} onChange={e => set({ count: e.target.value })} />
+            <small>of {stock ? pool.length : '…'}</small>
+          </label>
+        )}
+      </div>
     </div>
   )
 }
@@ -63,22 +108,23 @@ function PaperForm({ onSaved, onCancel }) {
   const [picked, setPicked] = useState(null)   // 'same' mode: the questions drawn so far
   const [busy, setBusy] = useState(false)
   const set = patch => setForm(f => ({ ...f, ...patch }))
-  const total = sources.reduce((t, s) => t + (Number(s.count) || 0), 0)
+  const total = sources.reduce((t, s) => t + countOf(s), 0)
 
   async function draw() {
     setBusy(true)
     try {
       const { questions, short } = await drawQuestions(sources.map(srcOf), form.medium)
-      short.forEach(s => toast.error(`${sourceLabel(s.src)}: only ${s.got} of ${s.wanted} questions in the bank`, { duration: 6000 }))
+      short.forEach(s => toast.error(`${sourceLabel(s.src)}: only ${s.got} of ${s.wanted} ${s.difficulty ? `${s.difficulty} ` : ''}questions in the bank`, { duration: 6000 }))
       setPicked(bySubject(questions, sources.map(srcOf)))
     } catch (err) { toast.error(err.message) } finally { setBusy(false) }
   }
 
-  // Swaps one question for another unused one from the same unit (and level).
+  // Swaps one question for another unused one from the same block (and, where
+  // difficulty was chosen, of the same difficulty).
   async function replace(q) {
-    const src = sources.map(srcOf).find(s => fromCourseUnitId(s.unit_id).subject === q.subject && q.unit?.startsWith(`Unit ${fromCourseUnitId(s.unit_id).unit} -`) && (s.level == null || s.level === q.level))
+    const src = sources.map(srcOf).find(s => sourceFits(s, q))
     if (!src) return
-    const pool = shuffle((await fetchSourcePool(src, form.medium)).filter(x => !picked.some(p => p.id === x.id)))
+    const pool = shuffle((await fetchSourcePool(src, form.medium)).filter(x => !picked.some(p => p.id === x.id) && (!src.mix || x.difficulty_level === q.difficulty_level)))
     if (!pool.length) { toast.error('No other question left in this pool'); return }
     setPicked(list => list.map(x => (x.id === q.id ? pool[0] : x)))
   }
@@ -89,15 +135,14 @@ function PaperForm({ onSaved, onCancel }) {
     if (form.mode === 'same' && !picked?.length) { toast.error('Click "Pick questions" first'); return }
     setBusy(true)
     const row = {
-      title: form.title.trim(), mode: form.mode, duration_min: Number(form.duration_min) || 60, medium: form.medium,
-      class_filter: form.class_filter || null, target_year: form.target_year || null,
+      title: form.title.trim(), mode: form.mode, medium: form.medium,
       sources: sources.map(srcOf), question_ids: form.mode === 'same' ? picked.map(q => q.id) : [],
       is_published: false,
     }
     const { error } = await supabase.from('online_papers').insert(row)
     setBusy(false)
     if (error) { toast.error(isSetupMissing(error) ? 'Run 10_online_papers.sql in Supabase first' : error.message); return }
-    toast.success('Paper saved as a draft. Publish it to show it to students.')
+    toast.success('Paper saved as a draft. Publish it to choose who sees it.')
     onSaved()
   }
 
@@ -109,27 +154,9 @@ function PaperForm({ onSaved, onCancel }) {
           <input className="form-control" placeholder="e.g. Weekly Test 5 · Equilibrium" value={form.title} onChange={e => set({ title: e.target.value })} />
         </div>
         <div className="form-group">
-          <label>Time (minutes)</label>
-          <input className="form-control" type="number" min="5" value={form.duration_min} onChange={e => set({ duration_min: e.target.value })} />
-        </div>
-        <div className="form-group">
           <label>Medium</label>
           <select className="form-control" value={form.medium} onChange={e => { set({ medium: e.target.value }); setPicked(null) }}>
             {MEDIUMS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
-          </select>
-        </div>
-        <div className="form-group">
-          <label>Class</label>
-          <select className="form-control" value={form.class_filter} onChange={e => set({ class_filter: e.target.value })}>
-            <option value="">All classes</option>
-            {CLASSES.map(c => <option key={c}>{c}</option>)}
-          </select>
-        </div>
-        <div className="form-group">
-          <label>Target year</label>
-          <select className="form-control" value={form.target_year} onChange={e => set({ target_year: e.target.value })}>
-            <option value="">All years</option>
-            {targetYears().map(y => <option key={y}>{y}</option>)}
           </select>
         </div>
       </div>
@@ -152,7 +179,7 @@ function PaperForm({ onSaved, onCancel }) {
           onChange={next => { setSources(list => list.map((x, j) => (j === i ? next : x))); setPicked(null) }}
           onRemove={() => { setSources(list => list.filter((_, j) => j !== i)); setPicked(null) }} />
       ))}
-      <button type="button" className="btn btn-ghost btn-sm op-add" onClick={() => setSources(l => [...l, blankSource()])}><Plus size={14} /> Add row</button>
+      <button type="button" className="btn btn-ghost btn-sm op-add" onClick={() => setSources(l => [...l, blankSource()])}><Plus size={14} /> Add another chapter</button>
 
       {form.mode === 'same' && (
         <div className="op-picked">
@@ -164,7 +191,7 @@ function PaperForm({ onSaved, onCancel }) {
               {picked.map(q => (
                 <li key={q.id}>
                   <code>{q.qid}</code>
-                  <span className="op-q-meta">{q.subject} · {levelBadge(courseUnitId(q.subject, Number(/^Unit (\d+)/.exec(q.unit || '')?.[1])), q.level, { subject: q.subject })}</span>
+                  <span className="op-q-meta">{q.subject} · {levelBadge(courseUnitId(q.subject, Number(/^Unit (\d+)/.exec(q.unit || '')?.[1])), q.level, { subject: q.subject })} · {q.difficulty_level}</span>
                   <span className="op-q-stem"><MathText text={String(q.question || '').replace(/\s+/g, ' ').slice(0, 140)} /></span>
                   <button type="button" className="btn btn-ghost btn-sm" title="Replace with another question" onClick={() => replace(q)}><RefreshCw size={13} /></button>
                   <button type="button" className="btn btn-ghost btn-sm" title="Remove" onClick={() => setPicked(l => l.filter(x => x.id !== q.id))}><X size={13} /></button>
@@ -221,6 +248,9 @@ export default function OnlinePapersAdmin() {
   const [error, setError] = useState(null)
   const [adding, setAdding] = useState(false)
   const [openId, setOpenId] = useState(null)
+  const [reviewing, setReviewing] = useState(null)
+  const [sharing, setSharing] = useState(null)
+  const [publishing, setPublishing] = useState(null)
   const [pdfBusy, setPdfBusy] = useState(null)
   const [students, setStudents] = useState({})
   const [counts, setCounts] = useState({})
@@ -239,10 +269,10 @@ export default function OnlinePapersAdmin() {
     supabase.from('students').select('id, name, roll_number').then(({ data }) => setStudents(Object.fromEntries((data || []).map(s => [s.id, s]))))
   }, [])
 
-  async function togglePublish(p) {
-    const { error: err } = await supabase.from('online_papers').update({ is_published: !p.is_published }).eq('id', p.id)
+  async function unpublish(p) {
+    const { error: err } = await supabase.from('online_papers').update({ is_published: false }).eq('id', p.id)
     if (err) { toast.error(err.message); return }
-    toast.success(p.is_published ? 'Hidden from students' : 'Published: students can see it now')
+    toast.success('Hidden from students')
     load()
   }
 
@@ -261,8 +291,8 @@ export default function OnlinePapersAdmin() {
         ? await fetchQuestionsByIds(p.question_ids)
         : (await drawQuestions(p.sources, p.medium)).questions, p.sources)
       await downloadPracticePaperPdf({
-        title: p.title, minutes: p.duration_min, questions, withKey,
-        sub: p.mode === 'random' ? 'Sample set (each student gets different questions)' : audience(p),
+        title: p.title, questions, withKey,
+        sub: p.mode === 'random' ? 'Sample set (each student gets different questions)' : [mediumLabel(p.medium), audienceMode(p) === 'class' && audienceText(p)].filter(Boolean).join(' · '),
       })
     } catch (err) { toast.error(err.message) } finally { setPdfBusy(null) }
   }
@@ -279,6 +309,9 @@ export default function OnlinePapersAdmin() {
         {!adding && <button className="btn btn-primary btn-sm" onClick={() => setAdding(true)}><Plus size={15} /> New online paper</button>}
       </div>
       {adding && <PaperForm onCancel={() => setAdding(false)} onSaved={() => { setAdding(false); load() }} />}
+      {reviewing && <PaperReview paper={reviewing} onClose={() => setReviewing(null)} onSaved={() => { setReviewing(null); load() }} />}
+      {sharing && <SharePaper paper={sharing} onClose={() => setSharing(null)} onChanged={load} />}
+      {publishing && <PublishPaper paper={publishing} table="online_papers" onClose={() => setPublishing(null)} onDone={() => { setPublishing(null); load() }} />}
 
       {!papers ? <div className="op-muted">Loading…</div> : papers.length === 0 && !adding ? (
         <div className="empty-state">No online papers yet. Click "New online paper" to make one.</div>
@@ -294,19 +327,23 @@ export default function OnlinePapersAdmin() {
                     <div className="op-row-title">
                       <strong>{p.title}</strong>
                       <span className={`badge ${p.is_published ? 'badge-easy' : 'badge-locked'}`}>{p.is_published ? 'Published' : 'Draft'}</span>
+                      {p.is_published && <button className="badge badge-link" title="Change who can see it" onClick={() => setPublishing(p)}>{audienceText(p)}</button>}
                     </div>
                     <div className="op-muted">
-                      {n} Qs · {maxMarks(n)} marks · {p.duration_min} min · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {audience(p)}
+                      {n} Qs · {maxMarks(n)} marks · {p.mode === 'same' ? 'Same Qs, shuffled' : 'Different Qs per student'} · {mediumLabel(p.medium)}
                     </div>
-                    <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)} × {s.count}</span>)}</div>
+                    <div className="op-sources">{(p.sources || []).map((s, i) => <span key={i}>{sourceLabel(s)}{s.mix ? '' : ` × ${s.count}`}</span>)}</div>
                   </div>
                   <div className="op-row-actions">
+                    <button className="btn btn-outline btn-sm" disabled={p.mode !== 'same'} onClick={() => setReviewing(p)}
+                      title={p.mode === 'same' ? 'See all questions, add by Q ID or delete' : 'Each student gets different questions, so there is no fixed list to review'}><Eye size={14} /> Review paper</button>
+                    <button className="btn btn-outline btn-sm" onClick={() => setSharing(p)}><Share2 size={14} /> Share link</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, false)}><FileDown size={14} /> {pdfBusy === `${p.id}false` ? 'Making…' : 'PDF'}</button>
                     <button className="btn btn-ghost btn-sm" disabled={!!pdfBusy} onClick={() => pdf(p, true)}><FileDown size={14} /> {pdfBusy === `${p.id}true` ? 'Making…' : 'PDF + Key'}</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => setOpenId(open ? null : p.id)}>
                       {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />} Results ({counts[p.id] || 0})
                     </button>
-                    <button className={`btn btn-sm ${p.is_published ? 'btn-outline' : 'btn-primary'}`} onClick={() => togglePublish(p)}>{p.is_published ? 'Unpublish' : 'Publish'}</button>
+                    <button className={`btn btn-sm ${p.is_published ? 'btn-outline' : 'btn-primary'}`} onClick={() => (p.is_published ? unpublish(p) : setPublishing(p))}>{p.is_published ? 'Unpublish' : 'Publish'}</button>
                     <button className="btn btn-ghost btn-sm" onClick={() => remove(p)} aria-label="Delete paper"><Trash2 size={14} /></button>
                   </div>
                 </div>

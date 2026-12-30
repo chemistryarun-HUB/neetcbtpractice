@@ -42,7 +42,7 @@ export default function AdminFacultyReview() {
     setLoading(true)
     const [{ data: fac }, d, s] = await Promise.all([
       supabase.from('faculty').select('id, name, faculty_code'),
-      supabase.from('questions').select('*').eq('review_status', draftFilter).order('created_at', { ascending: false }).limit(200),
+      supabase.from('questions').select('*').eq('review_status', draftFilter).not('uploaded_by', 'is', null).order('created_at', { ascending: false }).limit(200),
       supabase.from('question_suggestions').select('*').eq('status', 'open').order('created_at', { ascending: true }),
     ])
     if (d.error || s.error) { setMissing(true); setLoading(false); return }

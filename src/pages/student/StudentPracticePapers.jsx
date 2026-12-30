@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
-import { LogOut, ArrowLeft, CheckCircle2, PlayCircle, Clock } from 'lucide-react'
+import { LogOut, ArrowLeft, CheckCircle2, PlayCircle } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
 import AnswerGrid from '../../components/shared/AnswerGrid'
 import InfoTooltip from '../../components/shared/InfoTooltip'
 import { SUBJECTS, SUBJECT_LABELS, SUBJECT_COLORS, subjectRanges, totalQuestions, scorePaper } from '../../lib/practicePapers'
-import { paperIsFor, paperQuestionCount, maxMarks } from '../../lib/onlinePapers'
+import { paperQuestionCount, maxMarks } from '../../lib/onlinePapers'
+import { paperIsFor } from '../../lib/audience'
 
 // The syllabus preview shown inside the "i" popover on a paper's card — all
 // four subjects at a glance, so a student can judge whether a paper is worth
@@ -37,6 +38,7 @@ export default function StudentPracticePapers() {
   const [resultFilter, setResultFilter] = useState(null) // null | 'correct' | 'wrong' | 'skipped'
 
   const navigate = useNavigate()
+  const [me, setMe] = useState({})                // this student's class, year and medium as saved now
   const [online, setOnline] = useState([])        // online papers meant for this student
   const [onlineAttempts, setOnlineAttempts] = useState({})
 
@@ -65,15 +67,19 @@ export default function StudentPracticePapers() {
     // does, fetched fresh in openPaper below), so it's left out here —
     // it's the single largest field on a full paper (up to ~2KB for a
     // 180-question key) and pointless to pull for every card up front.
-    const [papersRes, attemptsRes] = await Promise.all([
-      supabase.from('practice_papers')
-        .select('id, name, physics_count, chemistry_count, botany_count, zoology_count, syllabus_physics, syllabus_chemistry, syllabus_botany, syllabus_zoology, is_active, created_at')
-        .eq('is_active', true).order('created_at', { ascending: false }),
+    const columns = 'id, name, physics_count, chemistry_count, botany_count, zoology_count, syllabus_physics, syllabus_chemistry, syllabus_botany, syllabus_zoology, is_active, created_at'
+    const list = cols => supabase.from('practice_papers').select(cols).eq('is_active', true).order('created_at', { ascending: false })
+    let [papersRes, attemptsRes, { data: current }] = await Promise.all([
+      list(`${columns}, class_filter, target_year, student_ids`),
       supabase.from('practice_paper_attempts').select('*').eq('student_id', user.id),
+      supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
     ])
+    // Before migration_paper_audience.sql every paper is for everyone.
+    if (papersRes.error) papersRes = await list(columns)
+    setMe(current || {})
     if (papersRes.error) { toast.error(papersRes.error.message); setLoading(false); return }
-    setPapers(papersRes.data || [])
     const byPaper = Object.fromEntries((attemptsRes.data || []).map(a => [a.paper_id, a]))
+    setPapers((papersRes.data || []).filter(p => paperIsFor(p, { ...user, ...current }) || byPaper[p.id]))
     setAttempts(byPaper)
     setLoading(false)
   }
@@ -92,6 +98,13 @@ export default function StudentPracticePapers() {
     // answer_key was intentionally left out of the list query — fetch this
     // one paper's full row now that the student has actually opened it.
     const { data } = await supabase.from('practice_papers').select('*').eq('id', paper.id).single()
+    // The list may be old: the paper can have been hidden, or given to another class, since.
+    if (data && !existing && !(data.is_active && paperIsFor(data, { ...user, ...me }))) {
+      toast.error('This paper is not for you. Please ask your teacher.')
+      setSelected(null)
+      load()
+      return
+    }
     if (data) setSelected(data)
   }
 
@@ -233,12 +246,12 @@ export default function StudentPracticePapers() {
                 <button key={p.id} className="card perf-clickable-card op-student-card" onClick={() => navigate(`/student/paper/${p.id}`)}>
                   <div className="op-student-top">
                     <strong>{p.title}</strong>
-                    <span className="op-student-meta"><Clock size={13} /> {p.duration_min} min · {n} Qs · {maxMarks(n)} marks</span>
+                    <span className="op-student-meta">{n} Qs · {maxMarks(n)} marks</span>
                   </div>
                   {a?.submitted ? (
                     <div className="op-status done"><CheckCircle2 size={16} /> Scored {a.score} / {maxMarks(n)}, tap to review answers</div>
                   ) : a ? (
-                    <div className="op-status going"><PlayCircle size={16} /> Started, tap to continue (the timer is running)</div>
+                    <div className="op-status going"><PlayCircle size={16} /> Started, tap to continue</div>
                   ) : (
                     <div className="op-status new"><PlayCircle size={16} /> New paper, tap to start</div>
                   )}

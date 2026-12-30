@@ -218,9 +218,10 @@ export function daysSince(iso) {
 // copy of this — new callers should use this one.
 export function waLink(phone, message) {
   if (!phone) return null
-  const cleaned = String(phone).replace(/\D/g, '')
+  const cleaned = String(phone).replace(/\D/g, '').replace(/^0+/, '')
   if (cleaned.length < 10) return null
-  const num = cleaned.startsWith('91') ? cleaned : `91${cleaned}`
+  // By length, not by a leading 91: a bare number can start with 91 too.
+  const num = cleaned.length === 10 ? `91${cleaned}` : cleaned
   return `https://wa.me/${num}?text=${encodeURIComponent(message)}`
 }
 

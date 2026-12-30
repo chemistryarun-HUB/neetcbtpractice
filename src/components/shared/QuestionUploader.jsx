@@ -11,10 +11,12 @@ import { LOCK_COLUMNS, planLockedUpload, lockSummary, hasAnyFieldLock } from '..
 import { uploadQuestionImage } from '../../lib/storage'
 import { resolveCorrectOptionValue } from '../../lib/questionOptions'
 import { MTC_ROW_NUMS, MTC_LABELS_B } from '../../lib/mtc'
+import { NO_SOURCE, splitSource, DIFFICULTIES } from '../../lib/sources'
 import InfoTooltip from './InfoTooltip'
 import QuestionView from './QuestionView'
 import QuestionReviewer from './QuestionReviewer'
 import DifficultyReport from './DifficultyReport'
+import GoLive from './GoLive'
 
 // Optional Excel columns carrying an image's web address, and the field each fills.
 const IMAGE_COLUMNS = [
@@ -181,6 +183,9 @@ function resolveCorrectOption(label, option1, option2, option3, option4) {
 }
 
 const PAGE_SIZE = 100
+// Unpublished and still waiting for the admin, as opposed to checked and then
+// hidden from students on the Go Live tab (review_status 'approved').
+const NOT_HIDDEN = 'review_status.is.null,review_status.neq.approved'
 // Far quicker than localeCompare with options, which matters across the whole bank.
 const QID_ORDER = new Intl.Collator(undefined, { numeric: true })
 
@@ -191,16 +196,6 @@ const LIST_SUBJECT_KEY = 'neetcbt_qb_subject'
 function savedListSubject() {
   try { const s = localStorage.getItem(LIST_SUBJECT_KEY); if (s && isActiveSubject(s)) return s } catch { /* private mode */ }
   return 'Chemistry'
-}
-// A source like "NEET EG Unit-15 Q.12", "NEET Unit-05 Q.No. 3", "NCERT Exercise
-// Q.No. 7.5" or "NCERT Exemplar Q.No. 72(a)" is a book plus a question number.
-// The book groups the questions; the number orders them (7.5 < 7.10, 72(a) < 72(b)).
-const NO_SOURCE = '(No source)'
-function splitSource(src) {
-  const s = (src || '').trim()
-  if (!s) return { book: NO_SOURCE, no: '' }
-  const m = /^(.*?)[\s,·-]*Q\.?\s*(?:No\.?\s*)?([0-9][0-9A-Za-z.()\-/]*)\s*$/i.exec(s)
-  return m && m[1] ? { book: m[1].trim(), no: m[2] } : { book: s, no: '' }
 }
 // Numbers in the source list that have no question (only for plain 1, 2, 3 numbering).
 function missingNumbers(nos) {
@@ -231,6 +226,7 @@ export default function QuestionUploader({ uploadedBy }) {
   const [sourceFilter, setSourceFilter] = useState('')
   const [unitFilter, setUnitFilter] = useState('')   // unit id as string e.g. '11'
   const [levelFilter, setLevelFilter] = useState('')
+  const [difficultyFilter, setDifficultyFilter] = useState('')
   // English and Gujarati are separate banks, so the list always shows one of
   // them (English by default) and never mixes the two.
   const [mediumFilter, setMediumFilter] = useState('en')   // 'en' | 'gu'
@@ -243,7 +239,7 @@ export default function QuestionUploader({ uploadedBy }) {
   // What students can see is the question that matters, so the states are
   // named for that: live (active + published), awaiting review (active, not
   // yet published), inactive (discarded) — and All.
-  const [statusFilter, setStatusFilter] = useState('all') // 'all' | 'live' | 'pending' | 'inactive'
+  const [statusFilter, setStatusFilter] = useState('all') // 'all' | 'live' | 'pending' | 'hidden' | 'inactive'
   const [page, setPage] = useState(1)
   // Find Duplicates tab state
   const [dupeGroups, setDupeGroups] = useState(null) // null = not yet loaded; else [{ key, items }]
@@ -294,6 +290,7 @@ export default function QuestionUploader({ uploadedBy }) {
       }
     }
     if (levelFilter) q = q.eq('level', Number(levelFilter))
+    if (difficultyFilter) q = q.eq('difficulty_level', difficultyFilter)
     // Sorting is redone client-side after fetch (see loadQuestions) so unit/level
     // grouping works correctly by numeric unit order even when browsing all units
     // at once — the `unit` column is free text ("Unit 11 - ..."), which sorts
@@ -303,7 +300,8 @@ export default function QuestionUploader({ uploadedBy }) {
     else if (status === 'inactive') q = q.eq('is_active', false)
     // Uploaded but not released. Scoped to is_active for the same reason the
     // banner tally is — a retired question is not waiting on anybody.
-    else if (status === 'pending') q = q.eq('is_published', false).eq('is_active', true)
+    else if (status === 'pending') q = q.eq('is_published', false).eq('is_active', true).or(NOT_HIDDEN)
+    else if (status === 'hidden') q = q.eq('is_published', false).eq('is_active', true).eq('review_status', 'approved')
     // 'all' — no status filter
     return q
   }
@@ -380,18 +378,18 @@ export default function QuestionUploader({ uploadedBy }) {
     document.querySelector('.table-wrap')?.scrollTo({ top: 0 })
   }, [sourceFilter])
   useEffect(() => { const id = setTimeout(() => setDebouncedSearch(search), 400); return () => clearTimeout(id) }, [search])
-  useEffect(() => { loadQuestions() }, [subjectFilter, unitFilter, levelFilter, statusFilter, mediumFilter, debouncedSearch])
+  useEffect(() => { loadQuestions() }, [subjectFilter, unitFilter, levelFilter, difficultyFilter, statusFilter, mediumFilter, debouncedSearch])
 
   // How many questions are in each state, for the status dropdown.
   const [statusCounts, setStatusCounts] = useState({})
   async function loadStatusCounts() {
-    const states = ['all', 'live', 'pending', 'inactive']
+    const states = ['all', 'live', 'pending', 'hidden', 'inactive']
     const res = await Promise.all(states.map(st => buildQuestionsQuery({ status: st, countOnly: true })))
     setStatusCounts(Object.fromEntries(states.map((st, i) => [st, res[i].count ?? null])))
   }
   // `questions` changes whenever one is published, activated or uploaded, so
   // the counts follow every status change on this page.
-  useEffect(() => { loadStatusCounts() }, [subjectFilter, unitFilter, levelFilter, mediumFilter, questions])
+  useEffect(() => { loadStatusCounts() }, [subjectFilter, unitFilter, levelFilter, difficultyFilter, mediumFilter, questions])
 
   // Every single-question mutation (activate/deactivate, edit save) patches the
   // already-loaded rows in place instead of refetching. A refetch flips `loading`
@@ -443,14 +441,14 @@ export default function QuestionUploader({ uploadedBy }) {
   async function publishLevel(unit, level) {
     const { data, error } = await supabase.from('questions')
       .update({ is_published: true })
-      .eq('unit', unit).eq('level', level).eq('medium', mediumFilter).eq('is_published', false).eq('is_active', true)
+      .eq('unit', unit).eq('level', level).eq('medium', mediumFilter).eq('is_published', false).eq('is_active', true).or(NOT_HIDDEN)
       .select('id')
     if (error) { toast.error(error.message); return }
     const n = (data || []).length
     if (!n) { toast('Nothing pending in this level.'); return }
     toast.success(`${n} question${n !== 1 ? 's' : ''} published — ${levelBadge(unitIdOf(unit), level)} is live for students`)
     setQuestions(prev => prev.map(q =>
-      q.unit === unit && q.level === level && (q.medium || 'en') === mediumFilter ? { ...q, is_published: true } : q))
+      q.unit === unit && q.level === level && (q.medium || 'en') === mediumFilter && q.review_status !== 'approved' ? { ...q, is_published: true } : q))
     refreshPendingCounts()
   }
 
@@ -482,7 +480,7 @@ export default function QuestionUploader({ uploadedBy }) {
     const all = []
     for (let from = 0; ; from += 1000) {
       const { data: page, error } = await supabase.from('questions')
-        .select('unit, level, medium').eq('is_published', false).eq('is_active', true)
+        .select('unit, level, medium').eq('is_published', false).eq('is_active', true).or(NOT_HIDDEN)
         .range(from, from + 999)
       if (error) return
       all.push(...(page || []))
@@ -1069,6 +1067,7 @@ export default function QuestionUploader({ uploadedBy }) {
           aren't affected. */}
       <div className="tabs" style={{ marginBottom: '0.75rem' }}>
         <button className={`tab-btn ${tab === 'list' ? 'active' : ''}`} onClick={() => setTab('list')}>Question List</button>
+        <button className={`tab-btn ${tab === 'golive' ? 'active' : ''}`} onClick={() => setTab('golive')}>Go Live</button>
         <button className={`tab-btn ${tab === 'manual' ? 'active' : ''}`} onClick={() => setTab('manual')}>Add Manually</button>
         <button className={`tab-btn ${tab === 'excel' ? 'active' : ''}`} onClick={() => setTab('excel')}>Upload Excel</button>
         <button className={`tab-btn ${tab === 'dupes' ? 'active' : ''}`} onClick={() => { setTab('dupes'); if (!dupeGroups) loadDuplicates() }}>Find Duplicates</button>
@@ -1115,10 +1114,15 @@ export default function QuestionUploader({ uploadedBy }) {
           </span>
           {pendingTotal > 0 && <button className="btn btn-sm"
             style={{ marginLeft: 'auto', background: '#92400e', color: '#fff', fontWeight: 700, fontSize: '0.75rem' }}
-            onClick={() => { setTab('list'); setStatusFilter('pending'); setUnitFilter(''); setLevelFilter(''); setSearch('') }}>
+            onClick={() => { setTab('list'); setStatusFilter('pending'); setDifficultyFilter(''); setUnitFilter(''); setLevelFilter(''); setSearch('') }}>
             Show them
           </button>}
         </div>
+      )}
+
+      {tab === 'golive' && (
+        <GoLive initialSubject={subjectFilter} initialMedium={mediumFilter} initialUnit={unitFilter}
+          onChanged={() => { loadQuestions({ keepPage: true }); refreshPendingCounts() }} />
       )}
 
       {tab === 'list' && (
@@ -1222,9 +1226,20 @@ export default function QuestionUploader({ uploadedBy }) {
               </select>
 
               {/* Reset filters link */}
-              {(unitFilter || levelFilter || sourceFilter) && (
+              <select
+                className="form-control"
+                style={{ width: '130px', flex: '0 0 130px', fontWeight: difficultyFilter ? 700 : 400, color: difficultyFilter ? 'var(--primary-dark)' : undefined }}
+                value={difficultyFilter}
+                onChange={e => setDifficultyFilter(e.target.value)}
+                aria-label="Difficulty"
+              >
+                <option value="">All Difficulty</option>
+                {DIFFICULTIES.map(d => <option key={d}>{d}</option>)}
+              </select>
+
+              {(unitFilter || levelFilter || sourceFilter || difficultyFilter) && (
                 <button className="btn btn-ghost btn-sm" style={{ fontSize: '0.8rem', flexShrink: 0, whiteSpace: 'nowrap' }} title="Reset filters"
-                  onClick={() => { setUnitFilter(''); setLevelFilter(''); setSourceFilter('') }}>
+                  onClick={() => { setUnitFilter(''); setLevelFilter(''); setSourceFilter(''); setDifficultyFilter('') }}>
                   ✕ Reset
                 </button>
               )}
@@ -1242,6 +1257,7 @@ export default function QuestionUploader({ uploadedBy }) {
                 <option value="all">All Questions{fmtCount(statusCounts.all)}</option>
                 <option value="live">● Live{fmtCount(statusCounts.live)}</option>
                 <option value="pending">● Awaiting review{fmtCount(statusCounts.pending)}</option>
+                {(statusCounts.hidden > 0 || statusFilter === 'hidden') && <option value="hidden">● Hidden from students{fmtCount(statusCounts.hidden)}</option>}
                 <option value="inactive">● Inactive{fmtCount(statusCounts.inactive)}</option>
               </select>
             </div>
@@ -1361,9 +1377,9 @@ export default function QuestionUploader({ uploadedBy }) {
                             {isPending && !isInactive && (
                               <span
                                 onClick={e => { e.stopPropagation(); setPublished(q.id, true) }}
-                                title="Not yet released — students cannot see this question. Click to publish just this one."
+                                title="Students cannot see this question. Click to make just this one live."
                                 style={{ marginLeft: '0.35rem', fontSize: '0.65rem', background: '#fef3c7', color: '#92400e', border: '1px solid #fcd34d', borderRadius: '3px', padding: '0 4px', cursor: 'pointer' }}>
-                                awaiting review
+                                {q.review_status === 'approved' ? 'hidden' : 'awaiting review'}
                               </span>
                             )}
                             {(q.content_locked || hasAnyFieldLock(q)) && (

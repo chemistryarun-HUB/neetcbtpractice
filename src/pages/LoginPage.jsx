@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, LogOut } from 'lucide-react'
 import StudentLoginPage from './StudentLoginPage'
 import { useAuth } from '../hooks/useAuth'
@@ -12,11 +12,12 @@ const DASHBOARD_FOR = {
 export default function LoginPage() {
   const { role, user, logout } = useAuth()
   const navigate = useNavigate()
+  const { state } = useLocation()
   const dashboard = DASHBOARD_FOR[role]
 
   async function handleLogout() {
     await logout()
-    navigate('/', { replace: true })
+    navigate('/', { replace: true, state })
   }
 
   // Pressing Back from a dashboard lands here, and showing a signed-in student
@@ -33,6 +34,10 @@ export default function LoginPage() {
             Signed in as <strong>{user?.name || user?.email}</strong>
             {user?.roll_number ? ` (${user.roll_number})` : user?.faculty_code ? ` (${user.faculty_code})` : ''}
           </p>
+
+          {state?.testLink && role !== 'student' && (
+            <div className="auth-note">This is a test link for students. To open it, log out and sign in as a student.</div>
+          )}
 
           <div className="role-buttons">
             <Link to={dashboard} className="role-btn student">

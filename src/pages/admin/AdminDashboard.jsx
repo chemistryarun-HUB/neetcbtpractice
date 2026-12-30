@@ -32,7 +32,8 @@ export default function AdminDashboard() {
         // page because the failure mode of the review gate is silence — a batch
         // that never gets published is invisible from every other screen.
         supabase.from('questions').select('id', { count: 'exact', head: true })
-          .eq('is_published', false).eq('is_active', true),
+          .eq('is_published', false).eq('is_active', true)
+          .or('review_status.is.null,review_status.neq.approved'),
       ])
       setStats({ students: s.count || 0, faculty: f.count || 0, questions: q.count || 0, pending: p.count || 0 })
     }
