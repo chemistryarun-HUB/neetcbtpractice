@@ -7,7 +7,7 @@ import { neetT, levelName, levelBadgeT } from '../../lib/neetI18n'
 import { correctOptionKey } from '../../lib/questionOptions'
 import { orderOptionsForAttempt } from '../../lib/optionShuffle'
 import InfoTooltip from '../../components/shared/InfoTooltip'
-import QuestionView from '../../components/shared/QuestionView'
+import BilingualQuestion from '../../components/shared/BilingualQuestion'
 import TestLegend from '../../components/shared/TestLegend'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import toast from 'react-hot-toast'
@@ -440,7 +440,7 @@ export default function TestPage() {
       <div ref={contentRef} className="ar-content">
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <div className="ar-card">
-            <QuestionView
+            <BilingualQuestion
               q={current}
               mode="attempt"
               size="full"

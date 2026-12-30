@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, RotateCcw, X } from 'lucide-react'
 import toast from 'react-hot-toast'
-import QuestionView from '../shared/QuestionView'
+import BilingualQuestion from '../shared/BilingualQuestion'
 import RetestResult, { sortByOutcome } from './RetestResult'
 import TestLegend from '../shared/TestLegend'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
@@ -124,7 +124,7 @@ export default function MistakeRetest({ studentId, items, pool = items, medium, 
       <div ref={contentRef} className="ar-content">
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <div className="ar-card">
-            <QuestionView q={current.q} mode="attempt" size="full" options={current.options}
+            <BilingualQuestion q={current.q} mode="attempt" size="full" options={current.options}
               selectedKey={answers[current.q.id]}
               onSelect={key => setAnswers(a => ({ ...a, [current.q.id]: key }))} />
           </div>

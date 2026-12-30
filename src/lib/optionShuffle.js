@@ -24,6 +24,9 @@ export function shuffleArray(arr) {
 
 // "All of the above", "none of these", "both of the above" …
 const ABOVE_RE = /\b(all|none|both|any)\s+of\s+(the\s+)?(above|these|them)\b/i
+// The same in Gujarati: "આપેલ બધા જ", "ઉપરોક્ત બંને", "આમાંથી એક પણ નહીં". Whole
+// option only, so a long option that merely starts this way is not caught.
+const ABOVE_GU_RE = /^(ઉપરોક્ત|ઉપરના|ઉપરનાં|આપેલ|આપેલા|આપેલાં|આમાંથી|આ)\s+(પૈકી\s+|તમામ|બધા|બધાં|બધી|બધું|બંને|એક\s*પણ|કોઈ)[^.,;]{0,14}[.]?$/
 
 // Two option letters joined by and/comma, with nothing but whitespace between
 // them — "Both (b) and (c)", "(A) and (B)".
@@ -32,7 +35,7 @@ const ABOVE_RE = /\b(all|none|both|any)\s+of\s+(the\s+)?(above|these|them)\b/i
 // to do with options: "λC = λ∞ + (B)√C" is a constant, "M(A) = 50×10⁻³ and
 // M(B) = 25×10⁻³" labels two substances, "Nitrogen (N)" is an element symbol.
 // Requiring the two letters to be adjacent excludes all three.
-const PAIR_RE = /\(\s*[a-dA-D]\s*\)\s*(?:,|and|&|\+|\/)\s*\(?\s*[a-dA-D]\s*\)/
+const PAIR_RE = /\(\s*[a-dA-D]\s*\)\s*(?:,|and|અને|&|\+|\/)\s*\(?\s*[a-dA-D]\s*\)/
 const BOTH_RE = /\bboth\s+\(?\s*[a-dA-D]\s*\)?\s+(?:and|&|,)\s+\(?\s*[a-dA-D]\s*\)?(?!\w)/i
 
 // …but a bare capital is not a reference to another option.
@@ -67,10 +70,10 @@ function refersToAnotherOption(text) {
 // options is perfectly safe. 132 questions in the bank are this shape, versus
 // about 2 that genuinely self-reference, so getting this test right matters
 // more than the self-reference test itself.
-const STEM_LABELS_RE = /(\(\s*[a-eA-E]\s*\)|\(\s*i{1,3}v?\s*\)|\b(?:statement|compound|reaction|list|column|assertion)\b)/i
+const STEM_LABELS_RE = /(\(\s*[a-eA-E]\s*\)|\(\s*i{1,3}v?\s*\)|\b(?:statement|compound|reaction|list|column|assertion)\b|વિધાન|સંયોજન|પ્રક્રિયા|યાદી|સ્તંભ|કથન)/i
 
 export function isAboveOption(text) {
-  return ABOVE_RE.test(String(text || ''))
+  return ABOVE_RE.test(String(text || '')) || ABOVE_GU_RE.test(String(text || '').trim())
 }
 
 /**
