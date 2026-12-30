@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import * as XLSX from 'xlsx'
 import { supabase } from '../../lib/supabase'
+import { fetchStudents } from '../../lib/students'
 import toast from 'react-hot-toast'
 import { Plus, ChevronDown, ChevronUp, Pencil, Upload, RefreshCw } from 'lucide-react'
 import Topbar from '../../components/shared/Topbar'
@@ -237,11 +238,13 @@ export default function AdminPracticePapers({ nav = NAV, facultyId = null }) {
   async function loadSubmissions(paperId) {
     const { data, error } = await supabase
       .from('practice_paper_attempts')
-      .select('id, student_id, score, correct_count, wrong_count, skipped_count, submitted_at, students(name, roll_number)')
+      .select('id, student_id, score, correct_count, wrong_count, skipped_count, submitted_at')
       .eq('paper_id', paperId)
       .order('score', { ascending: false })
     if (error) { toast.error(error.message); return }
-    setSubmissions(prev => ({ ...prev, [paperId]: data || [] }))
+    const names = await fetchStudents().catch(err => { toast.error(err.message); return [] })
+    const byId = Object.fromEntries(names.map(s => [s.id, s]))
+    setSubmissions(prev => ({ ...prev, [paperId]: (data || []).map(r => ({ ...r, students: byId[r.student_id] })) }))
   }
 
   // Student scores are computed once at submission time and stored statically

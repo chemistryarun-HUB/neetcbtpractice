@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react'
+import toast from 'react-hot-toast'
 import { Link } from 'react-router-dom'
 import { Search, BarChart3 } from 'lucide-react'
 import Topbar from '../../components/shared/Topbar'
 import { supabase } from '../../lib/supabase'
 import { FACULTY_NAV } from '../../lib/faculty'
-import { examTarget } from '../../lib/students'
+import { examTarget, fetchStudents } from '../../lib/students'
 
 // Every student, read-only. Faculty never see phone numbers or passwords, and
 // students are added only by the admin — so only safe columns are fetched.
@@ -17,8 +18,7 @@ export default function FacultyStudents() {
 
   useEffect(() => {
     (async () => {
-      const { data } = await supabase.from('students').select('id, name, roll_number, class, exam, neet_year, created_at').order('name')
-      setStudents(data || [])
+      try { setStudents(await fetchStudents()) } catch (err) { toast.error(err.message) }
       const last = {}
       for (let from = 0; ; from += 1000) {
         const { data: page } = await supabase.from('test_attempts').select('student_id, submitted_at')

@@ -1,10 +1,9 @@
 import { useState } from 'react'
 import { useLocation, useNavigate, Navigate } from 'react-router-dom'
-import { startDoubtSession } from '../lib/doubtDesk'
 import { useAuth } from '../hooks/useAuth'
-import { supabase } from '../lib/supabase'
 import toast from 'react-hot-toast'
 import { GraduationCap, BookOpen, Shield, Eye, EyeOff } from 'lucide-react'
+import { studentLogin } from '../lib/students'
 import { facultyLogin, FACULTY_CODE_RE } from '../lib/faculty'
 
 // One login for everyone. Who is signing in is read from what they type:
@@ -26,7 +25,7 @@ const TYPE_HINT = {
 }
 
 export default function StudentLoginPage() {
-  const { adminLogin, studentLogin, facultySignIn, role, user } = useAuth()
+  const { adminLogin, studentSignIn, facultySignIn, role, user } = useAuth()
   const navigate = useNavigate()
   const testLink = useLocation().state?.testLink
 
@@ -57,17 +56,9 @@ export default function StudentLoginPage() {
         facultySignIn(result, remember)
         navigate(result.faculty.must_change_password ? '/faculty/change-password' : '/faculty/dashboard', { replace: true })
       } else {
-        const { data, error } = await supabase
-          .from('students')
-          .select('*')
-          .eq('roll_number', form.identifier.trim())
-          .single()
-        if (error || !data) throw new Error('Roll number not found')
-        if (data.password_hash !== form.password) throw new Error('Incorrect password')
-        studentLogin(data, remember)
-        // Doubt Desk test accounts also get a server-side token (lib/doubtDesk.js).
-        if (data.doubt_desk) await startDoubtSession(data.roll_number, form.password, remember)
-        navigate(data.is_first_login ? '/student/change-password' : testLink || '/student/dashboard', { replace: true, state: { testLink } })
+        const result = await studentLogin(form.identifier, form.password)
+        studentSignIn(result, remember)
+        navigate(result.student.is_first_login ? '/student/change-password' : testLink || '/student/dashboard', { replace: true, state: { testLink } })
       }
     } catch (err) {
       toast.error(err.message)

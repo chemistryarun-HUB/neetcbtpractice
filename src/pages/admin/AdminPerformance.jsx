@@ -3,6 +3,8 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Menu, NotebookPen } from 'lucide-react'
 import Topbar from '../../components/shared/Topbar'
 import { supabase } from '../../lib/supabase'
+import toast from 'react-hot-toast'
+import { ADMIN_STUDENT_COLUMNS, fetchStudents } from '../../lib/students'
 import StudentSidebar from '../../components/performance/StudentSidebar'
 import StudentProfile from '../../components/performance/StudentProfile'
 import ClassLeaderboard from '../../components/performance/ClassLeaderboard'
@@ -28,7 +30,7 @@ const NAV = [
 const ATTEMPT_COLUMNS = 'id, student_id, unit_id, level, attempt_number, score, correct_count, wrong_count, skipped_count, time_taken, submitted, started_at, submitted_at, question_ids, answers'
 
 // Also the faculty Performance page: `nav`/`crumb` swap the chrome, and
-// `hideContacts` strips every phone number before it reaches the components.
+// `hideContacts` is the faculty view: fetchStudents gives faculty no phone numbers.
 export default function AdminPerformance({ nav = NAV, crumb = 'Admin', hideContacts = false, mistakesPath = '/admin/mistakes' }) {
   const [students, setStudents] = useState([])
   const [attempts, setAttempts] = useState([])
@@ -50,13 +52,7 @@ export default function AdminPerformance({ nav = NAV, crumb = 'Admin', hideConta
       // Admin manages every student directly (faculty accounts aren't in
       // active use yet), so this page isn't scoped by added_by — it shows
       // everyone.
-      const { data: studentRows } = await supabase
-        .from('students').select('*').order('name')
-      const rows = (studentRows || []).map(s => {
-        if (!hideContacts) return s
-        const { phone_student: _a, phone_mother: _b, phone_father: _c, password_hash: _d, ...safe } = s
-        return safe
-      })
+      const rows = await fetchStudents(ADMIN_STUDENT_COLUMNS).catch(err => { toast.error(err.message); return [] })
       setStudents(rows)
 
       const ids = rows.map(s => s.id)

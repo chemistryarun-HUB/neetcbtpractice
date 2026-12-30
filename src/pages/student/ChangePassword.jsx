@@ -4,6 +4,7 @@ import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
 import toast from 'react-hot-toast'
 import { facultyChangePassword } from '../../lib/faculty'
+import { studentChangePassword } from '../../lib/students'
 
 export default function ChangePassword() {
   // Shared by students and faculty: both start on a password the admin knows
@@ -31,12 +32,7 @@ export default function ChangePassword() {
         navigate('/faculty/dashboard', { replace: true })
         return
       }
-      const { error } = await supabase.from('students')
-        .update({ password_hash: form.newPassword, is_first_login: false })
-        .eq('id', user.id)
-      if (error) throw error
-
-      updateStudentUser({ password_hash: form.newPassword, is_first_login: false })
+      updateStudentUser(await studentChangePassword(form.newPassword))
       toast.success('Password changed successfully!')
 
       // Ensure progress row exists

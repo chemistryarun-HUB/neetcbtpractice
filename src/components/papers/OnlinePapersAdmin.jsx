@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import toast from 'react-hot-toast'
 import { Plus, Trash2, RefreshCw, X, FileDown, ChevronDown, ChevronUp, Shuffle, Eye, Share2 } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
+import { fetchStudents } from '../../lib/students'
 import { ACTIVE_SUBJECTS, unitsFor, levelsFor, courseUnitId, fromCourseUnitId } from '../../lib/subjects'
 import { levelBadge } from '../../lib/constants'
 import { MEDIUMS, mediumLabel } from '../../lib/neetI18n'
@@ -266,7 +267,7 @@ export default function OnlinePapersAdmin() {
   }
   useEffect(() => {
     load()
-    supabase.from('students').select('id, name, roll_number').then(({ data }) => setStudents(Object.fromEntries((data || []).map(s => [s.id, s]))))
+    fetchStudents().then(rows => setStudents(Object.fromEntries(rows.map(s => [s.id, s])))).catch(e => toast.error(e.message))
   }, [])
 
   async function unpublish(p) {

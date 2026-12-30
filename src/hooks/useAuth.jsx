@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import { loadSession, saveStudentSession, updateStoredStudent, saveFacultySession, updateStoredFaculty, clearSession } from '../lib/session'
 import { facultyMe, facultyLogout } from '../lib/faculty'
+import { studentMe, studentLogout, isSessionExpired } from '../lib/students'
 
 const AuthContext = createContext(null)
 
@@ -31,6 +32,12 @@ export function AuthProvider({ children }) {
       setRole('student')
       setUser(stored.student)
       setLoading(false)
+      // Confirm the token: a new password from the admin signs old devices
+      // out. A network problem must not, so only an expired session does.
+      studentMe().then(({ data, error }) => {
+        if (data) { setUser(data); updateStoredStudent(data) }
+        else if (isSessionExpired(error)) { clearSession(); setRole(null); setUser(null) }
+      })
       return
     }
     if (stored?.role === 'faculty') {
@@ -93,10 +100,11 @@ export function AuthProvider({ children }) {
     return true
   }
 
-  function studentLogin(student, remember = true) {
-    saveStudentSession(student, remember)
+  // `result` is what student_login returned: { token, student }.
+  function studentSignIn(result, remember = true) {
+    saveStudentSession(result.student, result.token, remember)
     setRole('student')
-    setUser(student)
+    setUser(result.student)
   }
 
   // `result` is what faculty_login returned: { token, faculty }.
@@ -121,6 +129,7 @@ export function AuthProvider({ children }) {
 
   async function logout() {
     if (role === 'faculty' && facultyToken) { try { await facultyLogout(facultyToken) } catch { /* offline */ } }
+    if (role === 'student') await studentLogout()
     await supabase.auth.signOut()
     // Clears both stores, so an explicit logout really does end a remembered
     // session — that's the escape hatch on a shared device.
@@ -131,7 +140,7 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ role, user, loading, facultyToken, adminLogin, studentLogin, facultySignIn, updateStudentUser, updateFacultyUser, logout }}>
+    <AuthContext.Provider value={{ role, user, loading, facultyToken, adminLogin, studentSignIn, facultySignIn, updateStudentUser, updateFacultyUser, logout }}>
       {children}
     </AuthContext.Provider>
   )

@@ -13,6 +13,9 @@
 const ROLE_KEY = 'neetcbt_role'
 const STUDENT_KEY = 'neetcbt_student'
 const EXPIRES_KEY = 'neetcbt_expires'
+// The student's server-side session token, from student_login
+// (migration_student_login.sql). Also what the Doubt Desk sends.
+const STUDENT_TOKEN_KEY = 'neetcbt_student_token'
 // A faculty session is the profile plus the server-side session token from
 // faculty_login (migration_faculty_login.sql) — never the password.
 const FACULTY_KEY = 'neetcbt_faculty'
@@ -26,18 +29,6 @@ const REMEMBER_DAYS = 30
 // Links to one online paper, as sent on WhatsApp (SharePaper.jsx). Login and
 // the first password change carry the path along in the router's state.
 export const isTestLink = path => /^\/student\/paper\/[\w-]+$/.test(path || '')
-
-// `password_hash` is the student's password in plain text despite the column
-// name — login compares it with !== , and the admin types it in directly. It is
-// never read after login (ChangePassword only ever writes a new one), so it is
-// dropped before the session is written down. Without this, ticking "remember
-// me" would leave a working credential sitting in localStorage on whatever
-// device the student borrowed.
-function withoutCredentials(student) {
-  if (!student) return student
-  const { password_hash: _omit, ...safe } = student
-  return safe
-}
 
 function stores() {
   return [localStorage, sessionStorage]
@@ -53,17 +44,19 @@ export function clearSession() {
       s.removeItem(STUDENT_KEY)
       s.removeItem(EXPIRES_KEY)
       s.removeItem(FACULTY_KEY)
-      s.removeItem('neetcbt_doubt_token')   // Doubt Desk token, lib/doubtDesk.js
+      s.removeItem(STUDENT_TOKEN_KEY)
+      s.removeItem('neetcbt_doubt_token')   // older Doubt Desk token
     } catch { /* private mode — nothing to clear */ }
   }
 }
 
-export function saveStudentSession(student, remember) {
+export function saveStudentSession(student, token, remember) {
   clearSession()
   const store = remember ? localStorage : sessionStorage
   try {
     store.setItem(ROLE_KEY, 'student')
-    store.setItem(STUDENT_KEY, JSON.stringify(withoutCredentials(student)))
+    store.setItem(STUDENT_KEY, JSON.stringify(student))
+    store.setItem(STUDENT_TOKEN_KEY, token)
     if (remember) store.setItem(EXPIRES_KEY, String(Date.now() + REMEMBER_DAYS * 864e5))
   } catch { /* storage unavailable; the session just won't outlive the page */ }
 }
@@ -95,7 +88,7 @@ export function updateStoredStudent(student) {
   for (const s of stores()) {
     try {
       if (s.getItem(ROLE_KEY) === 'student') {
-        s.setItem(STUDENT_KEY, JSON.stringify(withoutCredentials(student)))
+        s.setItem(STUDENT_KEY, JSON.stringify(student))
       }
     } catch { /* ignore */ }
   }
@@ -133,7 +126,10 @@ export function loadSession() {
     if (role === 'student') {
       try {
         const student = JSON.parse(raw || 'null')
-        if (student) return { role: 'student', student }
+        const token = store.getItem(STUDENT_TOKEN_KEY)
+        if (student && token) return { role: 'student', student, token }
+        // Signed in before logins moved to the server: sign in once more.
+        if (student) { clearSession(); return null }
       } catch { /* corrupt entry — fall through and treat as logged out */ }
     }
   }

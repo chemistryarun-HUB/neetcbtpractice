@@ -4,6 +4,7 @@ import { Users, BarChart3, FileQuestion, ClipboardList, User, FileDown, Notebook
 import Topbar from '../../components/shared/Topbar'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
+import { fetchStudents } from '../../lib/students'
 import { FACULTY_NAV, facultyMySuggestions } from '../../lib/faculty'
 
 export default function FacultyDashboard() {
@@ -15,7 +16,7 @@ export default function FacultyDashboard() {
     (async () => {
       const weekAgo = new Date(Date.now() - 7 * 864e5).toISOString()
       const [s, a, d, p] = await Promise.all([
-        supabase.from('students').select('id', { count: 'exact', head: true }),
+        fetchStudents().catch(() => null),
         supabase.from('test_attempts').select('student_id').eq('submitted', true).gte('submitted_at', weekAgo).limit(5000),
         supabase.from('questions').select('id', { count: 'exact', head: true }).eq('uploaded_by', user.id).eq('is_published', false).eq('review_status', 'pending'),
         supabase.from('practice_papers').select('id', { count: 'exact', head: true }).eq('created_by', user.id),
@@ -23,7 +24,7 @@ export default function FacultyDashboard() {
       let open = '—'
       try { open = (await facultyMySuggestions(facultyToken)).filter(x => x.status === 'open').length } catch { /* not migrated yet */ }
       setStats({
-        students: s.count ?? '—',
+        students: s?.length ?? '—',
         active: a.data ? new Set(a.data.map(r => r.student_id)).size : '—',
         drafts: d.error ? '—' : d.count ?? 0,
         suggestions: open,
