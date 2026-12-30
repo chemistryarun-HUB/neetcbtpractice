@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from 'react'
 import { X, ChevronLeft, ChevronRight, Pencil, Lock } from 'lucide-react'
-import { supabase } from '../../lib/supabase'
 import { deriveFullTopic, unitIdOf } from '../../lib/topics'
 import { levelBadge } from '../../lib/constants'
 import { hasAnyFieldLock, lockSummary } from '../../lib/fieldLocks'
