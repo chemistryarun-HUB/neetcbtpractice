@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
+import { studentMe } from '../../lib/students'
 import { UNIT_LEVELS, isChapterTestLevel, courseUnitId, fromCourseUnitId } from '../../lib/constants'
 import { neetT, sectionName, unitName, unitTitle, levelName as levelNameT, levelBadgeT } from '../../lib/neetI18n'
 import { ACTIVE_SUBJECTS, SYLLABUS_SECTIONS, biologyBranch } from '../../lib/subjects'
@@ -59,7 +60,7 @@ export default function StudentDashboard() {
         supabase.from('student_progress').select('*').eq('student_id', user.id).single(),
         supabase.from('test_attempts').select('*').eq('student_id', user.id).eq('submitted', true),
         supabase.from('level_videos').select('*').eq('is_active', true).order('sort_order'),
-        supabase.from('students').select('medium').eq('id', user.id).maybeSingle(),
+        studentMe(),
       ])
       const med = me?.medium || 'en'
       setMedium(med)

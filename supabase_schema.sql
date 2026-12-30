@@ -55,6 +55,8 @@ alter table students enable row level security;
 
 create policy "Students accessible by faculty and admin" on students
   for all using (true);
+-- Replaced by migration_student_login.sql + migration_student_lock.sql: only the
+-- admin reads this table; students and faculty go through server functions.
 
 -- ============================================================
 -- QUESTIONS TABLE

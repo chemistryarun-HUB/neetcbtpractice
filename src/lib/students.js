@@ -1,5 +1,6 @@
 // Student profile options shared by the admin and faculty screens.
 import { supabase } from './supabase'
+import { loadSession } from './session'
 
 export const CLASSES = ['Class 11', 'Class 12', 'Class 13 (Repeater)']
 
@@ -28,13 +29,61 @@ export function examTarget(s) {
   return s?.neet_year ? `${examOf(s)} ${s.neet_year}` : examOf(s)
 }
 
-/** Every active student by name, all pages (the server returns at most 1000 rows at a time). */
-export async function fetchActiveStudents(columns) {
+// ── A student's own session (migration_student_login.sql) ──
+// The students table is open to the admin only. Students and faculty reach it
+// through server functions that check their session token.
+const studentToken = () => { const s = loadSession(); return s?.role === 'student' ? s.token : null }
+
+export async function studentLogin(roll, password) {
+  const { data, error } = await supabase.rpc('student_login', { p_roll: roll, p_password: password })
+  if (error) throw new Error(error.message)
+  return data   // { token, student }
+}
+
+/** The signed-in student's row as saved now, as { data, error }. */
+export const studentMe = () => supabase.rpc('student_me', { p_token: studentToken() })
+
+export const isSessionExpired = error => /^Session expired/.test(error?.message || '')
+
+export async function studentLogout() {
+  try { await supabase.rpc('student_logout', { p_token: studentToken() }) } catch { /* offline */ }
+}
+
+export async function studentChangePassword(newPassword) {
+  const { data, error } = await supabase.rpc('student_change_password', { p_token: studentToken(), p_new: newPassword })
+  if (error) throw new Error(error.message)
+  return data
+}
+
+export async function adminSetStudentPassword(studentId, password) {
+  const { error } = await supabase.rpc('admin_set_student_password', { p_student_id: studentId, p_password: password })
+  if (error) throw new Error(error.message)
+}
+
+// ── Lists for the admin and faculty screens ──
+// Everything the admin screens show. The password is never fetched.
+export const ADMIN_STUDENT_COLUMNS = 'id, name, roll_number, class, exam, neet_year, medium, is_active, is_first_login, phone_student, phone_mother, phone_father, created_at'
+
+/**
+ * Every student by name, all pages (the server returns at most 1000 rows at a
+ * time). For faculty the server decides the columns: no phones, no password.
+ */
+export async function fetchStudents(columns = 'id, name, roll_number') {
+  const session = loadSession()
+  if (session?.role === 'faculty') {
+    const { data, error } = await supabase.rpc('faculty_students', { p_token: session.token })
+    if (error) throw new Error(error.message)
+    return data || []
+  }
   const out = []
   for (let from = 0; ; from += 1000) {
     const { data, error } = await supabase.from('students').select(columns).order('name').order('id').range(from, from + 999)
     if (error) throw error
     out.push(...data)
-    if (data.length < 1000) return out.filter(s => s.is_active !== false)
+    if (data.length < 1000) return out
   }
+}
+
+export async function fetchActiveStudents(columns) {
+  return (await fetchStudents(columns)).filter(s => s.is_active !== false)
 }

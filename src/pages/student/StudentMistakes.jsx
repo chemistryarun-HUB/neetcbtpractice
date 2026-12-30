@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, LogOut } from 'lucide-react'
 import { useAuth } from '../../hooks/useAuth'
-import { supabase } from '../../lib/supabase'
+import { studentMe } from '../../lib/students'
 import { neetT } from '../../lib/neetI18n'
 import MistakeCopyView from '../../components/mistakes/MistakeCopyView'
 
@@ -13,7 +13,7 @@ export default function StudentMistakes() {
   const t = neetT(medium)
 
   useEffect(() => {
-    supabase.from('students').select('medium').eq('id', user.id).maybeSingle()
+    studentMe()
       .then(({ data }) => { if (data?.medium) setMedium(data.medium) })
   }, [user.id])
 

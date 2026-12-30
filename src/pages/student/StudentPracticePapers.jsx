@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { LogOut, ArrowLeft, CheckCircle2, PlayCircle } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
+import { studentMe } from '../../lib/students'
 import { useAuth } from '../../hooks/useAuth'
 import AnswerGrid from '../../components/shared/AnswerGrid'
 import InfoTooltip from '../../components/shared/InfoTooltip'
@@ -49,7 +50,7 @@ export default function StudentPracticePapers() {
   // shows the OMR papers as before.
   async function loadOnline() {
     const [{ data: me }, { data: list }, { data: atts }] = await Promise.all([
-      supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
+      studentMe(),
       supabase.from('online_papers').select('*').eq('is_published', true).order('created_at', { ascending: false }),
       supabase.from('online_paper_attempts').select('paper_id, submitted, score, question_ids').eq('student_id', user.id),
     ])
@@ -72,7 +73,7 @@ export default function StudentPracticePapers() {
     let [papersRes, attemptsRes, { data: current }] = await Promise.all([
       list(`${columns}, class_filter, target_year, student_ids`),
       supabase.from('practice_paper_attempts').select('*').eq('student_id', user.id),
-      supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
+      studentMe(),
     ])
     // Before migration_paper_audience.sql every paper is for everyone.
     if (papersRes.error) papersRes = await list(columns)
