@@ -59,6 +59,11 @@ const BOTH_RE = /\bboth\s+\(?\s*[a-dA-D]\s*\)?\s+(?:and|&|,)\s+\(?\s*[a-dA-D]\s*
 // still must not match, so the adjacency requirement is doing separate work.
 const PAREN_LETTER_RE = /\(\s*[a-dA-D]\s*\)/
 
+// The same with option numbers: "Both (1) and (2)", "(1) અને (2) બંને". Both
+// numbers must be in brackets, and the stem must not number its own items.
+const NUM_PAIR_RE = /\(\s*[1-4]\s*\)\s*(?:,|and|or|અને|અથવા|&)\s*\(\s*[1-4]\s*\)/i
+const STEM_NUMBERS_RE = /\(\s*[1-4]\s*\)/
+
 function refersToAnotherOption(text) {
   if (!PAREN_LETTER_RE.test(text)) return false
   return PAIR_RE.test(text) || BOTH_RE.test(text)
@@ -93,6 +98,7 @@ export function positionDependence(q) {
   // the exact corruption this module exists to prevent. When both apply, the
   // stricter rule has to win.
   if (!stemLabelsItems && texts.some(refersToAnotherOption)) return 'self-ref'
+  if (!STEM_NUMBERS_RE.test(String(q.question || '')) && texts.some(t => NUM_PAIR_RE.test(t))) return 'self-ref'
   if (texts.some(isAboveOption)) return 'above'
   return null
 }
