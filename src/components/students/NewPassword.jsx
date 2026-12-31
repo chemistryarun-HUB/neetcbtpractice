@@ -3,16 +3,20 @@ import toast from 'react-hot-toast'
 import { Copy, MessageCircle, X } from 'lucide-react'
 import { adminSetStudentPassword } from '../../lib/students'
 
-// Six digits: easy to read out on the phone, and long enough for the app's
-// own rule for passwords students choose.
-const suggest = () => String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000))
+// The first four letters of the name and four random digits, like "Aara4827":
+// easy for the student to remember and to read out on the phone.
+function suggest(name) {
+  const letters = (name || '').replace(/[^a-z]/gi, '').slice(0, 4).toLowerCase() || 'neet'
+  const digits = String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, '0')
+  return letters[0].toUpperCase() + letters.slice(1) + digits
+}
 
 /**
  * Gives a student who forgot their password a new one. Passwords are stored
  * hashed, so this window is the only time the admin can read it.
  */
 export default function NewPassword({ student, messageUrl, onClose }) {
-  const [password, setPassword] = useState(suggest)
+  const [password, setPassword] = useState(() => suggest(student.name))
   const [saved, setSaved] = useState(false)
   const [busy, setBusy] = useState(false)
 
