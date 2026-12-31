@@ -1,0 +1,14 @@
+name: one-off
+on:
+  push:
+    branches: [claude/project-thread-q75p17]
+    paths: ['scripts/one-off/**']
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/one-off/check.sh
+        env:
+          U: ${{ secrets.VITE_SUPABASE_URL }}
+          K: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
