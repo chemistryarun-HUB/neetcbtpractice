@@ -3,12 +3,16 @@ import toast from 'react-hot-toast'
 import { Copy, MessageCircle, X } from 'lucide-react'
 import { adminSetStudentPassword } from '../../lib/students'
 
-// The first four letters of the name and four random digits, like "Aara4827":
-// easy for the student to remember and to read out on the phone.
+const random = n => crypto.getRandomValues(new Uint32Array(1))[0] % n
+
+// Four letters picked at random from the name, one of them capital, and four
+// random digits, like "hJao2173".
 function suggest(name) {
-  const letters = (name || '').replace(/[^a-z]/gi, '').slice(0, 4).toLowerCase() || 'neet'
-  const digits = String(crypto.getRandomValues(new Uint32Array(1))[0] % 10000).padStart(4, '0')
-  return letters[0].toUpperCase() + letters.slice(1) + digits
+  const pool = [...((name || '').toLowerCase().replace(/[^a-z]/g, '') || 'neet')]
+  const letters = []
+  while (letters.length < 4 && pool.length) letters.push(pool.splice(random(pool.length), 1)[0])
+  const capital = random(letters.length)
+  return letters.map((c, i) => (i === capital ? c.toUpperCase() : c)).join('') + String(random(10000)).padStart(4, '0')
 }
 
 /**
