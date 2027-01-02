@@ -29,6 +29,23 @@ export function examTarget(s) {
   return s?.neet_year ? `${examOf(s)} ${s.neet_year}` : examOf(s)
 }
 
+// ── Batches: a free name on each student (migration_student_batch.sql) ──
+export const batchesOf = students => [...new Set((students || []).map(s => s.batch).filter(Boolean))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+
+// Tidies a typed name, and reuses a batch that differs only in capitals.
+export function cleanBatch(name, batches = []) {
+  const b = String(name || '').trim().replace(/\s+/g, ' ')
+  return batches.find(x => x.toLowerCase() === b.toLowerCase()) || b
+}
+
+/** Admin only: puts the students in one batch, or in none when it is empty. */
+export async function saveBatch(ids, batch) {
+  for (let i = 0; i < ids.length; i += 100) {
+    const { error } = await supabase.from('students').update({ batch: batch || null }).in('id', ids.slice(i, i + 100))
+    if (error) throw new Error(error.message)
+  }
+}
+
 // ── A student's own session (migration_student_login.sql) ──
 // The students table is open to the admin only. Students and faculty reach it
 // through server functions that check their session token.
@@ -62,7 +79,7 @@ export async function adminSetStudentPassword(studentId, password) {
 
 // ── Lists for the admin and faculty screens ──
 // Everything the admin screens show. The password is never fetched.
-export const ADMIN_STUDENT_COLUMNS = 'id, name, roll_number, class, exam, neet_year, medium, is_active, is_first_login, phone_student, phone_mother, phone_father, created_at'
+export const ADMIN_STUDENT_COLUMNS = 'id, name, roll_number, class, exam, neet_year, medium, batch, is_active, is_first_login, phone_student, phone_mother, phone_father, created_at'
 
 /**
  * Every student by name, all pages (the server returns at most 1000 rows at a

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { Search, X } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
-import { CLASSES, fetchActiveStudents, yearOptions } from '../../lib/students'
+import { batchesOf, CLASSES, fetchActiveStudents, yearOptions } from '../../lib/students'
 import { mediumLabel } from '../../lib/neetI18n'
 import { AUDIENCE_SQL, LINK_ONLY, audienceMode, paperIsFor } from '../../lib/audience'
 
@@ -26,10 +26,11 @@ export default function PublishPaper({ paper, table, onClose, onDone }) {
   const [students, setStudents] = useState(null)
   const [search, setSearch] = useState('')
   const [listClass, setListClass] = useState('')
+  const [listBatch, setListBatch] = useState('')
   const [busy, setBusy] = useState(false)
 
   useEffect(() => {
-    fetchActiveStudents('id, name, roll_number, class, medium, neet_year, is_active')
+    fetchActiveStudents('id, name, roll_number, class, batch, medium, neet_year, is_active')
       .then(setStudents)
       .catch(err => { toast.error(err.message); setStudents([]) })
   }, [])
@@ -43,6 +44,7 @@ export default function PublishPaper({ paper, table, onClose, onDone }) {
   const q = search.trim().toLowerCase()
   const rows = (students || []).filter(s => (!paper.medium || (s.medium || 'en') === paper.medium || picked.has(s.id))
     && (!listClass || s.class === listClass)
+    && (!listBatch || s.batch === listBatch)
     && (!q || s.name.toLowerCase().includes(q) || String(s.roll_number).toLowerCase().includes(q)))
   const allShown = rows.length > 0 && rows.every(s => picked.has(s.id))
   const ready = mode === 'class' ? !!(cls || year) : mode === 'students' ? picked.size > 0 : true
@@ -112,6 +114,12 @@ export default function PublishPaper({ paper, table, onClose, onDone }) {
                       <option value="">All classes</option>
                       {CLASSES.map(c => <option key={c}>{c}</option>)}
                     </select>
+                    {batchesOf(students).length > 0 && (
+                      <select className="form-control" aria-label="Show batch" value={listBatch} onChange={e => setListBatch(e.target.value)}>
+                        <option value="">All batches</option>
+                        {batchesOf(students).map(b => <option key={b}>{b}</option>)}
+                      </select>
+                    )}
                   </div>
                   {!students ? <div className="op-muted pb-pad">Loading students…</div> : !rows.length ? <div className="op-muted pb-pad">No students match.</div> : (
                     <>
@@ -124,7 +132,7 @@ export default function PublishPaper({ paper, table, onClose, onDone }) {
                           <li key={s.id}>
                             <label>
                               <input type="checkbox" checked={picked.has(s.id)} onChange={e => pick([s.id], e.target.checked)} />
-                              <span className="sp-student"><strong>{s.name}</strong><small>{[s.roll_number, s.class].filter(Boolean).join(' · ')}</small></span>
+                              <span className="sp-student"><strong>{s.name}</strong><small>{[s.roll_number, s.class, s.batch].filter(Boolean).join(' · ')}</small></span>
                             </label>
                           </li>
                         ))}

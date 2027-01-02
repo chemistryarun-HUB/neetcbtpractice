@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { MARKS_CORRECT, UNIT_LEVELS, levelBadge } from '../../lib/constants'
 import { practiceUnitName, practiceUnitNo } from '../../lib/subjects'
 import { MEDIUMS, mediumLabel, normMedium } from '../../lib/neetI18n'
-import { ADMIN_STUDENT_COLUMNS, CLASSES, EXAMS, targetYears, yearOptions, examOf, examTarget } from '../../lib/students'
+import { ADMIN_STUDENT_COLUMNS, batchesOf, cleanBatch, CLASSES, EXAMS, targetYears, yearOptions, examOf, examTarget, saveBatch } from '../../lib/students'
 import { computeStreak, aggregateAccuracy, buildActivityMessage, attemptsInOrder } from '../../lib/performanceMetrics'
 
 function unitName(unitId) {
@@ -17,6 +17,8 @@ function levelName(unitId, level) {
 import { Search, Upload, Download, Pencil, KeyRound, MessageCircle, ArrowLeft, ChevronDown, ChevronUp } from 'lucide-react'
 import toast from 'react-hot-toast'
 import NewPassword from '../../components/students/NewPassword'
+import BatchField from '../../components/students/BatchField'
+import BatchImport from '../../components/students/BatchImport'
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', end: true },
@@ -47,12 +49,12 @@ function buildPrefix(cls, neetYear, ddmm) {
 
 function downloadSampleExcel() {
   const rows = [
-    { 'Student Name': 'Rahul Sharma',  'Phone No. (Student)': '9876543210', 'Phone No. (Mother)': '9876543210', 'Phone No. (Father)': '9123456789', 'Medium': 'English' },
-    { 'Student Name': 'Priya Singh',   'Phone No. (Student)': '9812345670', 'Phone No. (Mother)': '9812345671', 'Phone No. (Father)': '',           'Medium': 'Gujarati' },
-    { 'Student Name': 'Amit Verma',    'Phone No. (Student)': '9001234567', 'Phone No. (Mother)': '',           'Phone No. (Father)': '9001234568', 'Medium': '' },
+    { 'Student Name': 'Rahul Sharma',  'Phone No. (Student)': '9876543210', 'Phone No. (Mother)': '9876543210', 'Phone No. (Father)': '9123456789', 'Medium': 'English', 'Batch': 'Morning A' },
+    { 'Student Name': 'Priya Singh',   'Phone No. (Student)': '9812345670', 'Phone No. (Mother)': '9812345671', 'Phone No. (Father)': '',           'Medium': 'Gujarati', 'Batch': 'Evening B' },
+    { 'Student Name': 'Amit Verma',    'Phone No. (Student)': '9001234567', 'Phone No. (Mother)': '',           'Phone No. (Father)': '9001234568', 'Medium': '', 'Batch': '' },
   ]
-  // Medium is optional: blank means English.
-  const ws = XLSX.utils.json_to_sheet(rows, { header: ['Student Name', 'Phone No. (Student)', 'Phone No. (Mother)', 'Phone No. (Father)', 'Medium'] })
+  // Medium and Batch are optional: blank uses what is chosen on the page.
+  const ws = XLSX.utils.json_to_sheet(rows, { header: ['Student Name', 'Phone No. (Student)', 'Phone No. (Mother)', 'Phone No. (Father)', 'Medium', 'Batch'] })
   const wb = XLSX.utils.book_new()
   XLSX.utils.book_append_sheet(wb, ws, 'Students')
   XLSX.writeFile(wb, 'student_upload_sample.xlsx')
@@ -343,7 +345,7 @@ function StudentProgress({ student, onBack }) {
   )
 }
 
-const SINGLE_BLANK = { name: '', phone: '', phone_mother: '', phone_father: '', cls: '', exam: 'NEET', neetYear: '', medium: 'en' }
+const SINGLE_BLANK = { name: '', phone: '', phone_mother: '', phone_father: '', cls: '', exam: 'NEET', neetYear: '', medium: 'en', batch: '' }
 
 // ── Main Component ────────────────────────────────────────────────────────────
 export default function AdminStudents() {
@@ -360,6 +362,7 @@ export default function AdminStudents() {
   const [uploadYear, setUploadYear] = useState('')
   const [uploadExam, setUploadExam] = useState('NEET')
   const [uploadMedium, setUploadMedium] = useState('en')
+  const [uploadBatch, setUploadBatch] = useState('')
   const ddmm = getTodayDDMM()
   const [preview, setPreview] = useState(null)
   const [saving, setSaving] = useState(false)
@@ -374,9 +377,15 @@ export default function AdminStudents() {
   const [examFilter, setExamFilter] = useState('')
   const [mediumFilter, setMediumFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
+  const [batchFilter, setBatchFilter] = useState('')      // '' all, '-' no batch, or a batch name
+  const [picked, setPicked] = useState(() => new Set())   // ids ticked for "Set batch"
+  const [bulkBatch, setBulkBatch] = useState('')
+  const [bulkSaving, setBulkSaving] = useState(false)
+  const [importing, setImporting] = useState(false)       // the "Batches from Excel" window
   const [editId, setEditId] = useState(null)
   const [editForm, setEditForm] = useState({})
   const [editSaving, setEditSaving] = useState(false)
+  const batches = batchesOf(students)
   const [passwordFor, setPasswordFor] = useState(null)   // student getting a new password
 
   async function loadStudents() {
@@ -429,7 +438,7 @@ export default function AdminStudents() {
         if (phone.length !== 10) { toast.error(`Invalid student phone for "${name}": must be 10 digits`); continue }
         if (phoneMother && phoneMother.length !== 10) { toast.error(`Invalid mother phone for "${name}": must be 10 digits`); continue }
         if (phoneFather && phoneFather.length !== 10) { toast.error(`Invalid father phone for "${name}": must be 10 digits`); continue }
-        validRows.push({ name, phone, phone_mother: phoneMother || null, phone_father: phoneFather || null, medium: r['Medium'] ? normMedium(r['Medium']) : null })
+        validRows.push({ name, phone, phone_mother: phoneMother || null, phone_father: phoneFather || null, medium: r['Medium'] ? normMedium(r['Medium']) : null, batch: cleanBatch(r['Batch'], batches) })
       }
 
       if (validRows.length === 0) {
@@ -470,6 +479,7 @@ export default function AdminStudents() {
         phone_mother:  r.phone_mother || null,
         phone_father:  r.phone_father || null,
         medium:        r.medium || uploadMedium,
+        batch:         r.batch || cleanBatch(uploadBatch, batches) || null,
         exam:          uploadExam,
         roll_number:   r.roll_number,
         password_hash: r.password,
@@ -525,8 +535,26 @@ export default function AdminStudents() {
     toast.success(`Medium set to ${mediumLabel(medium)}`)
   }
 
+  // Gives the ticked students on screen the chosen batch ('' clears it).
+  async function setBatch(ids) {
+    const batch = cleanBatch(bulkBatch, batches)
+    const who = `${ids.length} student${ids.length === 1 ? '' : 's'}`
+    setBulkSaving(true)
+    try {
+      await saveBatch(ids, batch)
+      toast.success(batch ? `${who} now in ${batch}` : `Batch removed from ${who}`)
+      setPicked(new Set())
+      setBulkBatch('')
+    } catch (err) {
+      toast.error(err.message)
+    } finally {
+      setBulkSaving(false)
+      loadStudents()
+    }
+  }
+
   function openEdit(s) {
-    setEditForm({ name: s.name, phone: s.phone_student || '', phone_mother: s.phone_mother || '', phone_father: s.phone_father || '', cls: s.class || '', exam: examOf(s), neetYear: s.neet_year || '', medium: s.medium || 'en' })
+    setEditForm({ batch: s.batch || '', name: s.name, phone: s.phone_student || '', phone_mother: s.phone_mother || '', phone_father: s.phone_father || '', cls: s.class || '', exam: examOf(s), neetYear: s.neet_year || '', medium: s.medium || 'en' })
     setEditId(s.id)
   }
 
@@ -553,6 +581,7 @@ export default function AdminStudents() {
         exam:          editForm.exam,
         neet_year:     editForm.neetYear,
         medium:        editForm.medium,
+        batch:         cleanBatch(editForm.batch, batches) || null,
       }).eq('id', s.id)
       if (error) throw error
       toast.success('Student updated!')
@@ -572,10 +601,13 @@ export default function AdminStudents() {
     if (mediumFilter && (s.medium || 'en') !== mediumFilter) return false
     if (statusFilter === 'active' && s.is_active === false) return false
     if (statusFilter === 'inactive' && s.is_active !== false) return false
+    if (batchFilter && (batchFilter === '-' ? s.batch : s.batch !== batchFilter)) return false
     const q = search.toLowerCase()
     if (q && !s.name.toLowerCase().includes(q) && !s.roll_number.toLowerCase().includes(q)) return false
     return true
   })
+
+  const pickedShown = filtered.filter(s => picked.has(s.id)).map(s => s.id)
 
   return (
     <div className="dashboard">
@@ -584,6 +616,7 @@ export default function AdminStudents() {
 
         {/* ── Student Progress Profile (replaces everything below topbar) ── */}
         {passwordFor && <NewPassword student={passwordFor} messageUrl={waUrl} onClose={() => setPasswordFor(null)} />}
+        {importing && <BatchImport students={students} batches={batches} onClose={() => setImporting(false)} onDone={() => { setImporting(false); loadStudents() }} />}
         {selectedStudent ? (
           <>
             <div className="page-header">
@@ -652,6 +685,10 @@ export default function AdminStudents() {
                         {MEDIUMS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
                       </select>
                     </div>
+                    <div className="form-group" style={{ margin: 0, minWidth: '160px' }}>
+                      <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--gray-500)' }}>BATCH (OPTIONAL)</label>
+                      <BatchField value={uploadBatch} batches={batches} onChange={setUploadBatch} />
+                    </div>
                     <div className="form-group" style={{ margin: 0, minWidth: '130px' }}>
                       <label style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--gray-500)' }}>DATE (DDMM)</label>
                       <input className="form-control" value={ddmm} readOnly style={{ background: 'var(--gray-50)', color: 'var(--gray-400)', cursor: 'not-allowed' }} />
@@ -675,7 +712,7 @@ export default function AdminStudents() {
                     </div>
                     <div style={{ fontSize: '0.8125rem', color: 'var(--gray-500)', marginBottom: '0.875rem', lineHeight: 1.8 }}>
                       Required columns: <code>Student Name</code>, <code>Phone No. (Student)</code> (10 digits)<br />
-                      Optional columns: <code>Phone No. (Mother)</code>, <code>Phone No. (Father)</code>, <code>Medium</code> (English / Gujarati; blank uses the medium chosen above)<br />
+                      Optional columns: <code>Phone No. (Mother)</code>, <code>Phone No. (Father)</code>, <code>Medium</code> (English / Gujarati; blank uses the medium chosen above), <code>Batch</code> (blank uses the batch chosen above)<br />
                       Roll numbers and passwords are auto-generated — do not include them.
                     </div>
                     <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
@@ -716,6 +753,7 @@ export default function AdminStudents() {
                             <th>Phone (Student)</th>
                             <th>Phone (Mother)</th>
                             <th>Phone (Father)</th>
+                            <th>Batch</th>
                             <th>Roll Number</th>
                             <th>Password</th>
                             <th style={{ width: '120px', textAlign: 'center' }}>Status</th>
@@ -728,6 +766,7 @@ export default function AdminStudents() {
                               <td><code>{r.phone}</code></td>
                               <td style={{ fontSize: '0.8rem', color: 'var(--gray-500)' }}>{r.phone_mother || '—'}</td>
                               <td style={{ fontSize: '0.8rem', color: 'var(--gray-500)' }}>{r.phone_father || '—'}</td>
+                              <td style={{ fontSize: '0.8rem', color: 'var(--gray-500)' }}>{(r.status === 'new' && (r.batch || cleanBatch(uploadBatch, batches))) || '—'}</td>
                               <td><code style={{ color: r.status === 'new' ? '#15803d' : 'var(--gray-400)' }}>{r.roll_number || '—'}</code></td>
                               <td><code>{r.password}</code></td>
                               <td style={{ textAlign: 'center' }}>
@@ -841,6 +880,7 @@ export default function AdminStudents() {
                     exam:           singleForm.exam,
                     neet_year:      singleForm.neetYear,
                     medium:         singleForm.medium,
+                    batch:          cleanBatch(singleForm.batch, batches) || null,
                     is_active:      true,
                     is_first_login: true,
                     added_by:       null,
@@ -993,6 +1033,11 @@ export default function AdminStudents() {
                     </div>
                   </div>
 
+                  <div className="form-group" style={{ margin: 0 }}>
+                    <label style={{ fontWeight: 600 }}>Batch <span style={{ color: 'var(--gray-400)', fontWeight: 400 }}>(optional)</span></label>
+                    <BatchField value={singleForm.batch} batches={batches} onChange={batch => setSingleForm(f => ({ ...f, batch }))} />
+                  </div>
+
                   {/* Roll number live preview */}
                   {singlePrefix && (
                     <div style={{ padding: '0.6rem 0.875rem', background: '#f0fdf4', border: '1.5px solid #bbf7d0', borderRadius: 'var(--radius)', fontSize: '0.8125rem' }}>
@@ -1060,14 +1105,32 @@ export default function AdminStudents() {
                       <option value="active">Active</option>
                       <option value="inactive">Inactive</option>
                     </select>
-                    {(classFilter || yearFilter || examFilter || mediumFilter || statusFilter || search) && (
+                    <select className="form-control" style={{ width: 'auto', minWidth: '130px', fontSize: '0.8125rem' }}
+                      value={batchFilter} onChange={e => setBatchFilter(e.target.value)} aria-label="Batch filter">
+                      <option value="">All Batches</option>
+                      {batches.map(b => <option key={b} value={b}>{b} ({students.filter(s => s.batch === b).length})</option>)}
+                      <option value="-">No batch ({students.filter(s => !s.batch).length})</option>
+                    </select>
+                    {(classFilter || yearFilter || examFilter || mediumFilter || statusFilter || batchFilter || search) && (
                       <button className="btn btn-ghost btn-sm" style={{ fontSize: '0.8rem' }}
-                        onClick={() => { setClassFilter(''); setYearFilter(''); setExamFilter(''); setMediumFilter(''); setStatusFilter(''); setSearch('') }}>
+                        onClick={() => { setClassFilter(''); setYearFilter(''); setExamFilter(''); setMediumFilter(''); setStatusFilter(''); setBatchFilter(''); setSearch('') }}>
                         ✕ Reset
                       </button>
                     )}
+                    <button className="btn btn-outline btn-sm" style={{ marginLeft: 'auto', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }} onClick={() => setImporting(true)}>
+                      <Upload size={14} /> Batches from Excel
+                    </button>
                   </div>
                 </div>
+
+                {pickedShown.length > 0 && (
+                  <div style={{ display: 'flex', gap: '0.625rem', alignItems: 'center', flexWrap: 'wrap', padding: '0.75rem 1.25rem', background: 'var(--primary-light)', borderBottom: '1px solid var(--gray-200)' }}>
+                    <strong style={{ fontSize: '0.875rem' }}>{pickedShown.length} selected</strong>
+                    <BatchField label="Batch for selected students" empty="No batch (remove)" value={bulkBatch} batches={batches} onChange={setBulkBatch} style={{ width: 'auto', minWidth: '180px' }} />
+                    <button className="btn btn-primary btn-sm" disabled={bulkSaving} onClick={() => setBatch(pickedShown)}>{bulkSaving ? 'Saving…' : bulkBatch.trim() ? 'Set batch' : 'Remove batch'}</button>
+                    <button className="btn btn-ghost btn-sm" onClick={() => setPicked(new Set())}>Clear selection</button>
+                  </div>
+                )}
 
                 <div className="table-wrap">
                   {loading ? (
@@ -1076,9 +1139,14 @@ export default function AdminStudents() {
                     <table>
                       <thead>
                         <tr>
+                          <th style={{ width: '36px' }}>
+                            <input type="checkbox" aria-label="Select all shown" checked={filtered.length > 0 && pickedShown.length === filtered.length}
+                              onChange={e => setPicked(new Set(e.target.checked ? filtered.map(s => s.id) : []))} />
+                          </th>
                           <th>Name</th>
                           <th>Roll Number</th>
                           <th>Class</th>
+                          <th>Batch</th>
                           <th>Exam / Year</th>
                           <th>Phone</th>
                           <th style={{ width: '110px' }}>Medium</th>
@@ -1094,6 +1162,10 @@ export default function AdminStudents() {
                             <>
                               <tr key={s.id} style={{ opacity: isInactive ? 0.6 : 1, background: isEditing ? '#fffbeb' : undefined }}>
                                 <td>
+                                  <input type="checkbox" aria-label={`Select ${s.name}`} checked={picked.has(s.id)}
+                                    onChange={() => setPicked(p => { const n = new Set(p); if (!n.delete(s.id)) n.add(s.id); return n })} />
+                                </td>
+                                <td>
                                   <button
                                     onClick={() => { setTab('list'); setSelectedStudent(s) }}
                                     style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', fontWeight: 600, color: 'var(--primary, #3b82f6)', textDecoration: 'underline', textDecorationColor: 'transparent', fontSize: 'inherit', textAlign: 'left' }}
@@ -1105,6 +1177,7 @@ export default function AdminStudents() {
                                 </td>
                                 <td><code style={{ fontSize: '0.8rem' }}>{s.roll_number}</code></td>
                                 <td style={{ fontSize: '0.8125rem', color: 'var(--gray-500)' }}>{s.class || '—'}</td>
+                                <td style={{ fontSize: '0.8125rem', whiteSpace: 'nowrap', color: s.batch ? 'var(--gray-700)' : 'var(--gray-400)' }}>{s.batch || '—'}</td>
                                 <td style={{ fontSize: '0.8125rem', color: 'var(--gray-500)', whiteSpace: 'nowrap' }}>{examTarget(s)}</td>
                                 <td style={{ fontSize: '0.8125rem', color: 'var(--gray-500)' }}>{s.phone_student || '—'}</td>
                                 <td>
@@ -1161,7 +1234,7 @@ export default function AdminStudents() {
 
                               {isEditing && (
                                 <tr key={`${s.id}-edit`}>
-                                  <td colSpan={8} style={{ padding: 0, borderTop: 'none' }}>
+                                  <td colSpan={10} style={{ padding: 0, borderTop: 'none' }}>
                                     <div style={{ padding: '0.875rem 1.25rem', background: '#fffbeb', borderTop: '2px solid #d97706', borderBottom: '1px solid #fde68a' }}>
                                       <div style={{ fontWeight: 700, fontSize: '0.8rem', color: '#92400e', marginBottom: '0.75rem' }}>
                                         Editing: <code>{s.roll_number}</code>
@@ -1219,6 +1292,10 @@ export default function AdminStudents() {
                                             onChange={e => setEditForm(f => ({ ...f, medium: e.target.value }))}>
                                             {MEDIUMS.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
                                           </select>
+                                        </div>
+                                        <div className="form-group" style={{ margin: 0, minWidth: '150px' }}>
+                                          <label style={{ fontSize: '0.75rem', fontWeight: 600 }}>Batch</label>
+                                          <BatchField value={editForm.batch} batches={batches} onChange={batch => setEditForm(f => ({ ...f, batch }))} />
                                         </div>
                                       </div>
                                       <div style={{ fontSize: '0.7rem', color: '#b45309', marginBottom: '0.5rem' }}>
