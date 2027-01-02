@@ -13,7 +13,7 @@ import {
 } from '../../lib/onlinePapers'
 import { canOpenPaper } from '../../lib/audience'
 import SubjectTabs from '../../components/papers/SubjectTabs'
-import QuestionView from '../../components/shared/QuestionView'
+import BilingualQuestion from '../../components/shared/BilingualQuestion'
 import TestLegend from '../../components/shared/TestLegend'
 import RetestResult from '../../components/mistakes/RetestResult'
 
@@ -250,7 +250,7 @@ export default function OnlinePaperPage() {
       <div ref={contentRef} className="ar-content">
         <div style={{ maxWidth: 860, margin: '0 auto' }}>
           <div className="ar-card">
-            <QuestionView q={current} mode="attempt" size="full" options={current.shuffledOptions}
+            <BilingualQuestion q={current} mode="attempt" size="full" options={current.shuffledOptions}
               selectedKey={answers[current.id]} onSelect={key => setAnswers(a => ({ ...a, [current.id]: key }))} />
           </div>
           <div style={{ marginTop: '0.75rem', fontSize: '0.75rem', color: 'var(--gray-400)', textAlign: 'center' }}>{t.marking}</div>

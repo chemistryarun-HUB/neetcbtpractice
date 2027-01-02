@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bookmark, ChevronLeft, ChevronRight, X } from 'lucide-react'
-import QuestionView from '../shared/QuestionView'
+import BilingualQuestion from '../shared/BilingualQuestion'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { orderOptionsForReview } from '../../lib/optionShuffle'
 import { fmtDay, typeKeysFor } from '../../lib/mistakeCopy'
@@ -80,7 +80,7 @@ export default function MistakeStudy({ items, startId, medium, editable, teacher
               {teacher && <code className="mc-qid">{q.qid}</code>}
             </div>
             {cur.keyChanged && <div className="mc-key-note">{t.mcKeyUpdated}</div>}
-            <QuestionView q={q} mode={editable ? 'student' : 'review'} size="full"
+            <BilingualQuestion q={q} mode={editable ? 'student' : 'review'} size="full"
               options={orderOptionsForReview(q, cur.lastMistake.optionOrder)}
               isChosen={chosenTest(cur.lastMistake.selected)} />
           </div>

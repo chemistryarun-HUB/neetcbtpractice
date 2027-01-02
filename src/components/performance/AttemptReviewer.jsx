@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { X, ChevronLeft, ChevronRight, Bookmark } from 'lucide-react'
-import QuestionView from '../shared/QuestionView'
+import BilingualQuestion from '../shared/BilingualQuestion'
 import MathText from '../shared/MathText'
 import InfoTooltip from '../shared/InfoTooltip'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
@@ -290,7 +290,7 @@ export default function AttemptReviewer({ attempt, questions, studentName, attem
                 </div>
               )}
 
-              <QuestionView
+              <BilingualQuestion
                 q={cur.q}
                 mode="review"
                 size="full"

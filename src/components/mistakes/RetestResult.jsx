@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import toast from 'react-hot-toast'
-import QuestionView from '../shared/QuestionView'
+import BilingualQuestion from '../shared/BilingualQuestion'
 import MathText from '../shared/MathText'
 import { useBodyScrollLock } from '../../hooks/useBodyScrollLock'
 import { BUCKETS, ERROR_TYPES, saveMistakeEntry } from '../../lib/mistakeCopy'
@@ -93,7 +93,7 @@ export default function RetestResult({ rows, title, subtitle, medium, studentId,
                 <span className="mc-chip" style={{ background: tone.bg, color: tone.fg }}>{label(r)}</span>
                 {note && <span className={`mc-result-note ${r.outcome}`}>{note}</span>}
               </div>
-              <QuestionView q={r.q} mode="review" size="full" options={r.options}
+              <BilingualQuestion q={r.q} mode="review" size="full" options={r.options}
                 isChosen={opt => !!r.selected && (opt.key === r.selected || (opt.text !== '' && opt.text === r.selected))} />
               {r.outcome === 'skipped' && <div className="mc-skip-note">{t.mcNotAnsweredNote}</div>}
               {(r.q.explanation || r.q.explanation_image) && (
