@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import toast from 'react-hot-toast'
 import { ChevronLeft, ChevronRight, FileText } from 'lucide-react'
 import { supabase } from '../../lib/supabase'
+import { studentMe } from '../../lib/students'
 import { useAuth } from '../../hooks/useAuth'
 import { neetT } from '../../lib/neetI18n'
 import { orderOptionsForAttempt, orderOptionsForReview } from '../../lib/optionShuffle'
@@ -51,7 +52,7 @@ export default function OnlinePaperPage() {
     try {
       const [{ data: p, error }, { data: me }, { data: att }] = await Promise.all([
         supabase.from('online_papers').select('*').eq('id', paperId).maybeSingle(),
-        supabase.from('students').select('medium, class, neet_year').eq('id', user.id).maybeSingle(),
+        studentMe(),
         supabase.from('online_paper_attempts').select('*').eq('paper_id', paperId).eq('student_id', user.id).maybeSingle(),
       ])
       if (error) throw error

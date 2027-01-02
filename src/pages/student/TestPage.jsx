@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { supabase } from '../../lib/supabase'
+import { studentMe } from '../../lib/students'
 import { UNIT_LEVELS, QUESTIONS_PER_ATTEMPT, MARKS_CORRECT, thresholdPctFor, nextLevelIdFor, isChapterTestLevel, fromCourseUnitId } from '../../lib/constants'
 import { neetT, levelName, levelBadgeT } from '../../lib/neetI18n'
 import { correctOptionKey } from '../../lib/questionOptions'
@@ -109,7 +110,7 @@ export default function TestPage() {
         clearSaved()
       }
 
-      const { data: me } = await supabase.from('students').select('medium').eq('id', user.id).maybeSingle()
+      const { data: me } = await studentMe()
       const medium = me?.medium || user.medium || 'en'
       setMedium(medium)
 

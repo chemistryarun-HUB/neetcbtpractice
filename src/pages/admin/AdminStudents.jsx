@@ -5,7 +5,7 @@ import { supabase } from '../../lib/supabase'
 import { MARKS_CORRECT, UNIT_LEVELS, levelBadge } from '../../lib/constants'
 import { practiceUnitName, practiceUnitNo } from '../../lib/subjects'
 import { MEDIUMS, mediumLabel, normMedium } from '../../lib/neetI18n'
-import { CLASSES, EXAMS, targetYears, yearOptions, examOf, examTarget } from '../../lib/students'
+import { ADMIN_STUDENT_COLUMNS, CLASSES, EXAMS, targetYears, yearOptions, examOf, examTarget } from '../../lib/students'
 import { computeStreak, aggregateAccuracy, buildActivityMessage, attemptsInOrder } from '../../lib/performanceMetrics'
 
 function unitName(unitId) {
@@ -14,8 +14,9 @@ function unitName(unitId) {
 function levelName(unitId, level) {
   return (UNIT_LEVELS[unitId] || []).find(l => l.id === level)?.name || ''
 }
-import { Search, Upload, Download, Pencil, MessageCircle, ArrowLeft, ChevronDown, ChevronUp } from 'lucide-react'
+import { Search, Upload, Download, Pencil, KeyRound, MessageCircle, ArrowLeft, ChevronDown, ChevronUp } from 'lucide-react'
 import toast from 'react-hot-toast'
+import NewPassword from '../../components/students/NewPassword'
 
 const NAV = [
   { to: '/admin', label: 'Dashboard', end: true },
@@ -59,7 +60,7 @@ function downloadSampleExcel() {
 
 function waUrl(phone, name, rollNumber, password) {
   const text = encodeURIComponent(
-    `Hello ${name},\nYour NEET CBT login:\nRoll No: ${rollNumber}\nPassword: ${password}\nLogin: ${LOGIN_URL}`
+    `Hello ${name},\nYour NEET CBT login:\nRoll No: ${rollNumber}\nPassword: ${password || 'the one you already use. If you forgot it, reply here for a new one.'}\nLogin: ${LOGIN_URL}`
   )
   return `https://wa.me/91${phone}?text=${text}`
 }
@@ -376,10 +377,12 @@ export default function AdminStudents() {
   const [editId, setEditId] = useState(null)
   const [editForm, setEditForm] = useState({})
   const [editSaving, setEditSaving] = useState(false)
+  const [passwordFor, setPasswordFor] = useState(null)   // student getting a new password
 
   async function loadStudents() {
     setLoading(true)
-    const { data } = await supabase.from('students').select('*').order('created_at', { ascending: false })
+    const { data, error } = await supabase.from('students').select(ADMIN_STUDENT_COLUMNS).order('created_at', { ascending: false })
+    if (error) toast.error(error.message)
     setStudents(data || [])
     setLoading(false)
   }
@@ -580,6 +583,7 @@ export default function AdminStudents() {
       <div className="page-content">
 
         {/* ── Student Progress Profile (replaces everything below topbar) ── */}
+        {passwordFor && <NewPassword student={passwordFor} messageUrl={waUrl} onClose={() => setPasswordFor(null)} />}
         {selectedStudent ? (
           <>
             <div className="page-header">
@@ -1135,11 +1139,19 @@ export default function AdminStudents() {
                                     >
                                       <Pencil size={12} />
                                     </button>
+                                    <button
+                                      className="btn btn-outline btn-sm"
+                                      style={{ fontSize: '0.75rem', padding: '0.2rem 0.4rem', display: 'flex', alignItems: 'center' }}
+                                      title="Give a new password" aria-label={`New password for ${s.name}`}
+                                      onClick={() => setPasswordFor(s)}
+                                    >
+                                      <KeyRound size={12} />
+                                    </button>
                                     {s.phone_student && (
-                                      <a href={waUrl(s.phone_student, s.name, s.roll_number, s.password_hash)}
+                                      <a href={waUrl(s.phone_student, s.name, s.roll_number)}
                                         target="_blank" rel="noreferrer"
                                         style={{ background: '#25d366', color: '#fff', border: 'none', display: 'inline-flex', alignItems: 'center', padding: '0.22rem 0.45rem', borderRadius: 'var(--radius)', textDecoration: 'none' }}
-                                        title="Send WhatsApp">
+                                        title="Send roll number and login link on WhatsApp">
                                         <MessageCircle size={13} />
                                       </a>
                                     )}

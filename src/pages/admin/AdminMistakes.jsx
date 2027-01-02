@@ -4,7 +4,7 @@ import { Menu } from 'lucide-react'
 import toast from 'react-hot-toast'
 import Topbar from '../../components/shared/Topbar'
 import { useAuth } from '../../hooks/useAuth'
-import { supabase } from '../../lib/supabase'
+import { fetchStudents } from '../../lib/students'
 import StudentSidebar from '../../components/performance/StudentSidebar'
 import MistakeCopyView from '../../components/mistakes/MistakeCopyView'
 
@@ -31,9 +31,7 @@ export default function AdminMistakes({ nav = NAV, crumb = 'Admin' }) {
   const [sidebarOpen, setSidebarOpen] = useState(true)
 
   useEffect(() => {
-    supabase.from('students').select('id, name, roll_number, class').order('name').then(({ data, error }) => {
-      if (error) toast.error(error.message)
-      const rows = data || []
+    fetchStudents('id, name, roll_number, class').catch(err => { toast.error(err.message); return [] }).then(rows => {
       setStudents(rows)
       setSelectedId(prev => prev || rows[0]?.id || null)
     })
