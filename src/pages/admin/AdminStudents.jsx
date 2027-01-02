@@ -14,7 +14,7 @@ function unitName(unitId) {
 function levelName(unitId, level) {
   return (UNIT_LEVELS[unitId] || []).find(l => l.id === level)?.name || ''
 }
-import { Search, Upload, Download, Pencil, KeyRound, MessageCircle, ArrowLeft, ChevronDown, ChevronUp } from 'lucide-react'
+import { Search, Upload, Download, Pencil, KeyRound, MessageCircle, ArrowLeft, ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronUp } from 'lucide-react'
 import toast from 'react-hot-toast'
 import NewPassword from '../../components/students/NewPassword'
 import BatchField from '../../components/students/BatchField'
@@ -378,6 +378,7 @@ export default function AdminStudents() {
   const [mediumFilter, setMediumFilter] = useState('')
   const [statusFilter, setStatusFilter] = useState('')
   const [batchFilter, setBatchFilter] = useState('')      // '' all, '-' no batch, or a batch name
+  const [nameOrder, setNameOrder] = useState('')         // '' | 'az' | 'za'
   const [picked, setPicked] = useState(() => new Set())   // ids ticked for "Set batch"
   const [bulkBatch, setBulkBatch] = useState('')
   const [bulkSaving, setBulkSaving] = useState(false)
@@ -606,6 +607,8 @@ export default function AdminStudents() {
     if (q && !s.name.toLowerCase().includes(q) && !s.roll_number.toLowerCase().includes(q)) return false
     return true
   })
+  // '' keeps the newest student first, as loaded.
+  if (nameOrder) filtered.sort((a, b) => (nameOrder === 'za' ? -1 : 1) * (a.name || '').trim().localeCompare((b.name || '').trim(), 'en', { sensitivity: 'base' }))
 
   const pickedShown = filtered.filter(s => picked.has(s.id)).map(s => s.id)
 
@@ -1143,7 +1146,13 @@ export default function AdminStudents() {
                             <input type="checkbox" aria-label="Select all shown" checked={filtered.length > 0 && pickedShown.length === filtered.length}
                               onChange={e => setPicked(new Set(e.target.checked ? filtered.map(s => s.id) : []))} />
                           </th>
-                          <th>Name</th>
+                          <th aria-sort={nameOrder === 'az' ? 'ascending' : nameOrder === 'za' ? 'descending' : 'none'}>
+                            <button type="button" onClick={() => setNameOrder(o => (o === '' ? 'az' : o === 'az' ? 'za' : ''))}
+                              title={nameOrder === 'az' ? 'Click for Z to A' : nameOrder === 'za' ? 'Click for newest first' : 'Click for A to Z'}
+                              style={{ background: 'none', border: 'none', padding: 0, font: 'inherit', color: nameOrder ? 'var(--primary)' : 'inherit', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.3rem', whiteSpace: 'nowrap' }}>
+                              Name {nameOrder === 'az' ? <>A–Z <ArrowDown size={14} /></> : nameOrder === 'za' ? <>Z–A <ArrowUp size={14} /></> : <ArrowUpDown size={14} />}
+                            </button>
+                          </th>
                           <th>Roll Number</th>
                           <th>Class</th>
                           <th>Batch</th>
